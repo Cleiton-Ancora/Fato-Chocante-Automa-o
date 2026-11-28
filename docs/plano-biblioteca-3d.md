@@ -9,7 +9,7 @@ O padrão diário continua no **2D V2** até o Bloco 6. Nada aqui altera a taref
 | Bloco | Conteúdo | Usa o PC | Status |
 |---|---|---|---|
 | 1 | Gerador de cenários + modo noite + lote 1 (5 cenários) + armazenamento no GitHub + catálogo | sim | **concluído** (28/11/2026; render final na nuvem) |
-| 2 | Lote 2 (5 cenários) | sim | pendente |
+| 2 | Lote 2 (5 cenários) | sim | **concluído** (28/11/2026; render final no PC + nuvem) |
 | 3 | Lote 3 (5 cenários) | sim | pendente |
 | 4 | Closes (superfícies para inserts) + 20 objetos como figuras PNG transparentes | sim | pendente |
 | 5 | Motor 2D: boca sincronizada, virar a cabeça, gestos novos, efeitos de clímax (fogo, onda, desabamento) | não | pendente |
@@ -18,10 +18,10 @@ O padrão diário continua no **2D V2** até o Bloco 6. Nada aqui altera a taref
 
 ## Regras comuns a todos os blocos
 
-- Ler antes: este arquivo (bloco da vez), `claude/modelo-3d-hibrido.md` (seção 0 = fundos 3D), `claude/biblioteca_3d.py` + `claude/cenarios_lote1.py` (gerador e exemplos de cenário, a partir do Bloco 2), `claude/biblioteca-fundos-3d.md` (catálogo), `claude/extras_placas_3d.py`; para o Bloco 5, `claude/motor_cinematico.py`.
+- Ler antes: este arquivo (bloco da vez), `claude/modelo-3d-hibrido.md` (seção 0 = fundos 3D), `claude/biblioteca_3d.py` + `claude/cenarios_lote1.py` + `claude/cenarios_lote2.py` (gerador e exemplos de cenário; `fp()` para 1º plano), `claude/biblioteca-fundos-3d.md` (catálogo), `claude/extras_placas_3d.py`; para o Bloco 5, `claude/motor_cinematico.py`.
 - **PC do usuário** (Windows, i5-8250U + Intel UHD 620): ferramentas `mcp__remote-devices__*` (PowerShell do Windows-MCP, `device_commit_files`, `device_stage_files`, `device_list_dir`). Blender 5.3.0 portátil: `C:\Users\cleiton.santos\Downloads\piloto3d\blender-5.3.0-windows-x64\blender.exe`. Comando: `blender.exe -b --python script.py -- <args>`. Chamadas de PowerShell expiram em ~140 s: rodar o Blender com `Start-Process` em segundo plano e acompanhar com `device_list_dir`. Tempo medido: ~18 s por fundo 1620×2880 (8 amostras) + ~45 s de preparação por execução.
 - **Nuvem:** `pip install bpy==5.3.0 --break-system-packages` para testar em baixa resolução (`PLACA_ESC=0.2`, 1 amostra, ~30 s por cenário/ângulo). Render final no PC quando a pasta estiver conectada; senão na nuvem.
-- **Lição do Bloco 1:** o PowerShell do PC responde, mas `device_stage_files`/`device_commit_files` só funcionam com a pasta `Downloads\piloto3d` **conectada** à sessão (o pedido de acesso precisa de um clique no PC; numa tarefa sem ninguém olhando ele fica esperando). Sem isso não dá para trazer os PNGs. O render final na nuvem é viável (1620×2880, 8 amostras: ~2 min por ângulo dia+noite; 6 cenários ≈ 40 min) e foi o usado no Bloco 1. Na nuvem rodar **1 processo por ângulo** (`blender/rodar_nuvem.sh` no repo), senão estoura a memória (6 GB).
+- **Lição do Bloco 1:** o PowerShell do PC responde, mas `device_stage_files`/`device_commit_files` só funcionam com a pasta `Downloads\piloto3d` **conectada** à sessão (o pedido de acesso precisa de um clique no PC; numa tarefa sem ninguém olhando ele fica esperando). Sem isso não dá para trazer os PNGs. O render final na nuvem é viável (1620×2880, 8 amostras: ~2 min por ângulo dia+noite; 6 cenários ≈ 40 min) e foi o usado no Bloco 1. **Bloco 2:** com o usuário presente o pedido de pasta foi aprovado na hora e o PC renderizou ~2× mais rápido que a nuvem — preferir PC + nuvem em paralelo (dividir cenários). Na nuvem rodar **1 processo por ângulo** (`blender/rodar_nuvem.sh` no repo), senão estoura a memória (6 GB).
 - Se o PC não responder: testar tudo na nuvem em baixa resolução, salvar os scripts no projeto, avisar o usuário para ligar o PC com o app do Claude aberto e reenviar a mensagem do bloco (ou renderizar na nuvem, como no Bloco 1).
 - Visual: tudo modelado por código (sem IA de imagem); originais (sem copiar o canal de referência); estilo igual ao piloto: sombreado toon, contorno preto, cores saturadas, câmera 24 mm a ~1,2 m de altura, 3 camadas de profundidade, ≥15 objetos por cenário, luz própria.
 - Conferência: **1 folha por lote** (todas as imagens reduzidas numa só; `blender/folha_conferencia.py`), não imagem por imagem. Máx. 2 voltas de correção.
@@ -75,7 +75,14 @@ Mesmo processo do Bloco 1, usando `claude/biblioteca_3d.py` (novo arquivo `cenar
 
 Atualizar repositório, catálogo e o plano. **Pronto quando:** 11 cenários no repositório.
 
-**Resultado:** _(preencher)_
+**Resultado (28/11/2026): concluído.**
+- `claude/cenarios_lote2.py` (no repo em `blender/`): mina (345 peças), estacao_trem (873), tribunal (626), sala_aula (494), taverna_cozinha (401). 3 ângulos × dia/noite; 4 pontos de calibração por ângulo (sala_aula com pontos próprios na frente, no corredor entre as carteiras). Peças novas: `fp(angulo, d, lat)` (1º plano calculado pela câmera — resolveu o defeito 1 do Bloco 1), `relogio`, `placa_txt`, `rocha`, `cristais` (brilham à noite), `trilhos_x/_y`, `vagonete`, `picareta`, `pa`, `caixa_dinamite`, `escada`, `armacao`, `mala`, `latao_leite`, `coluna_ferro`, `locomotiva` (+ tender e vagão), `balanca`, `bandeira` (pano ondulado), `carteira`, `mochila`, `mapa_parede`, `garrafa`, `caneca`, `panela`, `fogao_lenha`. Reaproveita `roda`/`vaso_planta` do lote 1 (import).
+- `blender/rodar_nuvem.sh` aceita `LOTE=cenarios_lote2.py`.
+- **PC usado de verdade:** pasta `Downloads\piloto3d` conectada (pedido aprovado na hora), scripts em `piloto3d\lote2\`, Blender em segundo plano via `Start-Process` + `rodar_pc.ps1` (1 processo por ângulo). PC: ~1,7 min por ângulo (dia+noite, com montagem) — quase 2× mais rápido que a nuvem (~3–4 min). Divisão usada: PC = mina, estação, tribunal, taverna (direita/esquerda); nuvem = sala_aula, taverna (frente). Total ≈ 20 min de render.
+- Repositório: `fundos/<cenario>/` dos 5 (30 JPG 92 + 5 `calibracao.json`, 12 MB), `blender/cenarios_lote2.py`, `docs/` atualizados — ver linha "Envio ao repositório" abaixo.
+- **Lições:** (1) na nuvem, 4 processos de Blender em paralelo estouram a memória (OOM) mesmo em 0,2× — máx. 2; (2) teste 0,2× pegou 1 erro real (locomotiva não chamada) e 1 visual (lampião de 1º plano estourado em branco) — 1 volta de correção bastou; (3) textos 3D saem em Arial Bold nos fundos do PC e em Poppins nos da nuvem.
+- **Defeitos/pendências:** (1) mina: dia e noite quase iguais (é subterrânea; a noite só escurece um pouco); (2) sala_aula/tribunal: teto ocupa o topo do quadro (câmera a 1,2 m; o motor recorta); (3) estação direita: locomotiva só na borda esquerda; (4) coifa do fogão da taverna parece solta no ângulo direita.
+
 
 ---
 
