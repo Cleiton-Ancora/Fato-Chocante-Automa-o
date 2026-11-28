@@ -1,0 +1,644 @@
+#!/usr/bin/env python3
+"""Motor cinematico - Fato Chocante (modelo "historia com virada", engenharia reversa @RicksClips3000).
+Tudo desenhado por codigo (Pillow) quadro a quadro. Camera virtual com push-in/pan/rotacao,
+transicoes (corte, whip, dissolve, flash), bonecos "cabeca branca" com expressoes, VFX e legenda 1-2 palavras.
+
+Uso: python3 motor_cinematico.py projeto.json saida.mp4
+Extensao por video: "extras": "extras.py" no projeto.json; o arquivo pode registrar
+CENARIOS[nome] = func(p) -> (Image RGBA 1620x2880, dyn ou None) e PROPS[nome] = func(p) -> Image RGBA.
+"""
+import json, math, os, random, re, subprocess, sys, importlib.util
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops
+
+W, H, FPS = 1080, 1920, 30
+S = 1.5                      # escala do mundo (mundo = 1620x2880, coordenadas do projeto em 1080x1920)
+WW, WH = int(W * S), int(H * S)
+Y_LEGENDA = 1340             # ~70% da altura, igual a referencia
+
+# ---------------- utilidades ----------------
+def fonte(t, peso="Bold"):
+    for p in [f"/usr/share/fonts/truetype/google-fonts/Poppins-{peso}.ttf",
+              "/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf",
+              "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]:
+        if os.path.exists(p):
+            return ImageFont.truetype(p, t)
+    return ImageFont.load_default()
+
+def lerp(a, b, k): return a + (b - a) * k
+def lerpc(a, b, k): return tuple(int(lerp(x, y, k)) for x, y in zip(a, b))
+def clamp(v, a=0.0, b=1.0): return max(a, min(b, v))
+def ease(k, tipo="inout"):
+    k = clamp(k)
+    if tipo == "linear": return k
+    if tipo == "out": return 1 - (1 - k) ** 3
+    if tipo == "in": return k ** 3
+    return 3 * k * k - 2 * k * k * k
+
+def gradiente_v(w, h, c1, c2):
+    g = Image.new("RGB", (1, 256))
+    for y in range(256): g.putpixel((0, y), lerpc(c1, c2, y / 255))
+    return g.resize((w, h), Image.BILINEAR).convert("RGBA")
+
+def brilho(img, cx, cy, r, cor, forca=160):
+    """luz suave (glow) somada - da o aspecto 'render 3D'"""
+    r = max(4, int(r)); pad = r; sz = r * 2 + pad * 2
+    m = Image.new("L", (sz // 4, sz // 4), 0)
+    ImageDraw.Draw(m).ellipse((pad // 4, pad // 4, (pad + r * 2) // 4, (pad + r * 2) // 4), fill=forca)
+    m = m.filter(ImageFilter.GaussianBlur(r / 10)).resize((sz, sz), Image.BILINEAR)
+    lay = Image.new("RGBA", (sz, sz), tuple(cor) + (0,)); lay.putalpha(m)
+    x0, y0 = int(cx - r - pad), int(cy - r - pad)
+    bx = max(0, -x0); by = max(0, -y0)
+    lay = lay.crop((bx, by, min(sz, img.width - x0), min(sz, img.height - y0)))
+    if lay.width > 0 and lay.height > 0: img.alpha_composite(lay, (x0 + bx, y0 + by))
+
+def sombra_chao(img, cx, cy, rx, ry, a=110):
+    m = Image.new("L", (rx * 2 + 40, ry * 2 + 40), 0)
+    ImageDraw.Draw(m).ellipse((20, 20, rx * 2 + 20, ry * 2 + 20), fill=a)
+    m = m.filter(ImageFilter.GaussianBlur(12))
+    lay = Image.new("RGBA", m.size, (0, 0, 0, 0)); lay.putalpha(m)
+    img.alpha_composite(lay, (int(cx - rx - 20), int(cy - ry - 20)))
+
+def vinheta(w, h, forca=150):
+    m = Image.new("L", (w // 8, h // 8), 0); d = ImageDraw.Draw(m)
+    d.ellipse((-w // 40, -h // 60, w // 8 + w // 40, h // 8 + h // 60), fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(w // 50)).resize((w, h), Image.BILINEAR)
+    m = m.point(lambda v: int((255 - v) * forca / 255))
+    lay = Image.new("RGBA", (w, h), (0, 0, 0, 0)); lay.putalpha(m)
+    return lay
+
+def cor(c, padrao=(200, 200, 200)):
+    if c is None: return padrao
+    return tuple(c) if not isinstance(c, str) else PALETA.get(c, padrao)
+
+PALETA = {"azul": (40, 70, 160), "azul_royal": (35, 80, 200), "vermelho": (190, 40, 45), "verde": (40, 130, 70),
+          "amarelo": (235, 185, 40), "laranja": (230, 120, 40), "roxo": (110, 60, 150), "marrom": (110, 70, 40),
+          "branco": (245, 245, 245), "preto": (30, 30, 35), "cinza": (120, 125, 135), "bege": (215, 190, 150),
+          "dourado": (220, 170, 50), "teal": (30, 130, 130)}
+
+# ---------------- cenarios (mundo 1620x2880) ----------------
+LUZES = {"quente": ((255, 200, 140), (60, 30, 20)), "fria": ((150, 190, 255), (15, 20, 50)),
+         "dia": ((255, 245, 225), (40, 40, 50)), "noite": ((110, 140, 230), (8, 10, 30)),
+         "por_do_sol": ((255, 160, 90), (60, 25, 50))}
+
+def _piso_perspectiva(img, y0, c1, c2, linhas=14, tipo="tabuas"):
+    d = ImageDraw.Draw(img); h = WH - y0; vx = WW / 2
+    img.alpha_composite(gradiente_v(WW, h, c1, c2), (0, y0))
+    esc = lerpc(c2, (0, 0, 0), .35)
+    if tipo in ("tabuas", "trilhos"):
+        for i in range(-linhas, linhas + 1):
+            x_base = vx + i * WW / linhas * 1.6
+            d.line([(vx + i * 40, y0), (x_base, WH)], fill=esc + (120,), width=3)
+    if tipo in ("ladrilho", "tabuas"):
+        for j in range(1, 16):
+            k = (j / 16) ** 2.2; y = y0 + k * h
+            d.line([(0, y), (WW, y)], fill=esc + (90 if tipo == "ladrilho" else 50,), width=3)
+
+def cen_interior(p):
+    luz = LUZES.get(p.get("luz", "quente"), LUZES["quente"])
+    parede = cor(p.get("parede"), (170, 60, 55)); piso = cor(p.get("piso"), (120, 80, 50))
+    img = gradiente_v(WW, WH, lerpc(parede, luz[1], .45), lerpc(parede, (0, 0, 0), .15))
+    d = ImageDraw.Draw(img); hor = int(WH * p.get("horizonte", .62))
+    # paineis / colunas
+    for i in range(5):
+        x = 80 + i * 370
+        d.rounded_rectangle((x, 300, x + 260, hor - 120), 24, fill=lerpc(parede, (255, 255, 255), .08) + (255,),
+                            outline=lerpc(parede, (0, 0, 0), .35) + (255,), width=8)
+    if p.get("janela", True):
+        jx = WW // 2
+        d.rounded_rectangle((jx - 230, 380, jx + 230, 1180), 230, fill=lerpc(luz[0], (255, 255, 255), .3) + (255,),
+                            outline=(60, 40, 30, 255), width=16)
+        d.line([(jx, 400), (jx, 1170)], fill=(60, 40, 30, 255), width=12)
+        d.line([(jx - 220, 800), (jx + 220, 800)], fill=(60, 40, 30, 255), width=12)
+        brilho(img, jx, 800, 650, luz[0], 120)
+    if p.get("luminaria"):
+        for x in (300, WW - 300):
+            d.ellipse((x - 30, 900, x + 30, 960), fill=(255, 220, 150, 255)); brilho(img, x, 930, 260, (255, 200, 120), 200)
+    _piso_perspectiva(img, hor, lerpc(piso, luz[0], .2), lerpc(piso, (0, 0, 0), .35), tipo=p.get("tipo_piso", "tabuas"))
+    if p.get("tapete"):
+        tc = cor(p.get("tapete"), (150, 30, 40))
+        d.polygon([(WW / 2 - 140, hor), (WW / 2 + 140, hor), (WW / 2 + 520, WH), (WW / 2 - 520, WH)], fill=tc + (255,))
+    return img, None
+
+def cen_exterior(p):
+    luz = p.get("luz", "dia")
+    ceus = {"dia": ((95, 160, 235), (200, 225, 250)), "por_do_sol": ((90, 60, 140), (255, 170, 100)),
+            "noite": ((10, 15, 45), (40, 60, 120)), "tempestade": ((30, 35, 60), (80, 90, 120))}
+    c1, c2 = ceus.get(luz, ceus["dia"]); hor = int(WH * p.get("horizonte", .55))
+    img = gradiente_v(WW, hor, c1, c2); base = Image.new("RGBA", (WW, WH)); base.alpha_composite(img); img = base
+    d = ImageDraw.Draw(img)
+    if luz == "noite":
+        rnd = random.Random(3)
+        for _ in range(120): x, y = rnd.randint(0, WW), rnd.randint(0, hor - 200); d.ellipse((x, y, x + 5, y + 5), fill=(255, 255, 230, 220))
+        d.ellipse((1150, 260, 1330, 440), fill=(245, 245, 225, 255)); brilho(img, 1240, 350, 300, (200, 210, 255), 120)
+    elif luz in ("dia", "por_do_sol"):
+        sx, sy = (1200, 420) if luz == "dia" else (WW // 2, hor - 120)
+        d.ellipse((sx - 110, sy - 110, sx + 110, sy + 110), fill=(255, 245, 200, 255)); brilho(img, sx, sy, 520, (255, 220, 150), 190)
+        rnd = random.Random(7)
+        for _ in range(6):
+            x, y = rnd.randint(-100, WW), rnd.randint(150, hor - 350)
+            for k in range(4): d.ellipse((x + k * 70, y - (k % 2) * 40, x + k * 70 + 170, y + 110), fill=(255, 255, 255, 200))
+    # colinas em camadas (profundidade)
+    terra = cor(p.get("terra"), (90, 150, 70))
+    for i, (amp, off, dk) in enumerate([(90, 0, .45), (130, 140, .25), (0, 260, 0)]):
+        cc = lerpc(terra, c2, dk) if luz != "noite" else lerpc(terra, (10, 15, 45), .6 + dk / 2)
+        pts = [(0, WH)] + [(x, hor - 120 + off + amp * math.sin(x / 260 + i * 2)) for x in range(0, WW + 41, 40)] + [(WW, WH)]
+        d.polygon(pts, fill=cc + (255,))
+    if p.get("caminho"):
+        d.polygon([(WW / 2 - 40, hor + 200), (WW / 2 + 40, hor + 200), (WW / 2 + 420, WH), (WW / 2 - 420, WH)],
+                  fill=lerpc(cor(p.get("caminho"), (200, 170, 120)), c2, .1) + (255,))
+    return img, None
+
+def cen_spot(p):  # sala escura com lampada (V5): foco no personagem
+    base = cor(p.get("parede"), (40, 45, 40))
+    img = gradiente_v(WW, WH, lerpc(base, (0, 0, 0), .5), lerpc(base, (0, 0, 0), .2)); d = ImageDraw.Draw(img)
+    hor = int(WH * .66)
+    for r in range(9, 0, -1):  # alvo concentrico no chao
+        cc = (200, 160, 110) if r % 2 else (60, 40, 30)
+        d.ellipse((WW / 2 - r * 110, hor + 330 - r * 38, WW / 2 + r * 110, hor + 330 + r * 38), fill=cc + (255,))
+    d.line([(WW / 2, 0), (WW / 2, 230)], fill=(20, 20, 20, 255), width=6)
+    d.ellipse((WW / 2 - 35, 220, WW / 2 + 35, 300), fill=(255, 235, 170, 255))
+    brilho(img, WW / 2, 260, 700, (255, 210, 140), 150)
+    return img, None
+
+def cen_mar(p):
+    luz = p.get("luz", "dia"); hor = int(WH * p.get("horizonte", .45))
+    img, _ = cen_exterior({"luz": luz, "horizonte": .45, "terra": (30, 80, 160)})
+    agua = (25, 90, 190) if luz != "noite" and luz != "tempestade" else (15, 40, 110)
+    ImageDraw.Draw(img).rectangle((0, hor, WW, WH), fill=agua + (255,))
+    img.alpha_composite(gradiente_v(WW, WH - hor, lerpc(agua, (255, 255, 255), .25), lerpc(agua, (0, 0, 0), .4)), (0, hor))
+    altura = p.get("ondas", 1.0)
+    def dyn(fr, t, w2s, z, lt=0):
+        d = ImageDraw.Draw(fr)
+        for j in range(6):
+            yb = hor + 120 + j * 260
+            pts = []
+            for x in range(-60, WW + 61, 60):
+                y = yb + math.sin(x / (150 + j * 30) + t * (1.4 + j * .2) + j) * (18 + j * 9) * altura
+                pts.append(w2s(x, y))
+            c = lerpc(agua, (255, 255, 255), .15 + j * .05)
+            d.line(pts, fill=c + (255,), width=max(2, int(6 * z)))
+    return img, dyn
+
+def cen_cor(p):
+    c = cor(p.get("cor"), (60, 70, 90)); img = gradiente_v(WW, WH, lerpc(c, (255, 255, 255), .15), lerpc(c, (0, 0, 0), .4))
+    return img, None
+
+CENARIOS = {"interior": cen_interior, "exterior": cen_exterior, "spot": cen_spot, "mar": cen_mar, "cor": cen_cor}
+
+# ---------------- props genericos ----------------
+def prop_caixa(p):
+    w, h = p.get("w", 300), p.get("h", 240); c = cor(p.get("cor"), (170, 120, 70))
+    im = Image.new("RGBA", (w + 20, h + 20)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((10, 10, w + 10, h + 10), 18, fill=c + (255,), outline=(25, 25, 25, 255), width=8)
+    d.rectangle((10, h * .45, w + 10, h * .55), fill=lerpc(c, (0, 0, 0), .25) + (255,))
+    return im
+
+def prop_placa(p):  # placa/papel com texto (jornal, aviso) - texto curto em pt-BR
+    f = fonte(p.get("tam", 56)); t = p.get("texto", "")
+    linhas = t.split("\\n") if "\\n" in t else t.split("\n")
+    w = max(int(f.getlength(l)) for l in linhas) + 80; h = len(linhas) * (f.size + 14) + 70
+    im = Image.new("RGBA", (w, h)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 14, fill=cor(p.get("cor"), (245, 235, 210)) + (255,), outline=(30, 30, 30, 255), width=7)
+    for i, l in enumerate(linhas):
+        d.text((w / 2, 40 + i * (f.size + 14) + f.size / 2), l, font=f, fill=cor(p.get("cor_texto"), (30, 30, 30)), anchor="mm")
+    return im.rotate(p.get("rot", 0), expand=True, resample=Image.BICUBIC)
+
+def prop_imagem(p):
+    im = Image.open(p["arquivo"]).convert("RGBA")
+    if p.get("largura"): im = im.resize((p["largura"], int(im.height * p["largura"] / im.width)), Image.LANCZOS)
+    return im
+
+PROPS = {"caixa": prop_caixa, "placa": prop_placa, "imagem": prop_imagem}
+
+# ---------------- boneco "cabeca branca" ----------------
+CHAPEUS = ("nenhum", "cabelo", "chef", "capitao", "coroa", "bone", "cartola", "coco", "capacete", "imperador", "bandana")
+
+def _chapeu(d, img, tipo, cx, cy, r, c):
+    k = (25, 25, 30, 255); lw = max(4, int(r * .06))
+    if tipo == "cabelo":
+        d.chord((cx - r * 1.04, cy - r * 1.06, cx + r * 1.04, cy + r * .5), 180, 360, fill=c + (255,), outline=k, width=lw)
+        d.polygon([(cx - r, cy - r * .2), (cx - r * .3, cy - r * .55), (cx + r * .2, cy - r * .35), (cx + r, cy - r * .2),
+                   (cx + r, cy - r * .5), (cx - r, cy - r * .5)], fill=c + (255,))
+    elif tipo == "chef":
+        d.rounded_rectangle((cx - r * .75, cy - r * 1.55, cx + r * .75, cy - r * .7), int(r * .15), fill=(250, 250, 250, 255), outline=k, width=lw)
+        for dx in (-.5, 0, .5): d.ellipse((cx + dx * r - r * .5, cy - r * 2.1, cx + dx * r + r * .5, cy - r * 1.3), fill=(250, 250, 250, 255), outline=k, width=lw)
+        d.rectangle((cx - r * .7, cy - r * 1.5, cx + r * .7, cy - r * .75), fill=(250, 250, 250, 255))
+    elif tipo == "capitao":
+        d.polygon([(cx - r * 1.3, cy - r * .55), (cx, cy - r * 1.55), (cx + r * 1.3, cy - r * .55)], fill=c + (255,), outline=k)
+        d.line([(cx - r * 1.3, cy - r * .55), (cx + r * 1.3, cy - r * .55)], fill=(230, 190, 60, 255), width=lw * 2)
+        d.ellipse((cx - r * .2, cy - r * 1.05, cx + r * .2, cy - r * .65), fill=(230, 50, 50, 255), outline=(255, 255, 255, 255), width=lw)
+    elif tipo == "coroa":
+        pts = [(cx - r * .8, cy - r * .7), (cx - r * .8, cy - r * 1.4), (cx - r * .4, cy - r * 1.0), (cx, cy - r * 1.5),
+               (cx + r * .4, cy - r * 1.0), (cx + r * .8, cy - r * 1.4), (cx + r * .8, cy - r * .7)]
+        d.polygon(pts, fill=(235, 185, 40, 255), outline=k)
+    elif tipo in ("bone", "coco", "cartola", "capacete", "imperador", "bandana"):
+        if tipo == "bone":
+            d.chord((cx - r * 1.02, cy - r * 1.1, cx + r * 1.02, cy + r * .2), 180, 360, fill=c + (255,), outline=k, width=lw)
+            d.ellipse((cx - r * .2, cy - r * .6, cx + r * 1.4, cy - r * .3), fill=lerpc(c, (0, 0, 0), .2) + (255,), outline=k, width=lw)
+            for i in range(-3, 4): d.line([(cx + i * r * .25, cy - r * 1.0), (cx + i * r * .28, cy - r * .5)], fill=(255, 255, 255, 140), width=lw)
+        elif tipo == "coco":
+            d.ellipse((cx - r * 1.25, cy - r * .75, cx + r * 1.25, cy - r * .45), fill=c + (255,), outline=k, width=lw)
+            d.chord((cx - r * .85, cy - r * 1.45, cx + r * .85, cy - r * .3), 180, 360, fill=c + (255,), outline=k, width=lw)
+        elif tipo == "cartola":
+            d.ellipse((cx - r * 1.2, cy - r * .8, cx + r * 1.2, cy - r * .5), fill=c + (255,), outline=k, width=lw)
+            d.rectangle((cx - r * .7, cy - r * 1.9, cx + r * .7, cy - r * .65), fill=c + (255,), outline=k, width=lw)
+            d.rectangle((cx - r * .7, cy - r * .95, cx + r * .7, cy - r * .75), fill=(170, 40, 40, 255))
+        elif tipo == "capacete":
+            d.chord((cx - r * 1.05, cy - r * 1.1, cx + r * 1.05, cy + r * .1), 180, 360, fill=(150, 155, 165, 255), outline=k, width=lw)
+            d.line([(cx, cy - r * 1.1), (cx, cy - r * .5)], fill=(200, 60, 50, 255), width=lw * 3)
+        elif tipo == "imperador":
+            d.rectangle((cx - r * .9, cy - r * 1.05, cx + r * .9, cy - r * .55), fill=c + (255,), outline=k, width=lw)
+            d.rectangle((cx - r * 1.3, cy - r * 1.25, cx + r * 1.3, cy - r * 1.05), fill=(25, 25, 30, 255))
+            d.ellipse((cx - r * .15, cy - r * .95, cx + r * .15, cy - r * .65), fill=(235, 185, 40, 255))
+        elif tipo == "bandana":
+            d.chord((cx - r * 1.02, cy - r * 1.05, cx + r * 1.02, cy + r * .1), 180, 360, fill=c + (255,), outline=k, width=lw)
+            for i in range(5): d.ellipse((cx - r * .7 + i * r * .35, cy - r * .8, cx - r * .6 + i * r * .35, cy - r * .7), fill=(255, 255, 255, 255))
+
+EXPR = {  # sobrancelhas (angulo esq, angulo dir, altura), olhos, boca
+    "neutro": (0, 0, 0, "ponto", "reta"), "desconfiado": (12, -12, -.03, "meio", "reta_lado"),
+    "bravo": (28, -28, -.05, "ponto", "dentes"), "feliz": (-8, 8, .02, "arco", "sorriso"),
+    "rindo": (-10, 10, .03, "fechado", "gargalhada"), "chocado": (-18, 18, .08, "grande", "o"),
+    "assustado": (-25, 25, .06, "grande", "dentes"), "triste": (-22, 22, 0, "ponto", "triste"),
+    "convencido": (6, -14, -.02, "meio", "sorriso_lado"), "dormindo": (0, 0, 0, "fechado", "reta"),
+    "sorriso_largo": (-10, 10, .03, "arco", "dentes_sorriso"), "pensando": (-6, 14, .02, "ponto", "reta_lado")}
+
+# sobrancelhas: ang>0 = bravo
+def _sobrancelhas(d, hx, ey, r, ol, bl, br, k):
+    for s, ang in ((-1, bl), (1, br)):
+        ex = hx + s * r * .36 + ol; byy = ey - r * .34
+        dy = math.tan(math.radians(ang)) * 28
+        # ang>0 = bravo (ponta interna para baixo)
+        inner = (ex - s * 30, byy + dy); outer = (ex + s * 30, byy - dy)
+        d.line([outer, inner], fill=k, width=9)
+
+
+class _PD:
+    """ImageDraw com escala Q (supersampling): o boneco e desenhado na resolucao final, sem borrar no close."""
+    def __init__(self, img, q): self.d = ImageDraw.Draw(img); self.q = q
+    def _xy(self, xy):
+        q = self.q
+        if isinstance(xy, (list, tuple)) and xy and isinstance(xy[0], (list, tuple)): return [(x * q, y * q) for x, y in xy]
+        return [v * q for v in xy]
+    def _kw(self, kw):
+        if "width" in kw and kw["width"]: kw["width"] = max(1, int(round(kw["width"] * self.q)))
+        return kw
+    def line(self, xy, **kw): self.d.line(self._xy(xy), **self._kw(kw))
+    def ellipse(self, xy, **kw): self.d.ellipse(self._xy(xy), **self._kw(kw))
+    def rectangle(self, xy, **kw): self.d.rectangle(self._xy(xy), **self._kw(kw))
+    def polygon(self, xy, **kw): self.d.polygon(self._xy(xy), **self._kw(kw))
+    def arc(self, xy, a0, a1, **kw): self.d.arc(self._xy(xy), a0, a1, **self._kw(kw))
+    def chord(self, xy, a0, a1, **kw): self.d.chord(self._xy(xy), a0, a1, **self._kw(kw))
+    def rounded_rectangle(self, xy, r, **kw): self.d.rounded_rectangle(self._xy(xy), r * self.q, **self._kw(kw))
+
+
+def desenhar_boneco(a, t, alvo=1.0):
+    """alvo = escala final na tela; o desenho e feito ja nessa resolucao (Q)."""
+    Q = max(.5, alvo * a.get("escala", 1.0))
+    """a: dict ator. Retorna (img RGBA, ponto de ancora = pes no centro inferior). Escala base: cabeca r=110."""
+    esc = a.get("escala", 1.0); r = 122
+    roupa = cor(a.get("roupa"), (40, 70, 160)); pele = cor(a.get("rosto"), (250, 250, 248))
+    exprn = a.get("expr", "neutro"); bl, br, by, olho, boca = EXPR.get(exprn, EXPR["neutro"])
+    k = (22, 22, 26, 255); lw = 8
+    Wc, Hc = 780, 1100; im = Image.new("RGBA", (int(Wc * Q), int(Hc * Q))); d = _PD(im, Q)
+    cx = Wc / 2; pe = Hc - 30
+    fase = t * a.get("vel_anda", 3.2) * 2 * math.pi if a.get("andando") else 0
+    resp = math.sin(t * 2.2 + a.get("seed", 0)) * 4  # respiracao
+    corpo_alt = a.get("altura_corpo", 330); perna = a.get("perna", 170)
+    topo_corpo = pe - perna - corpo_alt + resp
+    # pernas
+    for s in (-1, 1):
+        sw = math.sin(fase + (0 if s < 0 else math.pi)) * 40 if a.get("andando") else 0
+        d.line([(cx + s * 40, pe - perna), (cx + s * 45 + sw, pe)], fill=k, width=12)
+        d.ellipse((cx + s * 45 + sw - 26 + s * 10, pe - 16, cx + s * 45 + sw + 26 + s * 10, pe + 8), fill=k)
+    # corpo (capsula com sombreamento lateral = volume)
+    bw = a.get("largura_corpo", 210)
+    corpo = (cx - bw / 2, topo_corpo, cx + bw / 2, pe - perna + 30)
+    d.rounded_rectangle(corpo, int(bw * .42), fill=roupa + (255,), outline=k, width=lw)
+    sh = Image.new("L", im.size, 0); _PD(sh, Q).rounded_rectangle((corpo[0] + bw * .55, corpo[1] + 10, corpo[2] - 8, corpo[3] - 8), int(bw * .3), fill=70)
+    sh = sh.filter(ImageFilter.GaussianBlur(18 * Q)); dark = Image.new("RGBA", im.size, (0, 0, 0, 0)); dark.putalpha(ImageChops.multiply(sh, im.split()[-1]))
+    im.alpha_composite(dark); d = _PD(im, Q)
+    det = a.get("detalhe")  # gola/gravata/cinto
+    if det == "gravata": d.polygon([(cx - 14, topo_corpo + 20), (cx + 14, topo_corpo + 20), (cx + 20, topo_corpo + 170), (cx, topo_corpo + 200), (cx - 20, topo_corpo + 170)], fill=(200, 40, 40, 255), outline=k)
+    if det == "cinto": d.rectangle((corpo[0] + 6, topo_corpo + corpo_alt * .55, corpo[2] - 6, topo_corpo + corpo_alt * .55 + 26), fill=(230, 180, 50, 255))
+    if det == "avental": d.rounded_rectangle((cx - bw * .38, topo_corpo + 60, cx + bw * .38, corpo[3] - 10), 30, fill=(250, 250, 250, 255), outline=k, width=5)
+    if det == "botoes":
+        for i in range(4): d.ellipse((cx - 8, topo_corpo + 60 + i * 55, cx + 8, topo_corpo + 76 + i * 55), fill=(235, 190, 60, 255))
+    # bracos (palito)
+    ombro_y = topo_corpo + 70
+    # angulos (rad) a partir de "para baixo"; positivo = para fora do corpo. (braco, antebraco) por lado (esq, dir)
+    poses = {"normal": ((.25, .15), (.25, .15)), "cintura": ((.9, -1.5), (.9, -1.5)), "aponta": ((.25, .15), (1.5, 1.55)),
+             "bracos_cima": ((2.5, 2.9), (2.5, 2.9)), "explica": ((.25, .15), (.7, 2.0)), "segura": ((.2, -1.25), (.2, -1.25)),
+             "cruzado": ((.05, -1.75), (.05, -1.75)), "acena": ((.25, .15), (2.3, 2.9 + math.sin(t * 10) * .35)),
+             "mao_cabeca": ((.25, .15), (2.0, -2.6)), "empurra": ((1.3, 1.45), (1.3, 1.45))}
+    pz = a.get("bracos") or poses.get(a.get("pose", "normal"), poses["normal"])
+    for s, (u, f) in zip((-1, 1), pz):
+        ox = cx + s * bw * .42; L1, L2 = 120, 110
+        x1, y1 = ox + s * math.sin(u) * L1, ombro_y + math.cos(u) * L1
+        x2, y2 = x1 + s * math.sin(f) * L2, y1 + math.cos(f) * L2
+        d.line([(ox, ombro_y), (x1, y1), (x2, y2)], fill=k, width=11, joint="curve")
+        d.ellipse((x2 - 16, y2 - 16, x2 + 16, y2 + 16), fill=k)
+    # cabeca (esfera branca com sombreamento + contorno grosso)
+    hx, hy = cx + a.get("inclina", 0) * 20, topo_corpo - r * .78 + resp * .5
+    d.ellipse((hx - r, hy - r, hx + r, hy + r), fill=pele + (255,))
+    sh = Image.new("L", im.size, 0); _PD(sh, Q).ellipse((hx - r * .55, hy - r * .35, hx + r * 1.15, hy + r * 1.25), fill=55)
+    hm = Image.new("L", im.size, 0); _PD(hm, Q).ellipse((hx - r, hy - r, hx + r, hy + r), fill=255)
+    sh = ImageChops.multiply(sh.filter(ImageFilter.GaussianBlur(30 * Q)), hm)
+    dark = Image.new("RGBA", im.size, (40, 40, 60, 0)); dark.putalpha(sh); im.alpha_composite(dark); d = _PD(im, Q)
+    d.ellipse((hx - r, hy - r, hx + r, hy + r), outline=k, width=lw)
+    # rosto: olhar desloca olhos
+    ol = {"esq": -.18, "dir": .18}.get(a.get("olhar"), 0) * r
+    piscando = (t + a.get("seed", 0) * .7) % 3.7 < .12 and olho != "fechado"
+    ey = hy - r * .08 - by * r
+    for s in (-1, 1):
+        ex = hx + s * r * .36 + ol
+        if piscando or olho == "fechado": d.arc((ex - 18, ey - 10, ex + 18, ey + 14), 200, 340, fill=k, width=7)
+        elif olho == "grande": d.ellipse((ex - 26, ey - 26, ex + 26, ey + 26), fill=(255, 255, 255, 255), outline=k, width=6); d.ellipse((ex - 9, ey - 9, ex + 9, ey + 9), fill=k)
+        elif olho == "arco": d.arc((ex - 18, ey - 6, ex + 18, ey + 20), 200, 340, fill=k, width=8)
+        elif olho == "meio": d.ellipse((ex - 11, ey - 4, ex + 11, ey + 12), fill=k); d.line([(ex - 20, ey - 4), (ex + 20, ey - 4)], fill=k, width=7)
+        else: d.ellipse((ex - 11, ey - 11, ex + 11, ey + 11), fill=k)
+    _sobrancelhas(d, hx, ey, r, ol, bl, br, k)
+    my = hy + r * .42; falando = a.get("fala") and (math.sin(t * 22) > -.2)
+    if falando and boca in ("reta", "reta_lado", "sorriso", "sorriso_lado", "triste"):
+        d.ellipse((hx - 22, my - 14, hx + 22, my + 22), fill=(60, 20, 25, 255), outline=k, width=5)
+    elif boca == "reta": d.line([(hx - 26, my), (hx + 26, my)], fill=k, width=7)
+    elif boca == "reta_lado": d.line([(hx - 10, my + 2), (hx + 34, my - 6)], fill=k, width=7)
+    elif boca == "sorriso": d.arc((hx - 40, my - 30, hx + 40, my + 20), 20, 160, fill=k, width=7)
+    elif boca == "sorriso_lado": d.arc((hx - 20, my - 30, hx + 46, my + 14), 20, 140, fill=k, width=7)
+    elif boca == "triste": d.arc((hx - 34, my, hx + 34, my + 40), 200, 340, fill=k, width=7)
+    elif boca == "o": d.ellipse((hx - 22, my - 18, hx + 22, my + 30), fill=(60, 20, 25, 255), outline=k, width=6)
+    elif boca in ("dentes", "dentes_sorriso"):
+        d.rounded_rectangle((hx - 46, my - 16, hx + 46, my + 26), 12, fill=(255, 255, 255, 255), outline=k, width=6)
+        d.line([(hx - 44, my + 5), (hx + 44, my + 5)], fill=k, width=4)
+        for i in range(-2, 3): d.line([(hx + i * 18, my - 14), (hx + i * 18, my + 24)], fill=k, width=3)
+    elif boca == "gargalhada": d.chord((hx - 48, my - 24, hx + 48, my + 44), 0, 180, fill=(70, 20, 25, 255), outline=k, width=6)
+    if a.get("bigode"): d.ellipse((hx - 46, my - 30, hx, my - 4), fill=(80, 45, 25, 255)); d.ellipse((hx, my - 30, hx + 46, my - 4), fill=(80, 45, 25, 255))
+    if a.get("suor"): d.polygon([(hx + r * .8, hy - r * .5), (hx + r * .7, hy - r * .2), (hx + r * .9, hy - r * .2)], fill=(120, 190, 255, 255)); d.ellipse((hx + r * .68, hy - r * .3, hx + r * .92, hy - r * .06), fill=(120, 190, 255, 255))
+    if a.get("vapor"):
+        for s in (-1, 1):
+            for j in range(3):
+                q = (t * 1.5 + j / 3) % 1
+                x0 = hx + s * (r * .9 + q * 60); y0 = hy - r * .9 - q * 120
+                d.ellipse((x0 - 22 - q * 20, y0 - 22 - q * 20, x0 + 22 + q * 20, y0 + 22 + q * 20), fill=(255, 255, 255, int(220 * (1 - q))))
+    _chapeu(d, im, a.get("chapeu", "nenhum"), hx, hy, r, cor(a.get("cor_chapeu"), (40, 40, 45)))
+    if a.get("espelhar"): im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    return im, (im.width / 2, im.height - 30 * Q)
+
+
+
+
+# ---------------- VFX ----------------
+def vfx_explosao(fr, k, cx, cy, tam):
+    d = ImageDraw.Draw(fr, "RGBA"); rnd = random.Random(11)
+    for i in range(26):
+        ang = rnd.random() * 2 * math.pi; dist = ease(k, "out") * tam * (.4 + rnd.random() * .8)
+        x, y = cx + math.cos(ang) * dist, cy + math.sin(ang) * dist * .8 - k * tam * .3
+        rr = tam * (.18 + rnd.random() * .2) * (1 - k * .4)
+        c = lerpc((255, 200, 80), (110, 105, 110), clamp(k * 1.6 + rnd.random() * .25)) if i % 3 else lerpc((255, 120, 40), (70, 65, 70), clamp(k * 1.3))
+        d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=c + (int(255 * (1 - k * .7)),))
+    if k < .35: brilho(fr, int(cx), int(cy), int(tam * 1.3), (255, 220, 150), int(255 * (1 - k / .35)))
+
+def vfx_particulas(fr, t, tipo, w2s):
+    d = ImageDraw.Draw(fr, "RGBA"); rnd = random.Random(5)
+    for i in range(70):
+        x = rnd.random() * WW; sp = 80 + rnd.random() * 120
+        if tipo == "chuva":
+            y = (rnd.random() * WH + t * sp * 9) % WH; p1, p2 = w2s(x, y), w2s(x - 20, y + 70)
+            d.line([p1, p2], fill=(200, 220, 255, 140), width=3)
+        else:  # poeira/brilhos subindo
+            y = (rnd.random() * WH - t * sp) % WH; p = w2s(x, y)
+            d.ellipse((p[0] - 4, p[1] - 4, p[0] + 4, p[1] + 4), fill=(255, 240, 200, 150))
+
+# ---------------- legenda (1-2 palavras, branca, contorno fino + sombra) ----------------
+def blocos_legenda(pal):
+    out, cur = [], []
+    for p in pal:
+        cur.append(p); txt = " ".join(x["w"] for x in cur)
+        if len(cur) >= 2 or len(txt) >= 11 or re.search(r"[.,!?:;…]$", p["w"]):
+            out.append(cur); cur = []
+    if cur: out.append(cur)
+    res = []
+    for i, b in enumerate(out):
+        fim = out[i + 1][0]["start"] if i + 1 < len(out) else b[-1]["end"] + .3
+        res.append({"t": " ".join(x["w"] for x in b), "ini": b[0]["start"], "fim": min(fim, b[-1]["end"] + .45)})
+    return res
+
+def render_legenda(txt):
+    f = fonte(78); w = int(f.getlength(txt)) + 60; h = f.size + 60
+    im = Image.new("RGBA", (w, h)); d = ImageDraw.Draw(im)
+    d.text((w / 2 + 4, h / 2 + 6), txt, font=f, fill=(0, 0, 0, 150), anchor="mm", stroke_width=7, stroke_fill=(0, 0, 0, 150))
+    im = im.filter(ImageFilter.GaussianBlur(3)); d = ImageDraw.Draw(im)
+    d.text((w / 2, h / 2), txt, font=f, fill=(255, 255, 255), anchor="mm", stroke_width=6, stroke_fill=(15, 15, 18))
+    if w > W - 80: im = im.resize((W - 80, int(h * (W - 80) / w)), Image.LANCZOS)
+    return im
+
+# ---------------- audio ----------------
+def duracao(arq):
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", arq]).decode())
+
+def palavras_estimadas(texto, dur):
+    ws = texto.split(); tot = sum(len(w) + 2 for w in ws); out, acc = [], .15
+    for w in ws:
+        d = (dur - .4) * (len(w) + 2) / tot; out.append({"w": w, "start": round(acc, 3), "end": round(acc + d, 3)}); acc += d
+    return out
+
+SFX = {"whoosh": "anoisesrc=d=0.35:c=pink:a=0.6,bandpass=f=1200:w=900,afade=t=in:d=0.12,afade=t=out:st=0.12:d=0.23",
+       "impacto": "anoisesrc=d=0.9:c=brown:a=1,lowpass=f=180,afade=t=out:st=0.05:d=0.85,volume=2.2",
+       "pop": "sine=f=700:d=0.07,afade=t=out:st=0.01:d=0.06",
+       "rumble": "anoisesrc=d=2.5:c=brown:a=0.9,lowpass=f=90,afade=t=in:d=0.6,afade=t=out:st=1.5:d=1,volume=2"}
+
+def mixar(cfg, video, audio, eventos, saida):
+    ins = ["-i", video, "-i", audio]; fil = ["[1:a]loudnorm=I=-15:TP=-1.5:LRA=11,apad[v0]"]; mix = ["[v0]"]; n = 2
+    if cfg.get("musica") and os.path.exists(cfg["musica"]):
+        ins += ["-stream_loop", "-1", "-i", cfg["musica"]]; fil.append(f"[{n}:a]volume={cfg.get('volume_musica', 0.10)}[mu]"); mix.append("[mu]"); n += 1
+    for i, (t, nome) in enumerate(eventos):
+        arq = f"_sfx_{nome}.wav"
+        if not os.path.exists(arq):
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", SFX.get(nome, SFX["pop"]), arq], check=True)
+        ms = max(0, int(t * 1000)); ins += ["-i", arq]
+        fil.append(f"[{n}:a]adelay={ms}|{ms},volume={cfg.get('volume_sfx', 0.35)}[s{i}]"); mix.append(f"[s{i}]"); n += 1
+    fil.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0,alimiter=limit=0.9[a]")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(fil), "-map", "0:v", "-map", "[a]",
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{duracao(video):.3f}", saida], check=True)
+
+# ---------------- camera + render ----------------
+def camera(sh, lt):
+    c = sh.get("camera", {}); dur = max(.1, sh["fim"] - sh["inicio"])
+    de = c.get("de", [540, 960, 1.0, 0]); para = c.get("para", [de[0], de[1], de[2] * 1.08, de[3] if len(de) > 3 else 0])
+    de = list(de) + [0] * (4 - len(de)); para = list(para) + [0] * (4 - len(para))
+    k = ease(lt / dur, c.get("ease", "inout"))
+    cx, cy, z, rot = (lerp(a, b, k) for a, b in zip(de, para))
+    tre = c.get("tremor", 0)
+    for v in sh.get("vfx", []):
+        if v["tipo"] == "tremor" and v.get("em", 0) <= lt <= v.get("em", 0) + v.get("dur", 1.2): tre = max(tre, v.get("forca", 18))
+    if tre:
+        cx += math.sin(lt * 53) * tre; cy += math.cos(lt * 47) * tre
+    return cx, cy, max(.6, z), rot
+
+def montar_quadro(sh, lt, t):
+    CABECAS.clear()
+    cx, cy, z, rot = camera(sh, lt)
+    vw, vh = W / z * S, H / z * S; x0, y0 = cx * S - vw / 2, cy * S - vh / 2
+    bg = sh["_bg"]
+    fr = bg.crop((int(x0), int(y0), int(x0 + vw), int(y0 + vh))).resize((W, H), Image.BILINEAR)
+    fator = W / vw
+    def w2s(x, y): return ((x - x0) * fator, (y - y0) * fator)
+    def p2s(x, y): return w2s(x * S, y * S)  # coordenadas do projeto (1080x1920)
+    if sh.get("_dyn"): sh["_dyn"](fr, t, w2s, fator, lt)
+    dur = max(.1, sh["fim"] - sh["inicio"]); kk = clamp(lt / dur)
+    itens = []
+    for p in sh.get("props", []): itens.append((p.get("y", 1500), "p", p))
+    for a in sh.get("atores", []): itens.append((lerp(a.get("y", 1650), a.get("para", [0, a.get("y", 1650)])[1], kk) if a.get("para") else a.get("y", 1650), "a", a))
+    for _, tp, o in sorted(itens, key=lambda x: x[0]):
+        if lt < o.get("em", 0) or ("ate" in o and lt > o["ate"]): continue
+        if tp == "p":
+            img = o["_img"]; sx, sy = p2s(o.get("x", 540), o.get("y", 1500)); e = fator * S * o.get("escala", 1)
+            e *= (1 - (1 - ease((lt - o.get("em", 0)) / .25, "out")) * .3) if o.get("pop") else 1
+            im = img.resize((max(1, int(img.width * e)), max(1, int(img.height * e))), Image.BILINEAR)
+            fr.alpha_composite(im, (int(sx - im.width / 2), int(sy - im.height)))
+        else:
+            ka = ease((lt - o.get("em", 0)) / max(.1, o.get("dur_mov", dur - o.get("em", 0))), "inout") if o.get("para") else 0
+            x = lerp(o.get("x", 540), o["para"][0], ka) if o.get("para") else o.get("x", 540)
+            y = lerp(o.get("y", 1650), o["para"][1], ka) if o.get("para") else o.get("y", 1650)
+            fala = o.get("fala_em") and any(a_ <= lt <= b_ for a_, b_ in o["fala_em"])
+            e = fator * S * .5  # 1 px do boneco base = 0,5 unidade do projeto
+            img, (ax, ay) = desenhar_boneco(dict(o, fala=fala or o.get("fala")), t, e)
+            sx, sy = p2s(x, y); es = e * o.get("escala", 1)
+            if o.get("sombra", True): sombra_chao(fr, sx, sy, int(150 * es), int(30 * es), 90)
+            fr.alpha_composite(img, (int(sx - ax), int(sy - ay)))
+            hr = 122 * e * o.get("escala", 1); hy_ = sy - 595 * e * o.get("escala", 1)
+            CABECAS.append((sx - hr * 1.3, hy_ - hr * 1.9, sx + hr * 1.3, hy_ + hr * 1.15))
+    for v in sh.get("vfx", []):
+        em = v.get("em", 0)
+        if v["tipo"] == "explosao" and em <= lt <= em + v.get("dur", 1.4):
+            sx, sy = p2s(v.get("x", 540), v.get("y", 1100)); vfx_explosao(fr, (lt - em) / v.get("dur", 1.4), sx, sy, v.get("tam", 500) * fator * S)
+        elif v["tipo"] in ("chuva", "poeira"): vfx_particulas(fr, t, v["tipo"], w2s)
+        elif v["tipo"] == "brilho" and lt >= em:
+            sx, sy = p2s(v.get("x", 540), v.get("y", 800)); brilho(fr, int(sx), int(sy), int(v.get("raio", 300) * fator), tuple(v.get("cor", (255, 230, 160))), v.get("forca", 160))
+    if abs(rot) > .05: fr = _rot(fr, rot)
+    # foco raso: desfoca o fundo em closes (simula profundidade de campo) -> feito no bg pre-processado
+    gr = sh.get("_grade")
+    if gr: fr = Image.blend(fr, Image.new("RGBA", (W, H), gr + (255,)), sh.get("forca_grade", .12))
+    fr.alpha_composite(VINHETA)
+    return fr
+
+def _rot(fr, rot):
+    z = 1 + abs(math.sin(math.radians(rot))) * 1.2
+    big = fr.resize((int(W * z), int(H * z)), Image.BILINEAR).rotate(rot, resample=Image.BILINEAR)
+    return big.crop(((big.width - W) // 2, (big.height - H) // 2, (big.width - W) // 2 + W, (big.height - H) // 2 + H))
+
+def whip(fr, k, direcao=1):
+    """borrão de movimento horizontal + deslocamento (chicote)"""
+    forca = math.sin(k * math.pi); n = 7; desl = int(220 * forca) * direcao
+    if forca < .05: return fr
+    acc = None
+    for i in range(n):
+        off = int(desl * (i / (n - 1) - .5) * 2)
+        sh = ImageChops.offset(fr, off, 0)
+        acc = sh if acc is None else Image.blend(acc, sh, 1 / (i + 1))
+    return acc
+
+def resolver_camera(sh):
+    """camera de/para pode ser [cx,cy,zoom,rot] ou {"ator":i,"parte":"rosto|corpo|pes","zoom":z,"dx":0,"dy":0,"rot":0}
+    -> enquadra o ator automaticamente (rosto = close; corpo = plano medio)."""
+    c = sh.get("camera", {})
+    for k in ("de", "para"):
+        v = c.get(k)
+        if isinstance(v, dict):
+            a = sh["atores"][v.get("ator", 0)]; e = a.get("escala", 1)
+            x, y = (a["para"] if (k == "para" and a.get("para")) else (a.get("x", 540), a.get("y", 1650)))
+            alt = {"rosto": 300, "corpo": 190, "pes": 0}.get(v.get("parte", "rosto"), 300) * e
+            # rosto um pouco acima do centro da tela (a legenda fica em ~70%)
+            z = v.get("zoom", 3.0); off = {"rosto": -150, "corpo": -60, "pes": 0}.get(v.get("parte", "rosto"), 0) / z
+            c[k] = [x + v.get("dx", 0), y - alt - off + v.get("dy", 0), z, v.get("rot", 0)]
+    if "de" in c and "para" not in c:
+        d = c["de"]; c["para"] = [d[0], d[1], d[2] * c.get("push", 1.08), d[3] if len(d) > 3 else 0]
+    sh["camera"] = c
+
+
+def carregar_extras(cfg):
+    arq = cfg.get("extras")
+    if arq and os.path.exists(arq):
+        spec = importlib.util.spec_from_file_location("extras", arq); mod = importlib.util.module_from_spec(spec); mod.M = sys.modules[__name__]; spec.loader.exec_module(mod)
+        CENARIOS.update(getattr(mod, "CENARIOS", {})); PROPS.update(getattr(mod, "PROPS", {}))
+
+VINHETA = None
+CABECAS = []
+
+def y_legenda_livre(y, h, w=500):
+    """legenda nunca em cima de rosto: tenta y padrao, depois abaixo das cabecas, depois acima"""
+    def bate(yc): return any(not (yc + h / 2 < b[1] or yc - h / 2 > b[3]) and b[2] > W / 2 - w / 2 and b[0] < W / 2 + w / 2 for b in CABECAS)
+    if not bate(y): return y
+    for yc in [max(b[3] for b in CABECAS) + h / 2 + 20, min(b[1] for b in CABECAS) - h / 2 - 20, 1700, 380]:
+        if 260 < yc < H - 180 and not bate(yc): return yc
+    return y
+
+def main(cfg_path, saida):
+    global VINHETA
+    base = os.path.dirname(os.path.abspath(cfg_path)); cfg = json.load(open(cfg_path, encoding="utf-8")); os.chdir(base)
+    carregar_extras(cfg); VINHETA = vinheta(W, H, cfg.get("vinheta", 150))
+    audio = cfg.get("audio"); sem_audio = cfg.get("sem_audio") or not audio
+    dur = cfg["duracao"] if sem_audio else duracao(audio)
+    if cfg.get("palavras") and os.path.exists(cfg["palavras"]): pal = json.load(open(cfg["palavras"], encoding="utf-8"))
+    else: pal = palavras_estimadas(cfg["roteiro"], dur)
+    leg = blocos_legenda(pal)
+    for b in leg: b["img"] = render_legenda(b["t"])
+    shots = cfg["shots"]; eventos = []
+    cache_bg = {}
+    for i, sh in enumerate(shots):
+        if "fim" not in sh: sh["fim"] = shots[i + 1]["inicio"] if i + 1 < len(shots) else dur
+        resolver_camera(sh)
+        cp = sh.get("cenario", {"tipo": "cor"}); chave = json.dumps(cp, sort_keys=True)
+        if chave not in cache_bg:
+            img, dyn = CENARIOS[cp.get("tipo", "cor")](cp); cache_bg[chave] = (img, dyn, {})
+        img, dyn, blurs = cache_bg[chave]
+        foco = sh.get("desfoque_fundo", 0)
+        if foco:
+            if foco not in blurs: blurs[foco] = img.filter(ImageFilter.GaussianBlur(foco))
+            img = blurs[foco]
+        sh["_bg"], sh["_dyn"] = img, dyn
+        lz = sh.get("luz_cor") or cp.get("luz")
+        sh["_grade"] = {"quente": (255, 150, 60), "fria": (60, 110, 255), "noite": (30, 50, 140), "por_do_sol": (255, 120, 80)}.get(lz) if isinstance(lz, str) else (tuple(lz) if lz else None)
+        for p in sh.get("props", []): p["_img"] = PROPS[p["tipo"]](p)
+        tr = sh.get("transicao", "corte")
+        if i > 0 and tr == "whip": eventos.append((sh["inicio"] - .12, "whoosh"))
+        for v in sh.get("vfx", []):
+            if v["tipo"] == "explosao": eventos.append((sh["inicio"] + v.get("em", 0), "impacto"))
+            if v["tipo"] == "tremor": eventos.append((sh["inicio"] + v.get("em", 0), "rumble"))
+        for s_ in sh.get("sfx", []): eventos.append((sh["inicio"] + s_.get("em", 0), s_["nome"]))
+    ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "_video.mp4"], stdin=subprocess.PIPE)
+    n = int(dur * FPS) + 1
+    for fi in range(n):
+        t = fi / FPS
+        idx = max([i for i, s in enumerate(shots) if s["inicio"] <= t] or [0]); sh = shots[idx]; lt = t - sh["inicio"]
+        fr = montar_quadro(sh, lt, t)
+        tr = sh.get("transicao", "corte")
+        if idx > 0:
+            if tr == "dissolve" and lt < .35:
+                prev = shots[idx - 1]; cab = list(CABECAS); fr = Image.blend(montar_quadro(prev, t - prev["inicio"], t), fr, ease(lt / .35)); CABECAS[:] = cab
+            elif tr == "whip" and lt < .12:
+                fr = whip(fr, .5 + lt / .24, sh.get("dir_whip", 1))
+            elif tr == "flash" and lt < .25:
+                fr = Image.blend(fr, Image.new("RGBA", (W, H), (255, 255, 255, 255)), 1 - lt / .25)
+        if idx + 1 < len(shots) and shots[idx + 1].get("transicao") == "whip" and shots[idx + 1]["inicio"] - t < .12:
+            fr = whip(fr, (.12 - (shots[idx + 1]["inicio"] - t)) / .24, shots[idx + 1].get("dir_whip", 1))
+        if sh.get("texto_tela") and lt >= sh["texto_tela"].get("em", 0):
+            tt = sh["texto_tela"]; f = fonte(tt.get("tam", 64)); d = ImageDraw.Draw(fr)
+            d.text((W / 2, tt.get("y", 1550)), tt["texto"], font=f, fill=(255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(20, 30, 60))
+        b = next((x for x in leg if x["ini"] - .03 <= t < x["fim"]), None)
+        if b and not sh.get("sem_legenda"):
+            e = 1 + .08 * (1 - ease((t - b["ini"]) / .1, "out")); img = b["img"]
+            if e > 1.005: img = img.resize((int(img.width * e), int(img.height * e)), Image.BILINEAR)
+            yl = y_legenda_livre(cfg.get("y_legenda", Y_LEGENDA), b["img"].height, b["img"].width)
+            if b.get("_y") is not None and abs(b["_y"] - yl) < 200 and b.get("_sh") == idx: yl = b["_y"]
+            b["_y"], b["_sh"] = yl, idx
+            fr.alpha_composite(img, (int(W / 2 - img.width / 2), int(yl - img.height / 2)))
+        ff.stdin.write(fr.convert("RGB").tobytes())
+        if fi % 300 == 0: print(f"{fi}/{n}", flush=True)
+    ff.stdin.close(); ff.wait()
+    if sem_audio: os.replace("_video.mp4", saida)
+    else: mixar(cfg, "_video.mp4", audio, eventos, saida); os.remove("_video.mp4")
+    print("OK", saida)
+
+if __name__ == "__main__":
+    main(sys.argv[1], os.path.abspath(sys.argv[2]))

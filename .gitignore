@@ -1,0 +1,4 @@
+*.mp4
+*.mp3
+_sfx_*.wav
+__pycache__/

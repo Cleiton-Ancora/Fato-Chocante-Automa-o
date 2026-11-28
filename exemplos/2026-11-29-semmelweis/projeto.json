@@ -1,0 +1,1712 @@
+{
+ "palavras": "palavras.json",
+ "extras": "extras.py",
+ "shots": [
+  {
+   "cenario": {
+    "tipo": "porta"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "corpo",
+     "zoom": 2.7,
+     "dx": 40
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 3.64
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      95,
+      60,
+      35
+     ],
+     "roupa": [
+      55,
+      70,
+      115
+     ],
+     "detalhe": "gravata",
+     "bigode": true,
+     "seed": 1,
+     "x": 430,
+     "y": 1700,
+     "escala": 1.15,
+     "expr": "convencido",
+     "pose": "segura",
+     "olhar": "dir"
+    }
+   ],
+   "props": [
+    {
+     "tipo": "bacia",
+     "x": 760,
+     "y": 1720,
+     "escala": 1.0
+    }
+   ],
+   "inicio": 0.0,
+   "id": "A1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "maos"
+   },
+   "camera": {
+    "de": [
+     540,
+     1050,
+     1.25
+    ],
+    "para": [
+     540,
+     1080,
+     1.45
+    ]
+   },
+   "inicio": 1.322,
+   "id": "A2"
+  },
+  {
+   "transicao": "whip",
+   "cenario": {
+    "tipo": "porta"
+   },
+   "camera": {
+    "de": [
+     540,
+     1250,
+     1.45,
+     -2
+    ],
+    "para": [
+     540,
+     1230,
+     1.7,
+     2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cartola",
+     "cor_chapeu": [
+      35,
+      35,
+      40
+     ],
+     "roupa": [
+      45,
+      45,
+      52
+     ],
+     "detalhe": "botoes",
+     "seed": 2,
+     "x": 280,
+     "y": 1640,
+     "expr": "rindo",
+     "pose": "aponta"
+    },
+    {
+     "chapeu": "cartola",
+     "cor_chapeu": [
+      30,
+      30,
+      34
+     ],
+     "roupa": [
+      35,
+      35,
+      40
+     ],
+     "bigode": true,
+     "detalhe": "botoes",
+     "seed": 4,
+     "x": 540,
+     "y": 1600,
+     "escala": 1.05,
+     "expr": "rindo",
+     "pose": "cintura"
+    },
+    {
+     "chapeu": "coco",
+     "cor_chapeu": [
+      35,
+      35,
+      40
+     ],
+     "roupa": [
+      45,
+      45,
+      52
+     ],
+     "detalhe": "botoes",
+     "seed": 3,
+     "bigode": true,
+     "x": 800,
+     "y": 1640,
+     "expr": "rindo",
+     "pose": "aponta",
+     "espelhar": true
+    }
+   ],
+   "inicio": 3.109,
+   "id": "B1"
+  },
+  {
+   "transicao": "dissolve",
+   "cenario": {
+    "tipo": "viena",
+    "luz": "por_do_sol"
+   },
+   "camera": {
+    "de": [
+     540,
+     1000,
+     1.05
+    ],
+    "para": [
+     540,
+     940,
+     1.2
+    ]
+   },
+   "texto_tela": {
+    "texto": "VIENA, 1847",
+    "em": 0.2,
+    "y": 330,
+    "tam": 80
+   },
+   "inicio": 4.896,
+   "id": "C1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "porta",
+    "placa": "ALA DOS MÉDICOS"
+   },
+   "camera": {
+    "de": [
+     540,
+     980,
+     1.4
+    ],
+    "para": [
+     540,
+     940,
+     1.6
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cartola",
+     "cor_chapeu": [
+      35,
+      35,
+      40
+     ],
+     "roupa": [
+      45,
+      45,
+      52
+     ],
+     "detalhe": "botoes",
+     "seed": 2,
+     "x": 800,
+     "y": 1500,
+     "escala": 0.75,
+     "expr": "convencido",
+     "pose": "cruzado",
+     "espelhar": true
+    }
+   ],
+   "inicio": 7.747,
+   "id": "C2"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "enfermaria",
+    "luz": "fria"
+   },
+   "camera": {
+    "de": [
+     540,
+     1150,
+     1.15
+    ],
+    "para": [
+     540,
+     1120,
+     1.35
+    ]
+   },
+   "texto_tela": {
+    "texto": "1 EM CADA 10",
+    "em": 0.3,
+    "y": 360,
+    "tam": 96
+   },
+   "luz_cor": "fria",
+   "inicio": 8.981,
+   "id": "D1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "enfermaria",
+    "luz": "noite"
+   },
+   "desfoque_fundo": 6,
+   "camera": {
+    "de": [
+     440,
+     1300,
+     2.2,
+     3
+    ],
+    "para": [
+     520,
+     1330,
+     2.6,
+     0
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "coco",
+     "cor_chapeu": [
+      35,
+      35,
+      40
+     ],
+     "roupa": [
+      45,
+      45,
+      52
+     ],
+     "detalhe": "botoes",
+     "seed": 3,
+     "bigode": true,
+     "x": 540,
+     "y": 1700,
+     "escala": 0.9,
+     "expr": "triste",
+     "pose": "normal"
+    }
+   ],
+   "luz_cor": "noite",
+   "inicio": 10.471,
+   "id": "D2"
+  },
+  {
+   "transicao": "whip",
+   "cenario": {
+    "tipo": "enfermaria",
+    "luz": "quente"
+   },
+   "camera": {
+    "de": [
+     540,
+     1300,
+     1.5
+    ],
+    "para": [
+     560,
+     1280,
+     1.75
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "bandana",
+     "cor_chapeu": [
+      245,
+      245,
+      245
+     ],
+     "roupa": [
+      70,
+      110,
+      170
+     ],
+     "detalhe": "avental",
+     "seed": 6,
+     "x": 380,
+     "y": 1680,
+     "expr": "feliz",
+     "pose": "explica"
+    },
+    {
+     "chapeu": "bandana",
+     "cor_chapeu": [
+      235,
+      225,
+      215
+     ],
+     "roupa": [
+      185,
+      120,
+      165
+     ],
+     "largura_corpo": 250,
+     "seed": 5,
+     "x": 720,
+     "y": 1690,
+     "expr": "feliz",
+     "espelhar": true
+    }
+   ],
+   "luz_cor": "quente",
+   "inicio": 12.003,
+   "id": "E1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "porta",
+    "placa": "ALA DOS MÉDICOS",
+    "parede": [
+     150,
+     130,
+     105
+    ]
+   },
+   "desfoque_fundo": 7,
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 3.36
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 4.2,
+     "rot": -2
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "bandana",
+     "cor_chapeu": [
+      235,
+      225,
+      215
+     ],
+     "roupa": [
+      185,
+      120,
+      165
+     ],
+     "largura_corpo": 250,
+     "seed": 5,
+     "x": 540,
+     "y": 1760,
+     "expr": "triste",
+     "pose": "segura",
+     "suor": true,
+     "fala": true
+    }
+   ],
+   "inicio": 14.173,
+   "id": "F1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "porta",
+    "placa": "ALA DOS MÉDICOS"
+   },
+   "camera": {
+    "de": [
+     540,
+     1200,
+     1.4
+    ],
+    "para": [
+     540,
+     1180,
+     1.6
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cartola",
+     "cor_chapeu": [
+      35,
+      35,
+      40
+     ],
+     "roupa": [
+      45,
+      45,
+      52
+     ],
+     "detalhe": "botoes",
+     "seed": 2,
+     "x": 540,
+     "y": 1600,
+     "expr": "convencido",
+     "pose": "cruzado"
+    },
+    {
+     "chapeu": "bandana",
+     "cor_chapeu": [
+      235,
+      225,
+      215
+     ],
+     "roupa": [
+      185,
+      120,
+      165
+     ],
+     "largura_corpo": 250,
+     "seed": 5,
+     "x": 300,
+     "y": 1760,
+     "escala": 0.9,
+     "expr": "assustado",
+     "pose": "segura",
+     "olhar": "dir"
+    }
+   ],
+   "inicio": 16.13,
+   "id": "F2"
+  },
+  {
+   "transicao": "whip",
+   "cenario": {
+    "tipo": "viena",
+    "luz": "noite"
+   },
+   "camera": {
+    "de": [
+     540,
+     1250,
+     1.5
+    ],
+    "para": [
+     520,
+     1230,
+     1.75
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "bandana",
+     "cor_chapeu": [
+      235,
+      225,
+      215
+     ],
+     "roupa": [
+      185,
+      120,
+      165
+     ],
+     "largura_corpo": 250,
+     "seed": 5,
+     "x": 760,
+     "y": 1720,
+     "para": [
+      420,
+      1730
+     ],
+     "expr": "assustado",
+     "pose": "segura",
+     "andando": true,
+     "suor": true
+    }
+   ],
+   "luz_cor": "noite",
+   "inicio": 17.577,
+   "id": "F3"
+  },
+  {
+   "transicao": "dissolve",
+   "cenario": {
+    "tipo": "enfermaria",
+    "luz": "noite"
+   },
+   "desfoque_fundo": 8,
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "corpo",
+     "zoom": 1.8
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 4.48
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      95,
+      60,
+      35
+     ],
+     "roupa": [
+      55,
+      70,
+      115
+     ],
+     "detalhe": "gravata",
+     "bigode": true,
+     "seed": 1,
+     "x": 540,
+     "y": 1700,
+     "expr": "pensando",
+     "pose": "mao_cabeca",
+     "olhar": "esq"
+    }
+   ],
+   "luz_cor": "noite",
+   "inicio": 19.62,
+   "id": "G1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "enfermaria",
+    "luz": "noite"
+   },
+   "camera": {
+    "de": [
+     540,
+     1250,
+     1.3
+    ],
+    "para": [
+     540,
+     1230,
+     1.5
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cartola",
+     "cor_chapeu": [
+      35,
+      35,
+      40
+     ],
+     "roupa": [
+      45,
+      45,
+      52
+     ],
+     "detalhe": "botoes",
+     "seed": 2,
+     "x": 300,
+     "y": 1650,
+     "para": [
+      560,
+      1640
+     ],
+     "expr": "neutro",
+     "andando": true
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      95,
+      60,
+      35
+     ],
+     "roupa": [
+      55,
+      70,
+      115
+     ],
+     "detalhe": "gravata",
+     "bigode": true,
+     "seed": 1,
+     "x": 840,
+     "y": 1690,
+     "escala": 0.9,
+     "expr": "desconfiado",
+     "olhar": "esq",
+     "espelhar": true
+    }
+   ],
+   "luz_cor": "noite",
+   "inicio": 20.811,
+   "id": "G2"
+  },
+  {
+   "transicao": "whip",
+   "cenario": {
+    "tipo": "autopsia"
+   },
+   "camera": {
+    "de": [
+     540,
+     1100,
+     1.15
+    ],
+    "para": [
+     540,
+     1080,
+     1.3
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cartola",
+     "cor_chapeu": [
+      35,
+      35,
+      40
+     ],
+     "roupa": [
+      45,
+      45,
+      52
+     ],
+     "detalhe": "botoes",
+     "seed": 2,
+     "x": 300,
+     "y": 1500,
+     "escala": 0.85,
+     "expr": "neutro",
+     "pose": "explica"
+    },
+    {
+     "chapeu": "coco",
+     "cor_chapeu": [
+      35,
+      35,
+      40
+     ],
+     "roupa": [
+      45,
+      45,
+      52
+     ],
+     "detalhe": "botoes",
+     "seed": 3,
+     "bigode": true,
+     "x": 790,
+     "y": 1500,
+     "escala": 0.85,
+     "expr": "convencido",
+     "espelhar": true
+    }
+   ],
+   "luz_cor": "fria",
+   "inicio": 22.088,
+   "id": "H1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "autopsia"
+   },
+   "camera": {
+    "de": [
+     560,
+     1300,
+     1.8,
+     -3
+    ],
+    "para": [
+     540,
+     1290,
+     2.1,
+     0
+    ]
+   },
+   "luz_cor": "fria",
+   "atores": [
+    {
+     "chapeu": "coco",
+     "cor_chapeu": [
+      35,
+      35,
+      40
+     ],
+     "roupa": [
+      45,
+      45,
+      52
+     ],
+     "detalhe": "botoes",
+     "seed": 3,
+     "bigode": true,
+     "x": 690,
+     "y": 1500,
+     "escala": 0.85,
+     "expr": "convencido",
+     "pose": "explica",
+     "espelhar": true
+    }
+   ],
+   "inicio": 23.534,
+   "id": "H2"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "porta"
+   },
+   "camera": {
+    "de": [
+     480,
+     1250,
+     1.5
+    ],
+    "para": [
+     600,
+     1230,
+     1.6
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cartola",
+     "cor_chapeu": [
+      35,
+      35,
+      40
+     ],
+     "roupa": [
+      45,
+      45,
+      52
+     ],
+     "detalhe": "botoes",
+     "seed": 2,
+     "x": 180,
+     "y": 1720,
+     "para": [
+      620,
+      1700
+     ],
+     "escala": 1.0,
+     "expr": "convencido",
+     "andando": true
+    }
+   ],
+   "inicio": 24.811,
+   "id": "I1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "maos",
+    "sujas": true,
+    "fundo": [
+     80,
+     50,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     540,
+     1050,
+     1.3
+    ],
+    "para": [
+     540,
+     1020,
+     1.6
+    ]
+   },
+   "inicio": 25.917,
+   "id": "I2"
+  },
+  {
+   "transicao": "whip",
+   "cenario": {
+    "tipo": "porta"
+   },
+   "camera": {
+    "de": [
+     540,
+     1300,
+     1.35
+    ],
+    "para": [
+     580,
+     1300,
+     1.55
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      95,
+      60,
+      35
+     ],
+     "roupa": [
+      55,
+      70,
+      115
+     ],
+     "detalhe": "gravata",
+     "bigode": true,
+     "seed": 1,
+     "x": 400,
+     "y": 1720,
+     "escala": 1.1,
+     "expr": "convencido",
+     "pose": "segura",
+     "olhar": "dir"
+    }
+   ],
+   "props": [
+    {
+     "tipo": "bacia",
+     "x": 760,
+     "y": 1740,
+     "escala": 1.0,
+     "em": 0.4,
+     "pop": true
+    }
+   ],
+   "inicio": 27.024,
+   "id": "J1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "maos"
+   },
+   "camera": {
+    "de": [
+     540,
+     1150,
+     1.05
+    ],
+    "para": [
+     540,
+     1120,
+     1.3
+    ]
+   },
+   "sfx": [
+    {
+     "em": 0.1,
+     "nome": "pop"
+    }
+   ],
+   "inicio": 27.747,
+   "id": "J2"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "porta"
+   },
+   "desfoque_fundo": 7,
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 3.64
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 4.62
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      95,
+      60,
+      35
+     ],
+     "roupa": [
+      55,
+      70,
+      115
+     ],
+     "detalhe": "gravata",
+     "bigode": true,
+     "seed": 1,
+     "x": 540,
+     "y": 1720,
+     "expr": "bravo",
+     "pose": "aponta",
+     "fala": true
+    }
+   ],
+   "inicio": 29.662,
+   "id": "K1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "porta"
+   },
+   "camera": {
+    "de": [
+     540,
+     1250,
+     1.5,
+     3
+    ],
+    "para": [
+     540,
+     1240,
+     1.75,
+     -3
+    ],
+    "tremor": 4
+   },
+   "atores": [
+    {
+     "chapeu": "cartola",
+     "cor_chapeu": [
+      35,
+      35,
+      40
+     ],
+     "roupa": [
+      45,
+      45,
+      52
+     ],
+     "detalhe": "botoes",
+     "seed": 2,
+     "x": 270,
+     "y": 1650,
+     "expr": "rindo",
+     "pose": "aponta"
+    },
+    {
+     "chapeu": "cartola",
+     "cor_chapeu": [
+      30,
+      30,
+      34
+     ],
+     "roupa": [
+      35,
+      35,
+      40
+     ],
+     "bigode": true,
+     "detalhe": "botoes",
+     "seed": 4,
+     "x": 540,
+     "y": 1610,
+     "expr": "rindo",
+     "pose": "cintura"
+    },
+    {
+     "chapeu": "coco",
+     "cor_chapeu": [
+      35,
+      35,
+      40
+     ],
+     "roupa": [
+      45,
+      45,
+      52
+     ],
+     "detalhe": "botoes",
+     "seed": 3,
+     "bigode": true,
+     "x": 810,
+     "y": 1650,
+     "expr": "rindo",
+     "pose": "aponta",
+     "espelhar": true
+    }
+   ],
+   "inicio": 31.279,
+   "id": "L1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "porta"
+   },
+   "desfoque_fundo": 7,
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 3.64,
+     "rot": 2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 4.48
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cartola",
+     "cor_chapeu": [
+      30,
+      30,
+      34
+     ],
+     "roupa": [
+      35,
+      35,
+      40
+     ],
+     "bigode": true,
+     "detalhe": "botoes",
+     "seed": 4,
+     "x": 540,
+     "y": 1720,
+     "expr": "convencido",
+     "pose": "explica",
+     "fala": true
+    }
+   ],
+   "inicio": 32.556,
+   "id": "M1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "enfermaria",
+    "luz": "dia"
+   },
+   "camera": {
+    "de": [
+     540,
+     1300,
+     1.5
+    ],
+    "para": [
+     540,
+     1280,
+     1.8
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      95,
+      60,
+      35
+     ],
+     "roupa": [
+      55,
+      70,
+      115
+     ],
+     "detalhe": "gravata",
+     "bigode": true,
+     "seed": 1,
+     "x": 380,
+     "y": 1690,
+     "expr": "sorriso_largo",
+     "pose": "bracos_cima"
+    },
+    {
+     "chapeu": "bandana",
+     "cor_chapeu": [
+      235,
+      225,
+      215
+     ],
+     "roupa": [
+      185,
+      120,
+      165
+     ],
+     "largura_corpo": 250,
+     "seed": 5,
+     "x": 720,
+     "y": 1700,
+     "expr": "feliz",
+     "espelhar": true
+    }
+   ],
+   "luz_cor": "quente",
+   "inicio": 34.343,
+   "id": "N1"
+  },
+  {
+   "transicao": "flash",
+   "cenario": {
+    "tipo": "grafico",
+    "t2": 1.5
+   },
+   "camera": {
+    "de": [
+     540,
+     1150,
+     1.0
+    ],
+    "para": [
+     540,
+     1150,
+     1.1
+    ]
+   },
+   "inicio": 36.3,
+   "id": "N2"
+  },
+  {
+   "transicao": "whip",
+   "cenario": {
+    "tipo": "porta",
+    "parede": [
+     140,
+     90,
+     80
+    ]
+   },
+   "desfoque_fundo": 7,
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 3.22
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 4.2
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cartola",
+     "cor_chapeu": [
+      30,
+      30,
+      34
+     ],
+     "roupa": [
+      35,
+      35,
+      40
+     ],
+     "bigode": true,
+     "detalhe": "botoes",
+     "seed": 4,
+     "x": 540,
+     "y": 1720,
+     "expr": "bravo",
+     "pose": "cruzado",
+     "rosto": [
+      170,
+      110,
+      200
+     ],
+     "vapor": true
+    }
+   ],
+   "luz_cor": [
+    255,
+    80,
+    60
+   ],
+   "inicio": 39.79,
+   "id": "P1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "porta",
+    "parede": [
+     120,
+     120,
+     130
+    ]
+   },
+   "camera": {
+    "de": [
+     540,
+     1250,
+     1.4
+    ],
+    "para": [
+     450,
+     1260,
+     1.55
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      95,
+      60,
+      35
+     ],
+     "roupa": [
+      55,
+      70,
+      115
+     ],
+     "detalhe": "gravata",
+     "bigode": true,
+     "seed": 1,
+     "x": 760,
+     "y": 1760,
+     "para": [
+      330,
+      1770
+     ],
+     "escala": 1.2,
+     "expr": "triste",
+     "pose": "segura",
+     "andando": true
+    }
+   ],
+   "luz_cor": "fria",
+   "inicio": 42.088,
+   "id": "Q1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "porta"
+   },
+   "camera": {
+    "de": [
+     540,
+     1240,
+     1.9,
+     -4
+    ],
+    "para": [
+     540,
+     1240,
+     2.2,
+     3
+    ],
+    "tremor": 5
+   },
+   "atores": [
+    {
+     "chapeu": "cartola",
+     "cor_chapeu": [
+      35,
+      35,
+      40
+     ],
+     "roupa": [
+      45,
+      45,
+      52
+     ],
+     "detalhe": "botoes",
+     "seed": 2,
+     "x": 330,
+     "y": 1660,
+     "expr": "rindo",
+     "pose": "aponta"
+    },
+    {
+     "chapeu": "coco",
+     "cor_chapeu": [
+      35,
+      35,
+      40
+     ],
+     "roupa": [
+      45,
+      45,
+      52
+     ],
+     "detalhe": "botoes",
+     "seed": 3,
+     "bigode": true,
+     "x": 750,
+     "y": 1660,
+     "expr": "rindo",
+     "pose": "aponta",
+     "espelhar": true
+    }
+   ],
+   "inicio": 43.237,
+   "id": "R1"
+  },
+  {
+   "transicao": "dissolve",
+   "cenario": {
+    "tipo": "hospicio"
+   },
+   "vfx": [
+    {
+     "tipo": "chuva"
+    }
+   ],
+   "camera": {
+    "de": [
+     540,
+     1050,
+     1.05
+    ],
+    "para": [
+     540,
+     1000,
+     1.3
+    ]
+   },
+   "luz_cor": "noite",
+   "inicio": 44.386,
+   "id": "S1"
+  },
+  {
+   "transicao": "dissolve",
+   "cenario": {
+    "tipo": "maos",
+    "sujas": true,
+    "fundo": [
+     40,
+     45,
+     70
+    ]
+   },
+   "camera": {
+    "de": [
+     540,
+     1000,
+     1.6
+    ],
+    "para": [
+     540,
+     980,
+     2.1
+    ]
+   },
+   "inicio": 45.747,
+   "id": "T1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "microscopio"
+   },
+   "camera": {
+    "de": [
+     540,
+     800,
+     1.0
+    ],
+    "para": [
+     540,
+     800,
+     1.15
+    ]
+   },
+   "texto_tela": {
+    "texto": "GERME",
+    "em": 1.0,
+    "y": 1640,
+    "tam": 90
+   },
+   "inicio": 46.683,
+   "id": "U1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "enfermaria",
+    "luz": "noite"
+   },
+   "desfoque_fundo": 8,
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 3.92
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 4.76
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      95,
+      60,
+      35
+     ],
+     "roupa": [
+      55,
+      70,
+      115
+     ],
+     "detalhe": "gravata",
+     "bigode": true,
+     "seed": 1,
+     "x": 540,
+     "y": 1720,
+     "expr": "pensando",
+     "pose": "mao_cabeca"
+    }
+   ],
+   "luz_cor": "noite",
+   "inicio": 49.024,
+   "id": "U2"
+  },
+  {
+   "transicao": "dissolve",
+   "cenario": {
+    "tipo": "enfermaria",
+    "luz": "noite"
+   },
+   "desfoque_fundo": 8,
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 3.36
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 4.2
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      95,
+      60,
+      35
+     ],
+     "roupa": [
+      55,
+      70,
+      115
+     ],
+     "detalhe": "gravata",
+     "bigode": true,
+     "seed": 1,
+     "x": 540,
+     "y": 1720,
+     "expr": "triste",
+     "pose": "mao_cabeca"
+    }
+   ],
+   "luz_cor": "noite",
+   "inicio": 49.747,
+   "id": "V1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "enfermaria",
+    "luz": "noite",
+    "pacientes": true
+   },
+   "camera": {
+    "de": [
+     540,
+     1250,
+     1.2
+    ],
+    "para": [
+     540,
+     1300,
+     1.45
+    ]
+   },
+   "luz_cor": "noite",
+   "inicio": 52.173,
+   "id": "V2"
+  },
+  {
+   "transicao": "whip",
+   "cenario": {
+    "tipo": "microscopio"
+   },
+   "camera": {
+    "de": [
+     540,
+     800,
+     1.1
+    ],
+    "para": [
+     540,
+     800,
+     1.4
+    ]
+   },
+   "inicio": 53.407,
+   "id": "W1"
+  },
+  {
+   "transicao": "flash",
+   "cenario": {
+    "tipo": "microscopio",
+    "forte": true
+   },
+   "camera": {
+    "de": [
+     540,
+     800,
+     1.5,
+     0
+    ],
+    "para": [
+     540,
+     800,
+     2.1,
+     4
+    ],
+    "tremor": 8
+   },
+   "sfx": [
+    {
+     "em": 0.0,
+     "nome": "impacto"
+    }
+   ],
+   "inicio": 54.896,
+   "id": "W2"
+  },
+  {
+   "transicao": "dissolve",
+   "cenario": {
+    "tipo": "porta",
+    "placa": "ALA DOS MÉDICOS"
+   },
+   "desfoque_fundo": 7,
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 3.36
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 4.34
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      95,
+      60,
+      35
+     ],
+     "roupa": [
+      55,
+      70,
+      115
+     ],
+     "detalhe": "gravata",
+     "bigode": true,
+     "seed": 1,
+     "x": 540,
+     "y": 1720,
+     "expr": "convencido",
+     "pose": "cintura"
+    }
+   ],
+   "luz_cor": "quente",
+   "inicio": 56.769,
+   "id": "X0"
+  },
+  {
+   "transicao": "dissolve",
+   "cenario": {
+    "tipo": "hospital"
+   },
+   "camera": {
+    "de": [
+     540,
+     1050,
+     1.05
+    ],
+    "para": [
+     540,
+     1020,
+     1.2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "nenhum",
+     "roupa": [
+      90,
+      170,
+      200
+     ],
+     "detalhe": null,
+     "seed": 7,
+     "x": 260,
+     "y": 1760,
+     "escala": 0.85,
+     "expr": "feliz"
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      40,
+      30,
+      25
+     ],
+     "roupa": [
+      240,
+      240,
+      245
+     ],
+     "seed": 8,
+     "x": 830,
+     "y": 1760,
+     "escala": 0.85,
+     "expr": "neutro",
+     "espelhar": true
+    }
+   ],
+   "inicio": 58.811,
+   "id": "X1"
+  },
+  {
+   "transicao": "corte",
+   "cenario": {
+    "tipo": "hospital"
+   },
+   "camera": {
+    "de": [
+     540,
+     900,
+     1.7
+    ],
+    "para": [
+     540,
+     880,
+     2.3
+    ]
+   },
+   "inicio": 60.556,
+   "id": "Y1"
+  }
+ ],
+ "audio": "voz.mp3",
+ "volume_sfx": 0.3
+}
