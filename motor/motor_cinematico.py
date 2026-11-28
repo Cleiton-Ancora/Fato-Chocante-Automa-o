@@ -4,16 +4,20 @@ Tudo desenhado por codigo (Pillow) quadro a quadro. Camera virtual com push-in/p
 transicoes (corte, whip, dissolve, flash), bonecos "cabeca branca" com expressoes, VFX e legenda 1-2 palavras.
 
 Uso: python3 motor_cinematico.py projeto.json saida.mp4
+V2 (28/11/2026, comparacao com 5 videos do canal): legenda 66 px; saturacao/contraste; "expr_em"/"pose_em" por ator;
+props com "frente": true (primeiro plano com paralaxe/desfoque); vfx "linhas" (impacto|velocidade); camera "parte": "busto";
+camera parada vira push-in; utilitario contorno(im) para o extras.py.
 Extensao por video: "extras": "extras.py" no projeto.json; o arquivo pode registrar
 CENARIOS[nome] = func(p) -> (Image RGBA 1620x2880, dyn ou None) e PROPS[nome] = func(p) -> Image RGBA.
 """
 import json, math, os, random, re, subprocess, sys, importlib.util
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops, ImageEnhance
 
 W, H, FPS = 1080, 1920, 30
 S = 1.5                      # escala do mundo (mundo = 1620x2880, coordenadas do projeto em 1080x1920)
 WW, WH = int(W * S), int(H * S)
-Y_LEGENDA = 1340             # ~70% da altura, igual a referencia
+Y_LEGENDA = 1350             # ~70% da altura (medido na referencia: faixa 69-72%)
+TAM_LEGENDA = 66             # medido na referencia: altura do texto ~48 px em 1920 (V2, 28/11/2026)
 
 # ---------------- utilidades ----------------
 def fonte(t, peso="Bold"):
@@ -65,6 +69,13 @@ def vinheta(w, h, forca=150):
     m = m.point(lambda v: int((255 - v) * forca / 255))
     lay = Image.new("RGBA", (w, h), (0, 0, 0, 0)); lay.putalpha(m)
     return lay
+
+def contorno(im, larg=6, cor_=(22, 22, 26)):
+    """V2: contorno preto em volta de uma camada RGBA (estilo cel-shading da referencia). Usar em props/camadas do extras.py."""
+    a = im.split()[3].point(lambda v: 255 if v > 40 else 0)
+    borda = a.filter(ImageFilter.MaxFilter(larg * 2 + 1))
+    out = Image.new("RGBA", im.size, cor_ + (0,)); out.putalpha(borda)
+    out.alpha_composite(im); return out
 
 def cor(c, padrao=(200, 200, 200)):
     if c is None: return padrao
@@ -397,6 +408,21 @@ def vfx_explosao(fr, k, cx, cy, tam):
         d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=c + (int(255 * (1 - k * .7)),))
     if k < .35: brilho(fr, int(cx), int(cy), int(tam * 1.3), (255, 220, 150), int(255 * (1 - k / .35)))
 
+def vfx_linhas(fr, k, cx, cy, tipo="impacto", seed=3):
+    """V2: linhas de enfase. impacto = radiais em volta do ponto (susto, grito, 'correu');
+    velocidade = tracos horizontais (corrida, chicote)."""
+    d = ImageDraw.Draw(fr, "RGBA"); rnd = random.Random(seed + int(k * 6))
+    alfa = int(220 * (1 - k))
+    if tipo == "velocidade":
+        for i in range(18):
+            y = rnd.random() * H; x = rnd.random() * W; L = 180 + rnd.random() * 320
+            d.line([(x, y), (x + L, y)], fill=(255, 255, 255, alfa), width=4)
+        return
+    for i in range(22):
+        ang = rnd.random() * 2 * math.pi; r0 = 400 + rnd.random() * 160; r1 = r0 + 160 + rnd.random() * 260
+        d.line([(cx + math.cos(ang) * r0, cy + math.sin(ang) * r0), (cx + math.cos(ang) * r1, cy + math.sin(ang) * r1)],
+               fill=(255, 255, 255, alfa), width=5)
+
 def vfx_particulas(fr, t, tipo, w2s):
     d = ImageDraw.Draw(fr, "RGBA"); rnd = random.Random(5)
     for i in range(70):
@@ -423,11 +449,11 @@ def blocos_legenda(pal):
     return res
 
 def render_legenda(txt):
-    f = fonte(78); w = int(f.getlength(txt)) + 60; h = f.size + 60
+    f = fonte(TAM_LEGENDA); w = int(f.getlength(txt)) + 60; h = f.size + 60
     im = Image.new("RGBA", (w, h)); d = ImageDraw.Draw(im)
-    d.text((w / 2 + 4, h / 2 + 6), txt, font=f, fill=(0, 0, 0, 150), anchor="mm", stroke_width=7, stroke_fill=(0, 0, 0, 150))
-    im = im.filter(ImageFilter.GaussianBlur(3)); d = ImageDraw.Draw(im)
-    d.text((w / 2, h / 2), txt, font=f, fill=(255, 255, 255), anchor="mm", stroke_width=6, stroke_fill=(15, 15, 18))
+    d.text((w / 2 + 3, h / 2 + 4), txt, font=f, fill=(0, 0, 0, 120), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0, 120))
+    im = im.filter(ImageFilter.GaussianBlur(2.5)); d = ImageDraw.Draw(im)
+    d.text((w / 2, h / 2), txt, font=f, fill=(255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(15, 15, 18))
     if w > W - 80: im = im.resize((W - 80, int(h * (W - 80) / w)), Image.LANCZOS)
     return im
 
@@ -488,8 +514,10 @@ def montar_quadro(sh, lt, t):
     itens = []
     for p in sh.get("props", []): itens.append((p.get("y", 1500), "p", p))
     for a in sh.get("atores", []): itens.append((lerp(a.get("y", 1650), a.get("para", [0, a.get("y", 1650)])[1], kk) if a.get("para") else a.get("y", 1650), "a", a))
+    frente = []
     for _, tp, o in sorted(itens, key=lambda x: x[0]):
         if lt < o.get("em", 0) or ("ate" in o and lt > o["ate"]): continue
+        if tp == "p" and o.get("frente"): frente.append(o); continue
         if tp == "p":
             img = o["_img"]; sx, sy = p2s(o.get("x", 540), o.get("y", 1500)); e = fator * S * o.get("escala", 1)
             e *= (1 - (1 - ease((lt - o.get("em", 0)) / .25, "out")) * .3) if o.get("pop") else 1
@@ -501,14 +529,27 @@ def montar_quadro(sh, lt, t):
             y = lerp(o.get("y", 1650), o["para"][1], ka) if o.get("para") else o.get("y", 1650)
             fala = o.get("fala_em") and any(a_ <= lt <= b_ for a_, b_ in o["fala_em"])
             e = fator * S * .5  # 1 px do boneco base = 0,5 unidade do projeto
-            img, (ax, ay) = desenhar_boneco(dict(o, fala=fala or o.get("fala")), t, e)
+            oo = dict(o, fala=fala or o.get("fala"))
+            for chave in ("expr", "pose"):  # V2: [[t, valor], ...] troca expressao/pose no meio do plano (reacao na palavra)
+                for t_, v_ in sorted(o.get(chave + "_em", [])):
+                    if lt >= t_: oo[chave] = v_
+            img, (ax, ay) = desenhar_boneco(oo, t, e)
             sx, sy = p2s(x, y); es = e * o.get("escala", 1)
             if o.get("sombra", True): sombra_chao(fr, sx, sy, int(150 * es), int(30 * es), 90)
             fr.alpha_composite(img, (int(sx - ax), int(sy - ay)))
             hr = 122 * e * o.get("escala", 1); hy_ = sy - 595 * e * o.get("escala", 1)
             CABECAS.append((sx - hr * 1.3, hy_ - hr * 1.9, sx + hr * 1.3, hy_ + hr * 1.15))
+    for o in frente:  # V2: objeto em primeiro plano, maior, desfocado e com paralaxe (profundidade)
+        par = o.get("paralaxe", 1.35); sx, sy = p2s(o.get("x", 540), o.get("y", 1900))
+        sx = W / 2 + (sx - W / 2) * par; sy = H / 2 + (sy - H / 2) * par
+        e = fator * S * o.get("escala", 1) * par; img = o["_img"]
+        im = img.resize((max(1, int(img.width * e)), max(1, int(img.height * e))), Image.BILINEAR)
+        if o.get("desfoque", 6): im = im.filter(ImageFilter.GaussianBlur(o.get("desfoque", 6)))
+        fr.alpha_composite(im, (int(sx - im.width / 2), int(sy - im.height)))
     for v in sh.get("vfx", []):
         em = v.get("em", 0)
+        if v["tipo"] == "linhas" and em <= lt <= em + v.get("dur", .5):
+            sx, sy = p2s(v.get("x", 540), v.get("y", 900)); vfx_linhas(fr, (lt - em) / v.get("dur", .5), sx, sy, v.get("estilo", "impacto"))
         if v["tipo"] == "explosao" and em <= lt <= em + v.get("dur", 1.4):
             sx, sy = p2s(v.get("x", 540), v.get("y", 1100)); vfx_explosao(fr, (lt - em) / v.get("dur", 1.4), sx, sy, v.get("tam", 500) * fator * S)
         elif v["tipo"] in ("chuva", "poeira"): vfx_particulas(fr, t, v["tipo"], w2s)
@@ -518,11 +559,13 @@ def montar_quadro(sh, lt, t):
     # foco raso: desfoca o fundo em closes (simula profundidade de campo) -> feito no bg pre-processado
     gr = sh.get("_grade")
     if gr: fr = Image.blend(fr, Image.new("RGBA", (W, H), gr + (255,)), sh.get("forca_grade", .12))
+    if SATURACAO != 1.0: fr = ImageEnhance.Color(fr).enhance(SATURACAO)  # V2: cores vivas como na referencia
+    if CONTRASTE != 1.0: fr = ImageEnhance.Contrast(fr).enhance(CONTRASTE)
     fr.alpha_composite(VINHETA)
     return fr
 
 def _rot(fr, rot):
-    z = 1 + abs(math.sin(math.radians(rot))) * 1.2
+    r_ = math.radians(abs(rot)); z = (math.cos(r_) + (H / W) * math.sin(r_)) * 1.01  # V2: cobre o quadro inteiro (sem cantos pretos)
     big = fr.resize((int(W * z), int(H * z)), Image.BILINEAR).rotate(rot, resample=Image.BILINEAR)
     return big.crop(((big.width - W) // 2, (big.height - H) // 2, (big.width - W) // 2 + W, (big.height - H) // 2 + H))
 
@@ -546,12 +589,14 @@ def resolver_camera(sh):
         if isinstance(v, dict):
             a = sh["atores"][v.get("ator", 0)]; e = a.get("escala", 1)
             x, y = (a["para"] if (k == "para" and a.get("para")) else (a.get("x", 540), a.get("y", 1650)))
-            alt = {"rosto": 300, "corpo": 190, "pes": 0}.get(v.get("parte", "rosto"), 300) * e
+            alt = {"rosto": 300, "busto": 250, "corpo": 190, "pes": 0}.get(v.get("parte", "rosto"), 300) * e
             # rosto um pouco acima do centro da tela (a legenda fica em ~70%)
-            z = v.get("zoom", 3.0); off = {"rosto": -150, "corpo": -60, "pes": 0}.get(v.get("parte", "rosto"), 0) / z
+            z = v.get("zoom", 3.0); off = {"rosto": -150, "busto": -110, "corpo": -60, "pes": 0}.get(v.get("parte", "rosto"), 0) / z
             c[k] = [x + v.get("dx", 0), y - alt - off + v.get("dy", 0), z, v.get("rot", 0)]
     if "de" in c and "para" not in c:
         d = c["de"]; c["para"] = [d[0], d[1], d[2] * c.get("push", 1.08), d[3] if len(d) > 3 else 0]
+    if "de" in c and list(c["de"])[:3] == list(c["para"])[:3]:  # V2: camera parada vira push-in leve
+        d = list(c["para"]) + [0] * (4 - len(c["para"])); c["para"] = [d[0], d[1], d[2] * 1.06, d[3]]
     sh["camera"] = c
 
 
@@ -563,6 +608,7 @@ def carregar_extras(cfg):
 
 VINHETA = None
 CABECAS = []
+SATURACAO, CONTRASTE = 1.22, 1.06  # V2: padrao; projeto.json pode mudar com "saturacao"/"contraste"
 
 def y_legenda_livre(y, h, w=500):
     """legenda nunca em cima de rosto: tenta y padrao, depois abaixo das cabecas, depois acima"""
@@ -573,9 +619,10 @@ def y_legenda_livre(y, h, w=500):
     return y
 
 def main(cfg_path, saida):
-    global VINHETA
+    global VINHETA, SATURACAO, CONTRASTE
     base = os.path.dirname(os.path.abspath(cfg_path)); cfg = json.load(open(cfg_path, encoding="utf-8")); os.chdir(base)
     carregar_extras(cfg); VINHETA = vinheta(W, H, cfg.get("vinheta", 150))
+    SATURACAO, CONTRASTE = cfg.get("saturacao", SATURACAO), cfg.get("contraste", CONTRASTE)
     audio = cfg.get("audio"); sem_audio = cfg.get("sem_audio") or not audio
     dur = cfg["duracao"] if sem_audio else duracao(audio)
     if cfg.get("palavras") and os.path.exists(cfg["palavras"]): pal = json.load(open(cfg["palavras"], encoding="utf-8"))
@@ -601,6 +648,9 @@ def main(cfg_path, saida):
         for p in sh.get("props", []): p["_img"] = PROPS[p["tipo"]](p)
         tr = sh.get("transicao", "corte")
         if i > 0 and tr == "whip": eventos.append((sh["inicio"] - .12, "whoosh"))
+        if i > 0 and tr == "flash": eventos.append((sh["inicio"], "impacto"))  # V2
+        for v in sh.get("vfx", []):
+            if v["tipo"] == "linhas": eventos.append((sh["inicio"] + v.get("em", 0), "pop"))  # V2
         for v in sh.get("vfx", []):
             if v["tipo"] == "explosao": eventos.append((sh["inicio"] + v.get("em", 0), "impacto"))
             if v["tipo"] == "tremor": eventos.append((sh["inicio"] + v.get("em", 0), "rumble"))
