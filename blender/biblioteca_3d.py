@@ -280,7 +280,7 @@ def luz_geral(sol=3.2, sol_rot=(55, -8, -35), fill=260, mundo=(70, 62, 58), mund
     HORA["mundo"] = (bg, (lin(mundo), mundo_f), (lin((22, 28, 60)), mundo_f * .45))
 
 def set_hora(h):
-    n = h == "noite"
+    n = h != "dia"   # 'noite' e horas extras (ex.: 'entardecer') partem da noite; HORA['hook'](h) ajusta no fim
     for v in HORA["noite"]: v.default_value = 1.0 if n else 0.0
     for em, d, nn in HORA["emis"]:
         c, f = nn if n else d; em.inputs[0].default_value = c; em.inputs[1].default_value = f
@@ -293,6 +293,7 @@ def set_hora(h):
     for o, hh in HORA["vis"]: o.hide_render = (hh != h)
     if "mundo" in HORA:
         bg, d, nn = HORA["mundo"]; c, f = nn if n else d; bg.inputs[0].default_value = c; bg.inputs[1].default_value = f
+    if HORA.get("hook"): HORA["hook"](h)
 
 
 # ---------------- paleta comum ----------------
