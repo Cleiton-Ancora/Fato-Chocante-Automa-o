@@ -11,7 +11,7 @@ O padrão diário continua no **2D V2** até o Bloco 6. Nada aqui altera a taref
 | 1 | Gerador de cenários + modo noite + lote 1 (5 cenários) + armazenamento no GitHub + catálogo | sim | **concluído** (28/11/2026; render final na nuvem) |
 | 2 | Lote 2 (5 cenários) | sim | **concluído** (28/11/2026; render final no PC + nuvem) |
 | 3 | Lote 3 (5 cenários) | sim | **concluído** (28/11/2026; render final no PC + nuvem) |
-| 4 | Closes (superfícies para inserts) + 20 objetos como figuras PNG transparentes | sim | pendente |
+| 4 | Closes (superfícies para inserts) + 20 objetos como figuras PNG transparentes | sim | **concluído** (28/11/2026; closes no PC + nuvem, objetos na nuvem) |
 | 5 | Motor 2D: boca sincronizada, virar a cabeça, gestos novos, efeitos de clímax (fogo, onda, desabamento) | não | pendente |
 | 6 | Integração: regra no padrão, cenário automático por calibração, tarefa diária, vídeo-teste de 60 s com nota vs canal | sim (só p/ cenário novo) | pendente |
 | — | 3D completo (`claude/modelo-3d-completo.md`) | sim | stand-by (só se o usuário pedir) |
@@ -115,7 +115,13 @@ Atualizar repositório, catálogo e o plano. **Pronto quando:** 11 cenários no 
 
 **Pronto quando:** closes de todos os cenários + 20 objetos no repositório.
 
-**Resultado:** _(preencher)_
+**Resultado (28/11/2026): concluído.**
+- `claude/closes_3d.py` (no repo em `blender/`): 2 closes por cenário × horas do cenário = **64 fundos** (`fundos/<c>/<c>_close_mesa_<hora>.jpg` e `_close_chao_`). `close_mesa`: superfície típica do lugar construída no ponto dos bonecos da frente (mesa metálica, mesa c/ toalha, caixote, bancada, balcão, mesa c/ feltro, mesa de escritório, mureta, mesa baixa oriental – dicionário `SUP`), câmera 35 mm a ~0,4 m do tampo, DOF f/1,4 (fundo desfocado), pilha de livros/papéis desfocada no canto de trás, luz de apoio (fraca de dia, forte à noite). `close_chao`: câmera a 0,55 m do chão. Esconde o 1º plano `fp_*` e o que fica entre a câmera e o objeto. Calibração dentro do `calibracao.json` (chaves `close_mesa`/`close_chao`: `pe`, `px_por_m`, `ref_30cm`, `superficie`); mesa: pe ≈ (810, 2234), ~3191 px/m; chão: pe ≈ (810, 2226), ~2307 px/m.
+- `claude/objetos_3d.py` (no repo em `blender/`): **20 objetos, 55 PNG transparentes** (`objetos/<nome>_<vista>.png`, ~1200 px, recortados) + `objetos/catalogo.json` (`tamanho_real_m`, `w`, `h`, `base`). Modelados em escala de vitrine para o contorno sair igual em todos. Vistas frente/tres_quartos/lado (simétricos: frente/alto).
+- `claude/extras_placas_3d.py` (no repo em `motor/`): edição só aditiva — `OBJETOS_DIR`, `pos_close(nome, close)` e prop `objeto3d` (já no tamanho real do close; `aumento`, `espelhar`, `largura`). Closes usam o `placa3d` existente com `"angulo": "close_mesa"`. Testado: lupa no close da bancada (noite) e baú no convés.
+- `blender/folha_closes.py` (folha de conferência dos closes, com o ponto do objeto marcado).
+- **Tempos:** teste 0,2× na nuvem ~45 s por cenário (2 em paralelo); final PC ~2 min por cenário (13+2 cenários ≈ 30 min); nuvem ~7 min por cenário (hospital) com os objetos rodando junto; objetos na nuvem ~1 min cada (20 ≈ 25 min). 1 volta de correção (enfeites cortados na borda → só 1 pilha de livros; esconder o que invade a mesa; palácio: toalha clara sobre o tapete vermelho; faroeste: caixote em vez de balcão no meio da rua).
+- **Defeitos/pendências:** (1) `mina close_chao noite` saiu preta no PC (render falhou sem erro) — refeito na nuvem; conferir a média de brilho das imagens do PC antes de subir; (2) hospital: ao esconder a cama sobra uma peça escura flutuando no alto do `close_chao` (desfocada); (3) vistas `lado` de objetos finos (espada, chave, jornal, lupa, pergaminho, roda) viram uma tira – usar frente/tres_quartos; (4) objetos > 0,5 m no `close_chao` passam da largura do quadro no tamanho real (usar `"aumento"` 0,5–0,7); (5) lupa e chave ficam em pé (pose de vitrine); (6) closes da mesma família têm o mesmo enquadramento em todos os cenários (frente).
 
 ---
 

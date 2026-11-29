@@ -1,0 +1,597 @@
+{
+ "lampiao": {
+  "tamanho_real_m": 0.45,
+  "vistas": {
+   "frente": {
+    "arquivo": "lampiao_frente.png",
+    "w": 316,
+    "h": 964,
+    "base": [
+     158.0,
+     913.7
+    ]
+   },
+   "tres_quartos": {
+    "arquivo": "lampiao_tres_quartos.png",
+    "w": 456,
+    "h": 1025,
+    "base": [
+     228.0,
+     927.3
+    ]
+   },
+   "lado": {
+    "arquivo": "lampiao_lado.png",
+    "w": 316,
+    "h": 968,
+    "base": [
+     158.0,
+     917.7
+    ]
+   }
+  }
+ },
+ "barril": {
+  "tamanho_real_m": 0.9,
+  "vistas": {
+   "frente": {
+    "arquivo": "barril_frente.png",
+    "w": 643,
+    "h": 898,
+    "base": [
+     322.0,
+     824.0
+    ]
+   },
+   "alto": {
+    "arquivo": "barril_alto.png",
+    "w": 558,
+    "h": 782,
+    "base": [
+     279.0,
+     613.2
+    ]
+   }
+  }
+ },
+ "caixote": {
+  "tamanho_real_m": 0.6,
+  "vistas": {
+   "frente": {
+    "arquivo": "caixote_frente.png",
+    "w": 700,
+    "h": 836,
+    "base": [
+     350.0,
+     739.3
+    ]
+   },
+   "tres_quartos": {
+    "arquivo": "caixote_tres_quartos.png",
+    "w": 766,
+    "h": 802,
+    "base": [
+     383.0,
+     637.1
+    ]
+   },
+   "lado": {
+    "arquivo": "caixote_lado.png",
+    "w": 716,
+    "h": 836,
+    "base": [
+     358.0,
+     737.3
+    ]
+   }
+  }
+ },
+ "bau": {
+  "tamanho_real_m": 0.8,
+  "vistas": {
+   "frente": {
+    "arquivo": "bau_frente.png",
+    "w": 874,
+    "h": 648,
+    "base": [
+     437.0,
+     570.9
+    ]
+   },
+   "tres_quartos": {
+    "arquivo": "bau_tres_quartos.png",
+    "w": 810,
+    "h": 679,
+    "base": [
+     405.0,
+     516.0
+    ]
+   },
+   "lado": {
+    "arquivo": "bau_lado.png",
+    "w": 606,
+    "h": 750,
+    "base": [
+     303.0,
+     637.9
+    ]
+   }
+  }
+ },
+ "espada": {
+  "tamanho_real_m": 1.0,
+  "vistas": {
+   "frente": {
+    "arquivo": "espada_frente.png",
+    "w": 428,
+    "h": 1092,
+    "base": [
+     214.0,
+     1071.6
+    ]
+   },
+   "tres_quartos": {
+    "arquivo": "espada_tres_quartos.png",
+    "w": 354,
+    "h": 1015,
+    "base": [
+     177.0,
+     992.6
+    ]
+   },
+   "lado": {
+    "arquivo": "espada_lado.png",
+    "w": 132,
+    "h": 1088,
+    "base": [
+     66.0,
+     1067.6
+    ]
+   }
+  }
+ },
+ "livro": {
+  "tamanho_real_m": 0.3,
+  "vistas": {
+   "frente": {
+    "arquivo": "livro_frente.png",
+    "w": 988,
+    "h": 449,
+    "base": [
+     494.0,
+     358.6
+    ]
+   },
+   "tres_quartos": {
+    "arquivo": "livro_tres_quartos.png",
+    "w": 862,
+    "h": 519,
+    "base": [
+     431.0,
+     343.4
+    ]
+   },
+   "lado": {
+    "arquivo": "livro_lado.png",
+    "w": 630,
+    "h": 502,
+    "base": [
+     315.0,
+     372.6
+    ]
+   }
+  }
+ },
+ "pergaminho": {
+  "tamanho_real_m": 0.45,
+  "vistas": {
+   "frente": {
+    "arquivo": "pergaminho_frente.png",
+    "w": 802,
+    "h": 871,
+    "base": [
+     401.0,
+     851.0
+    ]
+   },
+   "tres_quartos": {
+    "arquivo": "pergaminho_tres_quartos.png",
+    "w": 630,
+    "h": 936,
+    "base": [
+     315.0,
+     839.0
+    ]
+   },
+   "lado": {
+    "arquivo": "pergaminho_lado.png",
+    "w": 164,
+    "h": 1020,
+    "base": [
+     82.0,
+     925.0
+    ]
+   }
+  }
+ },
+ "jornal": {
+  "tamanho_real_m": 0.55,
+  "vistas": {
+   "frente": {
+    "arquivo": "jornal_frente.png",
+    "w": 724,
+    "h": 944,
+    "base": [
+     362.0,
+     922.7
+    ]
+   },
+   "tres_quartos": {
+    "arquivo": "jornal_tres_quartos.png",
+    "w": 588,
+    "h": 1049,
+    "base": [
+     294.0,
+     941.9
+    ]
+   },
+   "lado": {
+    "arquivo": "jornal_lado.png",
+    "w": 75,
+    "h": 1103,
+    "base": [
+     38.0,
+     1001.7
+    ]
+   }
+  }
+ },
+ "saco_moedas": {
+  "tamanho_real_m": 0.4,
+  "vistas": {
+   "frente": {
+    "arquivo": "saco_moedas_frente.png",
+    "w": 854,
+    "h": 694,
+    "base": [
+     427.0,
+     627.8
+    ]
+   },
+   "tres_quartos": {
+    "arquivo": "saco_moedas_tres_quartos.png",
+    "w": 667,
+    "h": 704,
+    "base": [
+     363.0,
+     564.5
+    ]
+   },
+   "lado": {
+    "arquivo": "saco_moedas_lado.png",
+    "w": 598,
+    "h": 739,
+    "base": [
+     299.0,
+     627.8
+    ]
+   }
+  }
+ },
+ "relogio_bolso": {
+  "tamanho_real_m": 0.12,
+  "vistas": {
+   "frente": {
+    "arquivo": "relogio_bolso_frente.png",
+    "w": 734,
+    "h": 926,
+    "base": [
+     367.0,
+     904.4
+    ]
+   },
+   "tres_quartos": {
+    "arquivo": "relogio_bolso_tres_quartos.png",
+    "w": 591,
+    "h": 874,
+    "base": [
+     298.0,
+     832.9
+    ]
+   },
+   "lado": {
+    "arquivo": "relogio_bolso_lado.png",
+    "w": 192,
+    "h": 938,
+    "base": [
+     96.0,
+     910.4
+    ]
+   }
+  }
+ },
+ "garrafa": {
+  "tamanho_real_m": 0.3,
+  "vistas": {
+   "frente": {
+    "arquivo": "garrafa_frente.png",
+    "w": 396,
+    "h": 1094,
+    "base": [
+     198.0,
+     1039.1
+    ]
+   },
+   "alto": {
+    "arquivo": "garrafa_alto.png",
+    "w": 374,
+    "h": 843,
+    "base": [
+     187.0,
+     714.3
+    ]
+   }
+  }
+ },
+ "frasco": {
+  "tamanho_real_m": 0.2,
+  "vistas": {
+   "frente": {
+    "arquivo": "frasco_frente.png",
+    "w": 616,
+    "h": 863,
+    "base": [
+     308.0,
+     822.5
+    ]
+   },
+   "alto": {
+    "arquivo": "frasco_alto.png",
+    "w": 542,
+    "h": 661,
+    "base": [
+     271.0,
+     541.4
+    ]
+   }
+  }
+ },
+ "vela": {
+  "tamanho_real_m": 0.25,
+  "vistas": {
+   "frente": {
+    "arquivo": "vela_frente.png",
+    "w": 668,
+    "h": 881,
+    "base": [
+     334.0,
+     812.8
+    ]
+   },
+   "tres_quartos": {
+    "arquivo": "vela_tres_quartos.png",
+    "w": 526,
+    "h": 775,
+    "base": [
+     245.0,
+     679.5
+    ]
+   },
+   "lado": {
+    "arquivo": "vela_lado.png",
+    "w": 552,
+    "h": 902,
+    "base": [
+     276.0,
+     826.8
+    ]
+   }
+  }
+ },
+ "bacia": {
+  "tamanho_real_m": 0.4,
+  "vistas": {
+   "frente": {
+    "arquivo": "bacia_frente.png",
+    "w": 840,
+    "h": 387,
+    "base": [
+     420.0,
+     318.9
+    ]
+   },
+   "alto": {
+    "arquivo": "bacia_alto.png",
+    "w": 666,
+    "h": 511,
+    "base": [
+     333.0,
+     358.8
+    ]
+   }
+  }
+ },
+ "balde": {
+  "tamanho_real_m": 0.4,
+  "vistas": {
+   "frente": {
+    "arquivo": "balde_frente.png",
+    "w": 654,
+    "h": 858,
+    "base": [
+     327.0,
+     786.3
+    ]
+   },
+   "tres_quartos": {
+    "arquivo": "balde_tres_quartos.png",
+    "w": 514,
+    "h": 726,
+    "base": [
+     257.0,
+     631.2
+    ]
+   },
+   "lado": {
+    "arquivo": "balde_lado.png",
+    "w": 608,
+    "h": 867,
+    "base": [
+     304.0,
+     795.3
+    ]
+   }
+  }
+ },
+ "roda_carroca": {
+  "tamanho_real_m": 1.2,
+  "vistas": {
+   "frente": {
+    "arquivo": "roda_carroca_frente.png",
+    "w": 848,
+    "h": 824,
+    "base": [
+     424.0,
+     805.5
+    ]
+   },
+   "tres_quartos": {
+    "arquivo": "roda_carroca_tres_quartos.png",
+    "w": 669,
+    "h": 778,
+    "base": [
+     335.0,
+     746.3
+    ]
+   },
+   "lado": {
+    "arquivo": "roda_carroca_lado.png",
+    "w": 164,
+    "h": 848,
+    "base": [
+     82.0,
+     817.5
+    ]
+   }
+  }
+ },
+ "ancora": {
+  "tamanho_real_m": 1.4,
+  "vistas": {
+   "frente": {
+    "arquivo": "ancora_frente.png",
+    "w": 818,
+    "h": 857,
+    "base": [
+     409.0,
+     837.3
+    ]
+   },
+   "tres_quartos": {
+    "arquivo": "ancora_tres_quartos.png",
+    "w": 668,
+    "h": 795,
+    "base": [
+     334.0,
+     772.3
+    ]
+   },
+   "lado": {
+    "arquivo": "ancora_lado.png",
+    "w": 140,
+    "h": 859,
+    "base": [
+     70.0,
+     839.3
+    ]
+   }
+  }
+ },
+ "sino": {
+  "tamanho_real_m": 0.4,
+  "vistas": {
+   "frente": {
+    "arquivo": "sino_frente.png",
+    "w": 678,
+    "h": 797,
+    "base": [
+     339.0,
+     710.8
+    ]
+   },
+   "alto": {
+    "arquivo": "sino_alto.png",
+    "w": 580,
+    "h": 645,
+    "base": [
+     290.0,
+     430.8
+    ]
+   }
+  }
+ },
+ "chave": {
+  "tamanho_real_m": 0.2,
+  "vistas": {
+   "frente": {
+    "arquivo": "chave_frente.png",
+    "w": 432,
+    "h": 1083,
+    "base": [
+     216.0,
+     1063.2
+    ]
+   },
+   "tres_quartos": {
+    "arquivo": "chave_tres_quartos.png",
+    "w": 369,
+    "h": 1035,
+    "base": [
+     177.0,
+     994.8
+    ]
+   },
+   "lado": {
+    "arquivo": "chave_lado.png",
+    "w": 170,
+    "h": 1096,
+    "base": [
+     85.0,
+     1070.2
+    ]
+   }
+  }
+ },
+ "lupa": {
+  "tamanho_real_m": 0.25,
+  "vistas": {
+   "frente": {
+    "arquivo": "lupa_frente.png",
+    "w": 570,
+    "h": 1026,
+    "base": [
+     285.0,
+     1005.4
+    ]
+   },
+   "tres_quartos": {
+    "arquivo": "lupa_tres_quartos.png",
+    "w": 462,
+    "h": 960,
+    "base": [
+     231.0,
+     936.5
+    ]
+   },
+   "lado": {
+    "arquivo": "lupa_lado.png",
+    "w": 152,
+    "h": 1034,
+    "base": [
+     76.0,
+     1013.4
+    ]
+   }
+  }
+ }
+}
