@@ -26,6 +26,69 @@ Boneco no ponto i: `x = pe_x/1,5`, `y = pe_y/1,5`, `escala = ((pe_y − topo_y)/
 | `faroeste` | frente, direita, esquerda | dia, noite | Velho Oeste, séc. XIX – rua de cidade | 10 fachadas de madeira c/ varanda e placa (SALOON c/ portas vaivém, BANCO, HOTEL, BARBEIRO, ARMAZÉM, XERIFE c/ estrela, CORREIO, FERREIRO, ESTÁBULO, DILIGÊNCIAS), cartazes PROCURADO, 3 cavalos selados, postes de amarrar, cocho, carroça, barris, cactos, bolas de mato, caixa-d'água, mesas de rocha vermelha no deserto, lampiões (565 peças) | `fundos/faroeste/` | 12 pontos; frente: 357,2269; 1262,2269; 301,2026; 1320,2061 |
 | `oriente` | frente, direita, esquerda | dia, noite | Japão/China antigos – pátio de palácio | salão c/ 2 telhados curvos, colunas vermelhas, portas de papel (acesas à noite), placa dourada, lanternas de papel, galerias laterais, lanternas de pedra, incensário de bronze, gongo, cerejeira, pinheiros, lago c/ carpas e ponte vermelha, jardim de pedras rastelado, bambus, vasos de porcelana, muro (535 peças) | `fundos/oriente/` | 12 pontos; frente: 357,2269; 1262,2269; 301,2026; 1320,2061 |
 
+## Closes (inserts do objeto-chave) – Bloco 4
+
+Cada cenário tem 2 closes, com fundo desfocado (profundidade de campo) e as mesmas horas dos fundos: `close_mesa` (superfície típica do lugar, câmera 35 mm a ~0,4 m do tampo) e `close_chao` (chão de perto, câmera a 0,55 m). Arquivos: `fundos/<cenario>/<cenario>_close_mesa_<hora>.jpg` e `..._close_chao_<hora>.jpg` (1620×2880, JPG 92). O objeto do dia **não** está desenhado: vem do `extras.py` (2D) ou de `objetos/`.
+Calibração no mesmo `calibracao.json` do cenário, chave `close_mesa` / `close_chao`: `pe` = onde a base do objeto encosta (px 1620×2880), `px_por_m` = pixels por metro nesse ponto, `ref_30cm` = ponto 30 cm acima, `superficie`.
+Uso: `"cenario": {"tipo": "placa3d", "nome": "laboratorio", "angulo": "close_mesa", "hora": "noite"}`; posição do objeto: `pos_close(nome, close)` → (x, y) do projeto (= pe/1,5).
+
+| Cenário | Horas | `close_mesa` (superfície) | pe mesa (px) / px_por_m | `close_chao` pe (px) / px_por_m |
+|---|---|---|---|---|
+| `hospital` | dia, noite | mesa metálica branca | 810,2234 / 3191 | 810,2226 / 2307 |
+| `palacio` | dia, noite | mesa c/ toalha de linho e franja dourada | 810,2234 / 3191 | 810,2226 / 2307 |
+| `navio` | dia, noite | tampa de caixote grande | 810,2234 / 3191 | 810,2226 / 2307 |
+| `rua_epoca` | dia, noite | banca c/ toalha vermelha | 810,2234 / 3191 | 810,2226 / 2307 |
+| `laboratorio` | dia, noite | bancada de tampo escuro | 810,2234 / 3191 | 810,2226 / 2307 |
+| `fabrica` | dia, noite | bancada de ferro | 810,2234 / 3191 | 810,2226 / 2307 |
+| `mina` | dia, noite | tampa de caixote | 810,2234 / 3191 | 810,2226 / 2307 |
+| `estacao_trem` | dia, noite | balcão de madeira | 810,2234 / 3191 | 810,2226 / 2307 |
+| `tribunal` | dia, noite | mesa c/ feltro verde | 810,2234 / 3191 | 810,2226 / 2307 |
+| `sala_aula` | dia, noite | mesa do professor | 810,2234 / 3191 | 810,2226 / 2307 |
+| `taverna_cozinha` | dia, noite | balcão de madeira | 810,2234 / 3191 | 810,2226 / 2307 |
+| `escritorio` | dia, noite | mesa de escritório branca | 810,2234 / 3191 | 810,2226 / 2307 |
+| `cidade_noite` | entardecer, noite | mureta de concreto | 810,2234 / 3191 | 810,2226 / 2307 |
+| `fazenda` | dia, noite | mesa rústica | 810,2234 / 3191 | 810,2226 / 2307 |
+| `faroeste` | dia, noite | tampa de caixote | 810,2234 / 3191 | 810,2226 / 2307 |
+| `oriente` | dia, noite | mesa baixa laqueada vermelha | 810,2347 / 3736 | 810,2226 / 2307 |
+
+Gerador: `blender/closes_3d.py` (usa os `CENARIOS` dos 3 lotes; superfície por cenário no dicionário `SUP`; esconde o 1º plano `fp_*` e o que fica entre a câmera e o objeto). `blender -b --python closes_3d.py -- <saida> <cenario>` (nuvem: `python3 ...`, `PLACA_ESC=0.2` para teste). Folha: `blender/folha_closes.py`.
+
+## Objetos 3D (figuras PNG transparentes) – Bloco 4
+
+20 objetos genéricos em `objetos/<nome>_<vista>.png` (fundo transparente, recortados no contorno, ~1200 px no lado maior; mesmo estilo toon + contorno). Vistas: `frente`, `tres_quartos`, `lado` (simétricos: `frente`, `alto`). `objetos/catalogo.json`: `tamanho_real_m` (maior dimensão real) e, por vista, `arquivo`, `w`, `h`, `base` (centro de apoio em px).
+
+| Objeto | Tamanho real (m) | Vistas |
+|---|---|---|
+| `lampiao` | 0.45 | frente, tres_quartos, lado |
+| `barril` | 0.9 | frente, alto |
+| `caixote` | 0.6 | frente, tres_quartos, lado |
+| `bau` | 0.8 | frente, tres_quartos, lado |
+| `espada` | 1.0 | frente, tres_quartos, lado |
+| `livro` | 0.3 | frente, tres_quartos, lado |
+| `pergaminho` | 0.45 | frente, tres_quartos, lado |
+| `jornal` | 0.55 | frente, tres_quartos, lado |
+| `saco_moedas` | 0.4 | frente, tres_quartos, lado |
+| `relogio_bolso` | 0.12 | frente, tres_quartos, lado |
+| `garrafa` | 0.3 | frente, alto |
+| `frasco` | 0.2 | frente, alto |
+| `vela` | 0.25 | frente, tres_quartos, lado |
+| `bacia` | 0.4 | frente, alto |
+| `balde` | 0.4 | frente, tres_quartos, lado |
+| `roda_carroca` | 1.2 | frente, tres_quartos, lado |
+| `ancora` | 1.4 | frente, tres_quartos, lado |
+| `sino` | 0.4 | frente, alto |
+| `chave` | 0.2 | frente, tres_quartos, lado |
+| `lupa` | 0.25 | frente, tres_quartos, lado |
+
+Uso no motor (com `"extras": "extras_placas_3d.py"`, `OBJETOS_DIR=<clone>/objetos` – padrão: pasta `objetos/` ao lado de `fundos/`):
+```json
+{"cenario": {"tipo": "placa3d", "nome": "laboratorio", "angulo": "close_mesa", "hora": "noite"},
+ "props": [{"tipo": "objeto3d", "nome": "lupa", "vista": "tres_quartos", "cenario": "laboratorio", "close": "close_mesa",
+            "x": 540, "y": 1490, "pop": true}]}
+```
+`x`, `y` = `pos_close("laboratorio", "close_mesa")`. O prop já sai no tamanho real do close (`tamanho_real_m × px_por_m`); `"aumento": 0.6` reduz (objetos > 0,5 m no `close_chao` passam da largura do quadro, ex.: baú, roda, âncora), `"espelhar": true` inverte. Fora dos closes: `"largura": <px do mundo>` (ex.: ao lado do boneco num fundo normal) ou o prop `imagem` com `"arquivo": "objetos/<nome>_<vista>.png"`.
+Gerador: `blender/objetos_3d.py` (`OBJ_RES=300` para teste; ~1 min por objeto na nuvem).
+
 ## Como gerar um cenário novo
 
 1. Escrever `def meu_cenario():` com as peças do kit (`B.sala`, `B.janela`, `B.porta`, `B.quadro`, `B.luminaria(arandela|lampiao|lustre|pendente|vela)`, `B.mesa`, `B.cadeira`, `B.banco`, `B.armario`, `B.estante`, `B.barril`, `B.caixote`, `B.tapete`, `B.cortina`; exterior: `B.ceu`, `B.sol_lua`, `B.chao(paralelepipedo|terra|grama|areia|concreto)`, `B.fachada`, `B.montanhas`, `B.mar`) e terminar com `B.luz_geral(...)`. Objetos de 1º plano: posicionar com `fp(angulo, 1.5, ±0.5)` (`cenarios_lote2.py`), que calcula o ponto a partir da câmera.
@@ -34,4 +97,4 @@ Boneco no ponto i: `x = pe_x/1,5`, `y = pe_y/1,5`, `escala = ((pe_y − topo_y)/
 
 Hora extra (ex.: `entardecer`): `horas=("entardecer", "noite")` em `render_placas` + `hook_entardecer()` de `cenarios_lote3.py` (usa `B.HORA['hook']`).
 
-Tempos medidos (Bloco 3, PC: ~1,5 min por ângulo; nuvem: ~5 min por ângulo na cidade). (Bloco 2, PC i5-8250U: ~1,7 min por ângulo dia+noite incluindo montagem; nuvem: ~3–4 min). Bloco 1, nuvem 2 CPUs, 1620×2880, 8 amostras): ~40–90 s por imagem; ~2 min por ângulo (dia+noite) incluindo montagem. Memória: 1 processo por ângulo (vários ângulos no mesmo processo estouram 6 GB na nuvem).
+Tempos medidos (Bloco 4: closes no PC ~2 min por cenário (4 imagens c/ montagem), na nuvem ~7 min; objetos na nuvem ~1 min cada (3 vistas). Bloco 3, PC: ~1,5 min por ângulo; nuvem: ~5 min por ângulo na cidade). (Bloco 2, PC i5-8250U: ~1,7 min por ângulo dia+noite incluindo montagem; nuvem: ~3–4 min). Bloco 1, nuvem 2 CPUs, 1620×2880, 8 amostras): ~40–90 s por imagem; ~2 min por ângulo (dia+noite) incluindo montagem. Memória: 1 processo por ângulo (vários ângulos no mesmo processo estouram 6 GB na nuvem).

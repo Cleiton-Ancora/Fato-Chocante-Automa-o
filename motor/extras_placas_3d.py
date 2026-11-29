@@ -8,10 +8,17 @@ Posicao/escala dos bonecos: calibracao.json (pe/topo em px 1620x2880): x = pe_x/
 escala = ((pe_y - topo_y)/1,5)/359. Funcao calibracao(nome, angulo) devolve a lista de pontos.
 Noite: os fundos de fundos/ ja saem noturnos do Blender (inclusive o hospital, refeito no Bloco 1). A escurecida na pos
 so roda para arquivos antigos de PLACAS_DIR (piloto, antes do modo noite) ou se o plano pedir "pos_noite": true.
+Closes (Bloco 4): "angulo": "close_mesa" | "close_chao" (superficie/chao de perto, fundo desfocado). O ponto do objeto
+fica em calibracao(nome, "close_mesa")[0]: "pe" (px 1620x2880) e "px_por_m". pos_close(nome, close) -> (x, y) do projeto.
+Objetos 3D (OBJETOS_DIR = objetos/ do repositorio): prop {"tipo": "objeto3d", "nome": "lupa", "vista": "frente",
+"cenario": "laboratorio", "close": "close_mesa", "x": .., "y": ..} -> PNG transparente ja no tamanho real do close
+(tamanho_real_m x px_por_m). Sem cenario/close: "largura" (px do mundo) ou tamanho do arquivo. "aumento" multiplica.
+"espelhar": true inverte na horizontal.
 """
 import importlib.util, os, json
 from PIL import Image, ImageEnhance
 FUNDOS_DIR = os.environ.get("FUNDOS_DIR", "fundos")
+OBJETOS_DIR = os.environ.get("OBJETOS_DIR", os.path.join(os.path.dirname(os.path.abspath(FUNDOS_DIR)), "objetos"))
 PLACAS_DIR = os.environ.get("PLACAS_DIR", "/mnt/user-data/uploads/Downloads/piloto3d/placas")
 EXTRAS_BASE = os.environ.get("EXTRAS_BASE", "extras.py")
 CENARIOS, PROPS = {}, {}
@@ -41,3 +48,26 @@ def cen_placa(p):
         im = Image.blend(im, Image.new("RGBA", im.size, (25, 35, 90, 255)), .22)
     return im, None
 CENARIOS["placa3d"] = cen_placa
+
+
+def pos_close(nome, close="close_mesa"):
+    """(x, y) do projeto (1080x1920) onde a base do objeto encosta no close."""
+    pe = calibracao(nome, close)[0]["pe"]; return round(pe[0] / 1.5), round(pe[1] / 1.5)
+
+def prop_objeto3d(p):
+    cat = json.load(open(f"{OBJETOS_DIR}/catalogo.json")); o = cat[p["nome"]]
+    v = o["vistas"][p.get("vista") or next(iter(o["vistas"]))]
+    im = Image.open(f"{OBJETOS_DIR}/{v['arquivo']}").convert("RGBA")
+    bx, by = v["base"]; im = im.crop((0, 0, im.width, int(min(im.height, by + 2))))   # base = borda de baixo
+    dx = int(round(im.width - 2 * bx))                                                    # base no centro (o motor ancora no centro inferior)
+    if dx:
+        nv = Image.new("RGBA", (im.width + abs(dx), im.height)); nv.paste(im, (0 if dx > 0 else -dx, 0)); im = nv
+    if p.get("espelhar"): im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    if p.get("cenario") and p.get("close"):
+        alvo = o["tamanho_real_m"] * calibracao(p["cenario"], p["close"])[0]["px_por_m"] * p.get("aumento", 1)
+        k = alvo / max(im.width, im.height)
+    elif p.get("largura"): k = p["largura"] / im.width * p.get("aumento", 1)
+    else: k = p.get("aumento", 1)
+    if abs(k - 1) > .01: im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
+    return im
+PROPS["objeto3d"] = prop_objeto3d
