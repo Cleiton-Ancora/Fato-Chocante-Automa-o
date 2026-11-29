@@ -244,6 +244,8 @@ Reabertos os 5 exemplos (Downloads/Exemplo 1–5.mp4) e comparados com o vídeo 
 | Desenvolvimento | lugar/hora mudam com a história | 75% | ~85% |
 | Retenção (estimada) | gancho forte, 0 pausas > 0,25 s, fim seco | 65% | ~85% |
 
+**Onde está o V4:** `motor/` do `main` do repositório. Se `motor/auditoria_v4.py` não existir no `main` (PR #10 "Motor V4" ainda não mergeado), no clone rode `git fetch --depth 1 origin motor-v4 && git checkout -B motor-v4 FETCH_HEAD` e use essa branch (motor e exemplo). Base do próximo vídeo: `exemplos/2026-11-29-v4-teste-pagodes` (gancho em 3 planos, `"v4": true`, `"arco"`).
+
 ### Regras V4 (somam às seções 3–10)
 1. **Gancho (meta 90–95%)**
    - 1ª palavra em 0,0 s; frase 1 = quem + verbo de AÇÃO + coisa absurda ("O carpinteiro martelou…", "Ele serrou buracos no trilho…"). Nada de contexto antes da ação.
