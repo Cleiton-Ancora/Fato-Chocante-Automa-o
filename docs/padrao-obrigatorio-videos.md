@@ -1,6 +1,6 @@
 # PADRÃO OBRIGATÓRIO – "Modelo Virada" (vigente desde 28/11/2026)
 
-Todo vídeo diário do Fato Chocante segue ESTE documento. Ele substitui o padrão "vídeo explicativo animado" (@22clipsx, cards/karaokê/enquete) e a skill `anthropic-skills:video-explicativo-animado` — **não carregar essa skill**. Backup do padrão antigo: `claude/Backup padrao-obrigatorio-videos V1.md`. Motor de render: `motor/motor_cinematico.py` do repositório `Cleiton-Ancora/Fato-Chocante-Automa-o` (V3.1 desde 29/11/2026; cópia em `claude/motor_cinematico.py`), ver seções 9 e 10.
+Todo vídeo diário do Fato Chocante segue ESTE documento. Ele substitui o padrão "vídeo explicativo animado" (@22clipsx, cards/karaokê/enquete) e a skill `anthropic-skills:video-explicativo-animado` — **não carregar essa skill**. Backup do padrão antigo: `claude/Backup padrao-obrigatorio-videos V1.md`. Motor de render: `motor/motor_cinematico.py` do repositório `Cleiton-Ancora/Fato-Chocante-Automa-o` (**V4 desde 29/11/2026**, ligado com `"v4": true`; cópia em `claude/motor_cinematico.py`), ver seções 9, 10 e **11 (regras V4, obrigatórias)**.
 
 Origem: engenharia reversa de 5 Shorts do canal @RicksClips3000 (217 mil inscritos, 150 vídeos) e da lista completa de Shorts do canal (28/11/2026). Usar só estrutura e estilo; roteiro, personagens e cenários sempre originais.
 
@@ -37,7 +37,7 @@ Narrador em 3ª pessoa contando uma história (às vezes 2ª pessoa: "Se você d
 
 | Bloco | Tempo | O que faz | Exemplo de estrutura (não copiar) |
 |---|---|---|---|
-| 1. Gancho-ação | 0–3 s | A ação absurda, já no meio da cena. Sem pergunta, sem "você sabia", sem introdução. | "Ele serrou buracos nos trilhos a cada doze metros." |
+| 1. Gancho-ação | 0–3 s | A ação absurda, já no meio da cena. Sem pergunta, sem "você sabia", sem introdução. **V4:** 1ª frase = quem + verbo de ação + coisa absurda, falada desde o quadro 1; 3 planos em 3 s (seção 11). | "Ele serrou buracos nos trilhos a cada doze metros." |
 | 2. Deboche | 3–10 s | Alguém ri, chama de louco, ameaça demitir. | "O chefe ficou roxo. 'Você tá destruindo minha ferrovia!'" |
 | 3. Contexto + aposta | 10–30 s | O que estava em jogo; o rival faz "do jeito certo" e parece vencer. | "A outra empresa assentou os trilhos colados. Liso. Silencioso." |
 | 4. Virada | 30–45 s | Algo muda (tempo passa, estação, noite, tempestade). Tensão sobe. Começa com "Até que…/Então…/Só que…". | "Até que chegou o verão." |
@@ -59,8 +59,8 @@ Legenda do post (fora do vídeo): 1 frase de curiosidade + pergunta curta para c
 
 **Ritmo de corte:** troca de plano a cada 1–3 s (média ~2 s → 25–35 planos por vídeo de 60 s). Cada frase importante = novo plano. Mistura sugerida: 35% plano médio, 25% close de reação, 20% plano geral, 20% insert/explicação.
 
-**Transições:** maioria corte seco; whip pan (chicote com borrão + whoosh) ao mudar de lugar; dissolve para passagem de tempo e para entrar na explicação; flash branco no clímax.
-→ No motor: `transicao`: `corte | whip | dissolve | flash`.
+**Transições (revisto no V4):** a referência quase não tem corte seco (0–2 por vídeo): a câmera viaja de um lugar ao outro. No V4 o motor escolhe sozinho: `viagem` (zoom atravessando) quando muda o lugar e `deslize` (pan lateral com borrão) no mesmo lugar; `dissolve` para passagem de tempo; `flash` no clímax. Corte seco só com `"corte_seco": true` (impacto proposital).
+→ No motor: `transicao`: `viagem | deslize | dissolve | flash | whip | corte`.
 
 **Luz que conta a história:** começo em luz quente/dia → virada em noite/fria/tempestade → clímax com fogo, pôr do sol ou flash. Cenários "render 3D" com profundidade (horizonte, piso em perspectiva, brilho de luz, vinheta).
 → No motor: **fundos 3D `placa3d` (seção 10) sempre que o lugar existir no catálogo**; senão cenários `interior`, `exterior` (dia/por_do_sol/noite/tempestade), `mar` (ondas animadas), `spot` (sala escura com lâmpada), `cor`; cenário específico da história vai em `extras.py`.
@@ -82,9 +82,9 @@ Legenda do post (fora do vídeo): 1 frase de curiosidade + pergunta curta para c
 1. Tema (seção 1) + 3 títulos candidatos → escolher 1.
 2. Pesquisa: tabela fato | fonte.
 3. Roteiro na estrutura da seção 3 (190–210 palavras, 60–70 s).
-4. Voz ElevenLabs (Matheus, eleven_v4) + transcrição → `palavras.json`.
+4. Voz ElevenLabs (Matheus, eleven_v4) + transcrição → `voz_palavras.json` → **V4: `python3 motor/apertar_pausas.py voz.mp3 voz_palavras.json`** (corta pausas > 0,16 s, guarda o original) → build → `palavras.json`.
 5. Decupagem: tabela plano | tempo (início pelo `start` da palavra) | frase | enquadramento | câmera | transição | atores/expressão. Plano novo a cada 1–3 s.
-6. `projeto.json` + `extras.py` (cenário/props específicos da história) → `python3 motor_cinematico.py projeto.json saida.mp4`. Com fundos 3D: `"extras": "extras_placas_3d.py"` e o `extras.py` da história como `EXTRAS_BASE` (seção 10).
+6. `projeto.json` (com `"v4": true` e `"arco"`) + `extras.py` (cenário/props específicos da história) → **V4: `python3 motor/auditoria_v4.py projeto.json` até sair OK (gancho ≥ 90, demais ≥ 80)** → `python3 motor_cinematico.py projeto.json saida.mp4`. Com fundos 3D: `"extras": "extras_placas_3d.py"` e o `extras.py` da história como `EXTRAS_BASE` (seção 10).
 7. Revisão em loop (máx. 3): folha com 3 quadros por plano antes do render (enquadramento) e folha com 1 quadro por plano/segundo depois; conferir: nenhum plano > 3,5 s, nenhum plano sem movimento, closes nítidos, legenda legível sem cobrir o rosto principal, 1º quadro com ação + legenda, fim seco no clímax, duração 60–70 s, e o checklist V2 (seção 9).
 8. Entrega/agendamento pelo GitHub (claude/metodo-imagens-codigo.md).
 
@@ -142,6 +142,7 @@ Legenda do post (fora do vídeo): 1 frase de curiosidade + pergunta curta para c
 - Personagens e cenários originais (desenhados por código / Blender por código).
 - 60–70 s.
 - Checklist V2 da seção 9.
+- **V4:** `auditoria_v4.py` OK antes do render e de novo com o vídeo (`auditoria_v4.py projeto.json saida.mp4`); checklist da seção 11.
 
 ## 8. Regras de coerência (lições da revisão de 28/11/2026)
 
@@ -228,3 +229,37 @@ Comparação quadro a quadro do vídeo final do Semmelweis (63 s, 38 planos) com
 - Variedade (seção 9): ângulos diferentes do mesmo cenário contam como planos diferentes, mas o mesmo cenário não deve passar de ~30% dos planos.
 
 Vídeo-teste do Bloco 6 (29/11/2026): "Por que os pagodes do Japão não caem" (67,2 s, 32 planos) — resultado e nota na seção 9 do plano `claude/plano-biblioteca-3d.md`.
+
+## 11. V4 – 2ª calibração com os 5 vídeos do canal (29/11/2026) – OBRIGATÓRIO
+
+Reabertos os 5 exemplos (Downloads/Exemplo 1–5.mp4) e comparados com o vídeo do pagode (V3.1, agendado para 30/11). O pagode ficou em **~72%**; os tópicos abaixo de 80% viraram regra e recurso do motor V4. Vídeo-teste com o mesmo roteiro/voz do pagode no V4 (`exemplos/2026-11-29-v4-teste-pagodes/`, não publicado): nota na tabela.
+
+| Tópico | Referência (5 vídeos) | Pagode V3.1 | Teste V4 |
+|---|---|---|---|
+| Gancho | ação absurda no quadro 1, 2–3 planos em 3 s | 50% (carpinteiro parado 2,5 s) | ~90% |
+| Câmera e transição | câmera viaja; 0–2 cortes secos por vídeo | 50% (27 cortes secos, push-in de 6%) | ~85% |
+| Cor e luz | arco dia → noite/tempestade → fogo, feixes de luz, brilho | 55% (só dia, luz chapada) | ~85% |
+| Atuação | expressão e corpo mudam dentro do plano | 60% | ~82% |
+| Visual | bonecos com volume integrados à luz, profundidade | 55% | ~80% |
+| Desenvolvimento | lugar/hora mudam com a história | 75% | ~85% |
+| Retenção (estimada) | gancho forte, 0 pausas > 0,25 s, fim seco | 65% | ~85% |
+
+### Regras V4 (somam às seções 3–10)
+1. **Gancho (meta 90–95%)**
+   - 1ª palavra em 0,0 s; frase 1 = quem + verbo de AÇÃO + coisa absurda ("O carpinteiro martelou…", "Ele serrou buracos no trilho…"). Nada de contexto antes da ação.
+   - **3 planos nos primeiros 3 s** (marcar `[S01] … [S01B] … [S01C]` no roteiro): 1º plano ≤ 1,2 s com o protagonista FAZENDO a ação (`pose`: `martela`, `serra`, `ergue`, `empurra_forte`, `corre`, ou objeto caindo/VFX), `"entrada": "snap"`, `vfx linhas` e `sfx impacto` em 0 s; 2º plano mostra o resultado/objeto em movimento de câmera grande (grua/tilt); 3º plano já é a consequência ou o diagrama montando.
+   - O 1º quadro tem ação + legenda; a expressão muda dentro do 1º plano (`expr_em`).
+2. **Câmera e transições:** `"v4": true` liga câmera viva (plano que se move pouco ganha dolly de 18% + deriva lateral, tremido de mão, arranque rápido `out2`) e transições automáticas sem corte seco (`viagem`/`deslize` + whoosh). Escrever movimentos grandes: grua (`cy` mudando 300–600), órbita (`cx` + `rot`), dolly (zoom ±25%).
+3. **Cor e luz:** sempre `"arco": [[t, look], …]` no projeto.json com **≥ 3 looks**, terminando em `fogo`, `noite`, `entardecer` ou `tempestade` (looks: `dia`, `entardecer`, `noite`, `tempestade`, `fogo`, `interior`). O look aplica tom frio nas sombras/quente nas luzes, brilho (bloom) e feixes de luz; em `noite` o fundo `placa3d` troca sozinho para a versão noturna. Look por plano: `"look": "noite"`; ajuste fino: `"look_ajuste": {"sat": 1.4}`; sem feixes: `"raios": false`. A luz tem que ser coerente com o fato (ex.: terremoto de Kanto ao meio-dia → `tempestade` de poeira, não noite; incêndio de Kanto → `fogo`).
+4. **Atuação:** automática no V4 (balanço do corpo, cabeça/corpo no ritmo da fala, "pop" com pulinho na troca de expressão/pose, inclinação do gesto, entrada com escala). Na decupagem: ≥ 85% dos planos com bonecos com alguma mudança interna (`expr_em`, `pose_em`, `olhar_em`, `fala`, gesto) e ≥ 4 planos com gesto de ação.
+5. **Visual:** boneco integrado à luz da cena (tinta ambiente + luz de recorte + volume no corpo e brilho na cabeça, tudo automático no V4); desfoque de fundo automático pelo zoom (close ≥ 2,6 → 7; médio ≥ 1,6 → 3); ≥ 50% dos planos com 1º plano ou desfoque; ≥ 12 enquadramentos de cenário distintos (lugar × ângulo × modo).
+6. **Desenvolvimento:** nenhum lugar > 30% do tempo; trocar de lugar ou hora em toda janela de 12 s; um evento visual (gesto de ação, linhas, tremor, brilho, VFX) em toda janela de 8 s.
+7. **Retenção:** `apertar_pausas.py` sempre (zero pausa > 0,25 s), 55–66 s, evento nos últimos 3 s, fim seco na última palavra, -14 LUFS (o V4 normaliza sozinho).
+8. **Auditoria:** `python3 motor/auditoria_v4.py projeto.json` antes do render (corrigir até OK) e `… projeto.json saida.mp4` depois. As notas são proxies objetivos; a revisão visual (folha 1 quadro/s) continua obrigatória.
+
+### Recursos novos do motor V4 (`"v4": true`; opções em `"v4_cfg"`)
+- Projeto: `"arco"`, `"v4_cfg": {"tremido": 1.0, "camera_viva": true, "atuacao": true, "integra": true, "sem_corte_seco": true, "dur_transicao": 0.26, "tom": 0.24}`, `"lufs"` (padrão -14 no V4).
+- Plano: `"entrada": "snap"`, `"look"`, `"look_ajuste"`, `"raios"`, `"raios_de": [x, y]` (fração da tela), `"camera_viva": false`, `"tremido": 0`, `"corte_seco": true`, `"transicao": "viagem|deslize"`.
+- Ator: poses `martela` (martelo na mão), `serra` (serrote), `ergue`, `empurra_forte`, `corre` (anda sozinho, braços bombeando); `"inclina_corpo": graus`; `"atua": false` / `"integra": false` desligam no ator.
+- Ferramentas: `motor/apertar_pausas.py`, `motor/auditoria_v4.py`. Regressão: projeto sem `"v4"` renderiza idêntico ao V3.1 (pagode inteiro, 2.016 quadros, 0 diferentes).
+- Render: ~0,3 s por quadro (≈ 10 min para 65 s na nuvem, 2 CPUs).
