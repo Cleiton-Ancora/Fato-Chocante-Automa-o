@@ -12,7 +12,7 @@ O padrão diário continua no **2D V2** até o Bloco 6. Nada aqui altera a taref
 | 2 | Lote 2 (5 cenários) | sim | **concluído** (28/11/2026; render final no PC + nuvem) |
 | 3 | Lote 3 (5 cenários) | sim | **concluído** (28/11/2026; render final no PC + nuvem) |
 | 4 | Closes (superfícies para inserts) + 20 objetos como figuras PNG transparentes | sim | **concluído** (28/11/2026; closes no PC + nuvem, objetos na nuvem) |
-| 5 | Motor 2D: boca sincronizada, virar a cabeça, gestos novos, efeitos de clímax (fogo, onda, desabamento) | não | pendente |
+| 5 | Motor 2D: boca sincronizada, virar a cabeça, gestos novos, efeitos de clímax (fogo, onda, desabamento) | não | **concluído** (28/11/2026; só nuvem) |
 | 6 | Integração: regra no padrão, cenário automático por calibração, tarefa diária, vídeo-teste de 60 s com nota vs canal | sim (só p/ cenário novo) | pendente |
 | — | 3D completo (`claude/modelo-3d-completo.md`) | sim | stand-by (só se o usuário pedir) |
 
@@ -135,7 +135,17 @@ No `claude/motor_cinematico.py` (V3), com edições cirúrgicas e teste de regre
 
 **Pronto quando:** recursos testados num vídeo curto de demonstração enviado ao usuário.
 
-**Resultado:** _(preencher)_
+**Resultado (28/11/2026): concluído.**
+- `claude/motor_cinematico.py` **V3** (no repo em `motor/`; 694 → 954 linhas, edição só aditiva):
+  - **Boca sincronizada:** com `fala`/`fala_em` ativo a boca segue o `palavras.json` sílaba a sílaba (vogal a → aberta, e/i → média, o/u → redonda; m/b/p fecham no início da sílaba; fechada entre palavras). Respeita a expressão (sorriso fala em meia-lua, bravo/assustado com dentes, triste invertida). `"boca_sync": false` (no projeto ou no ator) volta a boca piscando do V2.
+  - **Virar a cabeça:** `"olhar_em": [[0, "esq"], [1.2, "dir"], [2, "centro"]]` (ou número de -1 a 1), transição de 0,25 s: olhos e boca deslocam e a cabeça inclina ~3,5° (`"gira_auto": false` desliga). `"gira"`/`"gira_em"` = inclinação em graus. A cabeça inclinada é desenhada numa camada própria e girada no pescoço.
+  - **Gestos** (`pose`/`pose_em`; mão posicionada por IK de 2 segmentos): `coca_cabeca` (mão do lado da cabeça coçando), `dedo_riste` (dedo levantado balançando + outra mão na cintura), `maos_rosto` (mãos nas bochechas, tremendo), `comemora` (punhos para cima + pulinho).
+  - **VFX de clímax** (`vfx`; x/y/largura/altura em coordenadas do projeto, acompanham a câmera): `fogo` (línguas em 3 camadas + brilho + brasas; `cresce`, `intensidade`, `seed`), `fumaca` (bolhas toon subindo; `escura`, `vento`, `vel`; `"cobre": true` enche o quadro), `onda` (parede de água diagonal com crista enrolando e espuma; cobre o quadro e fica; `"de": "esquerda"`), `desabamento` (pedras irregulares, vigas e tijolos caindo com gravidade e rotação, quique, poeira no impacto e névoa; `material` pedra|madeira|tijolo|misto, `chao`, `pecas`, `"nevoa": false`). Tremor automático em `onda`/`desabamento` (`"tremor": false` desliga) e SFX automáticos novos `fogo`, `onda`, `desabamento` (`"som": false` desliga).
+- **Regressão:** Semmelweis inteiro (1871 quadros, hash por quadro V2 × V3): 1731 idênticos; os 140 diferentes estão todos nos 3 planos com `fala` (F1, K1, M1), que mudam só pela boca sincronizada. Ferramenta no repo: `motor/teste_regressao.py`.
+- **Demo:** `exemplos/2026-11-28-demo-bloco5/` (6 planos, 17,6 s, fundos 3D palácio/escritório/cidade_noite/mina/navio): dedo em riste + olhar, coça a cabeça, fogo + fumaça com mãos no rosto, desabamento, onda gigante e comemoração, todos com boca sincronizada. Sem voz (silêncio + SFX); tempos de palavra estimados.
+- **Tempo de render:** 92 s para 17,6 s de vídeo (≈ 5,2 s por segundo, 2 CPUs na nuvem) com fundos 3D + VFX, ~60% mais lento que o V2 com cenário 2D (≈ 5 min para 60 s).
+- **Defeitos/pendências:** (1) câmera que passa da borda do fundo mostra faixa preta (já era assim no V2): no Bloco 6 o posicionamento automático deve limitar `cy ≤ (2880 − 1440/zoom)/1,5`, `cy ≥ 960/zoom` e `cx` entre `540/zoom` e `1080 − 540/zoom`; (2) chapéu alto cobre a mão se ela subir no topo da cabeça (por isso o `coca_cabeca` coça do lado); (3) a poeira do desabamento cobre o boneco no fim (bom no clímax; `"nevoa": false` e câmera mais alta se precisar mostrar o rosto); (4) a sincronia foi conferida com tempos estimados — com a voz do ElevenLabs, olhar 1 close no Bloco 6; (5) na escala da calibração (~2,0 no palácio) o boneco fica grande: usar busto/plano médio.
+- **Lições:** (1) `gh pr create`/`gh pr merge` usam GraphQL, bloqueado na sessão: abrir PR com `gh api repos/Cleiton-Ancora/fato-chocante-automa-o/pulls -f title=.. -f head=.. -f base=main`; (2) o merge foi barrado pela trava de ações externas — pedir o OK do usuário antes de mergear (PR #8 do Bloco 5); (3) folha de conferência por plano (`folha_planos`, 3 quadros por plano) pegou todos os erros de enquadramento antes do render.
 
 ---
 
