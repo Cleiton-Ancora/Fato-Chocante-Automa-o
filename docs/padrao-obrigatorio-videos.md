@@ -1,6 +1,6 @@
 # PADRÃO OBRIGATÓRIO – "Modelo Virada" (vigente desde 28/11/2026)
 
-Todo vídeo diário do Fato Chocante segue ESTE documento. Ele substitui o padrão "vídeo explicativo animado" (@22clipsx, cards/karaokê/enquete) e a skill `anthropic-skills:video-explicativo-animado` — **não carregar essa skill**. Backup do padrão antigo: `claude/Backup padrao-obrigatorio-videos V1.md`. Motor de render: `motor/motor_cinematico.py` do repositório `Cleiton-Ancora/Fato-Chocante-Automa-o` (**V4 desde 29/11/2026**, ligado com `"v4": true`; cópia em `claude/motor_cinematico.py`), ver seções 9, 10 e **11 (regras V4, obrigatórias)**.
+Todo vídeo diário do Fato Chocante segue ESTE documento. Ele substitui o padrão "vídeo explicativo animado" (@22clipsx, cards/karaokê/enquete) e a skill `anthropic-skills:video-explicativo-animado` — **não carregar essa skill**. Backup do padrão antigo: `claude/Backup padrao-obrigatorio-videos V1.md`. Motor de render: `motor/motor_cinematico.py` do repositório `Cleiton-Ancora/Fato-Chocante-Automa-o` (**V4 desde 29/11/2026**, ligado com `"v4": true`; a cópia `claude/motor_cinematico.py` do projeto é a V3.1 antiga — use sempre a do repositório), ver seções 9, 10 e **11 (regras V4, obrigatórias)**.
 
 Origem: engenharia reversa de 5 Shorts do canal @RicksClips3000 (217 mil inscritos, 150 vídeos) e da lista completa de Shorts do canal (28/11/2026). Usar só estrutura e estilo; roteiro, personagens e cenários sempre originais.
 
@@ -232,7 +232,7 @@ Vídeo-teste do Bloco 6 (29/11/2026): "Por que os pagodes do Japão não caem" (
 
 ## 11. V4 – 2ª calibração com os 5 vídeos do canal (29/11/2026) – OBRIGATÓRIO
 
-Reabertos os 5 exemplos (Downloads/Exemplo 1–5.mp4) e comparados com o vídeo do pagode (V3.1, agendado para 30/11). O pagode ficou em **~72%**; os tópicos abaixo de 80% viraram regra e recurso do motor V4. Vídeo-teste com o mesmo roteiro/voz do pagode no V4 (`exemplos/2026-11-29-v4-teste-pagodes/`, não publicado): nota na tabela.
+Reabertos os 5 exemplos (Downloads/Exemplo 1–5.mp4) e comparados com o vídeo do pagode (V3.1, agendado para 30/11). O pagode ficou em **~72%**; os tópicos abaixo de 80% viraram regra e recurso do motor V4. Vídeo-teste com o mesmo roteiro/voz do pagode no V4 (`exemplos/2026-11-29-v4-teste-pagodes/`, não publicado): nota na tabela. Versão anterior deste padrão: histórico do git (`docs/padrao-obrigatorio-videos.md`, antes do PR #10).
 
 | Tópico | Referência (5 vídeos) | Pagode V3.1 | Teste V4 |
 |---|---|---|---|
