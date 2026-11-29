@@ -11,6 +11,10 @@ V3 (28/11/2026, Bloco 5): boca sincronizada por silaba (palavras.json) quando "f
 (virar a cabeca animado, com leve inclinacao) e "gira"/"gira_em" (inclinacao da cabeca em graus); poses novas
 coca_cabeca, dedo_riste, maos_rosto, comemora; vfx de climax fogo, fumaca, onda, desabamento (+ SFX automaticos).
 Planos que nao usam os recursos novos renderizam identicos ao V2 (teste de regressao no Semmelweis).
+V3.1 (28/11/2026, Bloco 6): "ancora": "<angulo>:<i>" (ou "<i>", ou "close_mesa") em atores e props -> x/y/escala pela
+calibracao do fundo 3D (o extras.py registra ANCORA(cenario, ancora) -> dict); x/y/escala explicitos no ator vencem;
+"ancora_dx"/"ancora_dy" deslocam, "escala_k" multiplica, "para_ancora" da o destino de quem anda. Camera limitada as
+bordas do fundo nos planos placa3d (sem faixa preta; "limitar_camera": false desliga; true liga em qualquer cenario).
 Extensao por video: "extras": "extras.py" no projeto.json; o arquivo pode registrar
 CENARIOS[nome] = func(p) -> (Image RGBA 1620x2880, dyn ou None) e PROPS[nome] = func(p) -> Image RGBA.
 """
@@ -751,6 +755,10 @@ def camera(sh, lt):
             tre = max(tre, v.get("forca", 14 if v["tipo"] == "desabamento" else 9))  # V3
     if tre:
         cx += math.sin(lt * 53) * tre; cy += math.cos(lt * 47) * tre
+    if sh.get("limitar_camera", sh.get("cenario", {}).get("tipo") == "placa3d") and sh.get("_bg") is not None:  # V3.1
+        bw, bh = sh["_bg"].size; zz = max(.6, z); hx, hy = W / (2 * zz), H / (2 * zz)
+        cx = min(max(cx, hx), bw / S - hx) if bw / S >= 2 * hx else bw / S / 2
+        cy = min(max(cy, hy), bh / S - hy) if bh / S >= 2 * hy else bh / S / 2
     return cx, cy, max(.6, z), rot
 
 def montar_quadro(sh, lt, t):
@@ -860,10 +868,28 @@ def resolver_camera(sh):
 
 
 def carregar_extras(cfg):
+    global ANCORA
     arq = cfg.get("extras")
     if arq and os.path.exists(arq):
         spec = importlib.util.spec_from_file_location("extras", arq); mod = importlib.util.module_from_spec(spec); mod.M = sys.modules[__name__]; spec.loader.exec_module(mod)
         CENARIOS.update(getattr(mod, "CENARIOS", {})); PROPS.update(getattr(mod, "PROPS", {}))
+        ANCORA = getattr(mod, "ANCORA", ANCORA)  # V3.1
+
+ANCORA = None  # V3.1: func(cenario, ancora) -> {"x", "y", "escala"?} (extras_placas_3d.py registra)
+def resolver_ancoras(sh):
+    """V3.1: posiciona/escala atores e props pela calibracao do fundo ("ancora"). Valores explicitos vencem."""
+    cen = sh.get("cenario", {})
+    for eh_prop, o in [(False, a) for a in sh.get("atores", [])] + [(True, p) for p in sh.get("props", [])]:
+        if "ancora" not in o and "para_ancora" not in o: continue
+        if ANCORA is None: raise RuntimeError("'ancora' precisa de extras com ANCORA (extras_placas_3d.py)")
+        if "ancora" in o:
+            pos = ANCORA(cen, o["ancora"])
+            if eh_prop: pos.pop("escala", None)
+            for k, v in pos.items(): o.setdefault(k, v)
+            o["x"] = o["x"] + o.get("ancora_dx", 0); o["y"] = o["y"] + o.get("ancora_dy", 0)
+            if "escala_k" in o: o["escala"] = round(o.get("escala", 1) * o["escala_k"], 3)
+        if "para_ancora" in o:
+            pp = ANCORA(cen, o["para_ancora"]); o.setdefault("para", [pp["x"] + o.get("ancora_dx", 0), pp["y"] + o.get("ancora_dy", 0)])
 
 VINHETA = None
 CABECAS = []
@@ -892,6 +918,7 @@ def main(cfg_path, saida):
     cache_bg = {}
     for i, sh in enumerate(shots):
         if "fim" not in sh: sh["fim"] = shots[i + 1]["inicio"] if i + 1 < len(shots) else dur
+        resolver_ancoras(sh)  # V3.1
         resolver_camera(sh)
         cp = sh.get("cenario", {"tipo": "cor"}); chave = json.dumps(cp, sort_keys=True)
         if chave not in cache_bg:

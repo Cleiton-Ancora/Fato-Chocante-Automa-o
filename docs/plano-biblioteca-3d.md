@@ -2,7 +2,7 @@
 
 Criado em 28/11/2026. Cada bloco roda numa **conversa nova** (economia de tokens: a conversa nova não relê o histórico longo). Ao terminar um bloco, a conversa atualiza este arquivo (status + resultados) e entrega ao usuário a **mensagem pronta do próximo bloco**.
 
-O padrão diário continua no **2D V2** até o Bloco 6. Nada aqui altera a tarefa agendada nem `claude/padrao-obrigatorio-videos.md` antes do Bloco 6.
+O padrão diário continuou no **2D V2** até o Bloco 6; desde 29/11/2026 usa os fundos 3D (`claude/padrao-obrigatorio-videos.md`, seção 10). Nada aqui altera a tarefa agendada nem `claude/padrao-obrigatorio-videos.md` antes do Bloco 6.
 
 ## Status
 
@@ -13,7 +13,7 @@ O padrão diário continua no **2D V2** até o Bloco 6. Nada aqui altera a taref
 | 3 | Lote 3 (5 cenários) | sim | **concluído** (28/11/2026; render final no PC + nuvem) |
 | 4 | Closes (superfícies para inserts) + 20 objetos como figuras PNG transparentes | sim | **concluído** (28/11/2026; closes no PC + nuvem, objetos na nuvem) |
 | 5 | Motor 2D: boca sincronizada, virar a cabeça, gestos novos, efeitos de clímax (fogo, onda, desabamento) | não | **concluído** (28/11/2026; só nuvem) |
-| 6 | Integração: regra no padrão, cenário automático por calibração, tarefa diária, vídeo-teste de 60 s com nota vs canal | sim (só p/ cenário novo) | pendente |
+| 6 | Integração: regra no padrão, cenário automático por calibração, tarefa diária, vídeo-teste de 60 s com nota vs canal | sim (só p/ cenário novo) | **concluído** (29/11/2026; vídeo-teste aguardando aprovação do usuário) |
 | — | 3D completo (`claude/modelo-3d-completo.md`) | sim | stand-by (só se o usuário pedir) |
 
 ## Regras comuns a todos os blocos
@@ -158,7 +158,15 @@ No `claude/motor_cinematico.py` (V3), com edições cirúrgicas e teste de regre
 
 **Pronto quando:** vídeo-teste aprovado pelo usuário e regra/tarefa atualizadas.
 
-**Resultado:** _(preencher)_
+**Resultado (29/11/2026): concluído.**
+- **Motor V3.1** (`motor/motor_cinematico.py`, +27 linhas, só aditivo): `"ancora": "<angulo>:<i>"` (ou `"<i>"`, ou `"close_mesa"` em props) posiciona e escala atores/props pela calibração (`ANCORA` registrado pelo `extras_placas_3d.py`; valores explícitos vencem; `ancora_dx`/`ancora_dy`/`escala_k`/`para_ancora`). Câmera limitada às bordas do fundo nos planos `placa3d` (`"limitar_camera": true` liga em cenário próprio) — resolve o defeito 1 do Bloco 5. **Regressão:** Semmelweis inteiro (1891 quadros) V3 × V3.1 = **0 quadros diferentes**. Ferramenta nova `motor/folha_planos.py` (3 quadros por plano sem renderizar o vídeo: ~6 s para 8 planos).
+- **Regra no padrão:** seção 10 nova em `claude/padrao-obrigatorio-videos.md` (placa3d sempre que houver fundo; sem fundo: com PC gera com `biblioteca_3d.py`, sem PC usa 2D; âncora; camadas animáveis) + ajustes nas seções 4, 5, 6 e 9.
+- **Tarefa "Video diario Fato Chocante":** usuário autorizou; prompt atualizado (clona o repositório, motor V3.1 do repo, `extras_placas_3d.py` + `fundos/`/`objetos/` com âncora, cenário 2D quando o lugar não existe, entrega pelo GitHub em vez do Drive, PR do exemplo com merge só no "aprovar").
+- **Cenário novo no PC** (o vídeo pedia Tóquio 1923): `blender/cenarios_lote4.py` → `asakusa` (1256 peças; 4 ângulos: frente/direita/esquerda + `alto` contra-plongée; dia/noite) + **camadas animáveis** (`render_camadas`: base sem as peças, pagode e torre em PNG transparente, camada `frente`, y dos andares/quebra na calibração). Teste 0,2× na nuvem (2 voltas: buracos no PNG da torre com holdout → camadas sem holdout + camada `frente`; lanterna gigante de 1º plano trocada por caixotes; céu mais alto). Render final no PC: **~5 min** para 4 ângulos × 2 horas + 4 camadas (~70 s por ângulo). Repo: `fundos/asakusa/` (8 JPG + 4 camadas + calibração, 8,2 MB).
+- **Vídeo-teste:** "Por que os pagodes do Japão não caem" (pagode de andares soltos + shinbashira × arranha-céu de tijolo Ryōunkaku, terremoto de Kanto 1923). 201 palavras, voz Matheus 67,2 s (1.127 créditos), 32 planos (média 2,1 s, máx. 3,43 s), sem silêncio ≥ 0,4 s, sem quadro congelado, −15,1 LUFS, 50,6 MB. Usa fundos `oriente` (frente/direita/esquerda + close_mesa no diagrama), `asakusa` (3 ângulos) e `asakusa_anim` (camadas: pagode dançando andar a andar, torre tremendo, rachaduras, topo caindo atrás dos telhados + desabamento/explosão/flash), objetos 3D de 1º plano, diagrama animado (pergaminho com corte do pagode: monta, balança em cobra, pilar destacado + rótulo SHINBASHIRA), boca sincronizada, olhar_em, dedo_riste, maos_rosto, comemora. **Render: 4 min 11 s** para 67,2 s (≈ 3,7 s por segundo de vídeo, 2 CPUs na nuvem). Arquivos: `exemplos/2026-11-29-pagodes/`.
+- **Nota vs canal (método da seção 9 do padrão, critérios e pesos do Semmelweis):** formato **84%** (ritmo 9, duração 9, legenda 9, gancho 7, estrutura 9, clímax 8, áudio 8) e visual **70%** (cenários 8, composição 6, atuação 7, cor/luz 6, variedade 6, texto 9) → ponderada **~76%** (Semmelweis 2D V2: 58%; piloto 3D de 5 s: ~80%). Medido contra os valores de referência já registrados na seção 9 (os 5 vídeos do canal não foram reabertos nesta sessão).
+- **Defeitos/pendências:** (1) variedade: `oriente` e `asakusa_anim` em ~31–34% dos planos (a história gira em 2 prédios); (2) props `objeto3d` com `"frente": true` quase não aparecem (y≈1640 + paralaxe joga para fora do quadro; o 1º plano ficou por conta dos objetos `fp_*` dos fundos) — calibrar posição padrão; (3) arco de luz só de dia (o terremoto foi ao meio-dia); (4) rachaduras não acompanham a inclinação do topo na queda; (5) no ângulo `alto` os varais de lanternas cobrem parte dos prédios; (6) bonecos no ângulo `alto` ficam pequenos/escondidos; (7) `asakusa` ainda sem closes.
+- **Lições:** (1) `add_repo` com push logo no início funcionou com o usuário presente; (2) pedido de pasta `piloto3d` aprovado na hora, PC renderizou ~2× mais rápido que a nuvem; (3) holdout no Blender fura a camada com tudo que está na frente — separar a camada `frente`; (4) 2 processos Blender em paralelo na nuvem ainda podem morrer em silêncio (OOM): rodar ângulos em sequência; (5) cenário próprio que usa âncora precisa de `"nome"`/`"angulo"` no dicionário do cenário.
 
 ---
 
@@ -170,5 +178,6 @@ No `claude/motor_cinematico.py` (V3), com edições cirúrgicas e teste de regre
 - **Bloco 4:** `Execute o Bloco 4 de claude/plano-biblioteca-3d.md. Meu PC está ligado com o app do Claude aberto.`
 - **Bloco 5:** `Execute o Bloco 5 de claude/plano-biblioteca-3d.md.`
 - **Bloco 6:** `Execute o Bloco 6 de claude/plano-biblioteca-3d.md. Meu PC está ligado com o app do Claude aberto.`
+- **Depois do Bloco 6:** plano concluído. Próximos passos opcionais: closes do `asakusa` e correções das pendências do Bloco 6 (`Corrija as pendências do Bloco 6 de claude/plano-biblioteca-3d.md. Meu PC está ligado com o app do Claude aberto.`); 3D completo só se o usuário pedir.
 
 Estimativa de consumo: cada bloco ≈ 0,3–0,5× a conversa de 28/11/2026 (análise + motor V2 + pilotos 3D).

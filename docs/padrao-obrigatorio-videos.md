@@ -1,0 +1,230 @@
+# PADRÃO OBRIGATÓRIO – "Modelo Virada" (vigente desde 28/11/2026)
+
+Todo vídeo diário do Fato Chocante segue ESTE documento. Ele substitui o padrão "vídeo explicativo animado" (@22clipsx, cards/karaokê/enquete) e a skill `anthropic-skills:video-explicativo-animado` — **não carregar essa skill**. Backup do padrão antigo: `claude/Backup padrao-obrigatorio-videos V1.md`. Motor de render: `motor/motor_cinematico.py` do repositório `Cleiton-Ancora/Fato-Chocante-Automa-o` (V3.1 desde 29/11/2026; cópia em `claude/motor_cinematico.py`), ver seções 9 e 10.
+
+Origem: engenharia reversa de 5 Shorts do canal @RicksClips3000 (217 mil inscritos, 150 vídeos) e da lista completa de Shorts do canal (28/11/2026). Usar só estrutura e estilo; roteiro, personagens e cenários sempre originais.
+
+## 0. A mina de ouro (o que explica as views)
+
+O canal mudou de formato há ~2 meses. Comparação na própria aba Shorts:
+- Formato antigo (piada/sketch curta, título com emoji): 50 mil – 4,5 mi views.
+- Formato novo (**história real e curiosa com virada**, título "Por que… / O X que… / Como…"): **6 – 35 mi views** por vídeo. Ex.: O Jarro Antigo que Alertou um Império 35 mi · Por que ferrovias perfeitas não funcionam 32 mi · O trabalho que ninguém quer no Japão 19 mi · Por que os marinheiros levavam óleo para tempestades 17 mi · A Zona Secreta de Ideias do Seu Cérebro 16 mi · A janela que burla a lei de jogos de azar do Japão 16 mi · O Verdadeiro Significado do Sino no Túmulo 14 mi · Este formato salvou as montanhas-russas 13 mi · O instinto que faz você bater 12 mi.
+- Os vídeos têm áudio dublado em vários idiomas (inclusive pt) — o formato funciona fora do idioma original.
+
+A fórmula, que se repete nos 5 vídeos analisados:
+**alguém faz uma coisa que parece absurda → todo mundo ri/duvida → parece que deu errado → a realidade prova que ele estava certo, num clímax visual → explicação curta do porquê → corte seco no impacto.**
+O espectador fica até o fim porque quer saber *por que* a coisa absurda funciona. A resposta só vem nos últimos 15 s.
+
+## 1. Tema (escolha diária)
+
+- Um fato **real, verificável e contraintuitivo**: invenção antiga, truque de engenharia, costume estranho, lei curiosa, experimento científico, hábito de profissão, mecanismo do corpo/cérebro.
+- Teste do tema: dá para contar como "alguém fez X, pareceu loucura, e funcionou por causa de Y"? Se não tem personagem fazendo algo estranho + virada, o tema não serve.
+- **Teste do clímax (V2):** a consequência final precisa ser um EVENTO VISUAL grande (explosão, onda, desabamento, trem voando, multidão correndo, máquina disparando). Se o final da história é só "e hoje todo mundo faz assim", o tema é fraco para este formato.
+- Bons territórios: história antiga (China, Japão, Roma, piratas, faroeste), engenharia do dia a dia (trilhos, pontes, montanha-russa, estrada), trabalho/leis estranhas de países, ciência do corpo e do sono, truques de cassino/loteria, golpes famosos.
+- Evitar: tragédia recente, política partidária, acusação criminal a pessoa viva, tema que exija número em reais (não é formato de escala de dinheiro).
+- Data em alta é bônus, não obrigação (o formato é perene).
+- **Bloco 6:** dar preferência a temas cujos lugares existam no catálogo de fundos 3D (`claude/biblioteca-fundos-3d.md`).
+- Toda afirmação do roteiro precisa de fonte. Guardar tabela fato | fonte.
+
+## 2. Título
+
+- Padrões: "Por que [coisa] [fato estranho]" · "O/A [coisa] que [fez algo impossível]" · "Como [coisa] [salvou/enganou/alertou] [alguém]".
+- Até ~50 caracteres, sem emoji, sem número de reais, sem "você sabia". + `#shorts` no YouTube.
+
+## 3. Roteiro (190–210 palavras ≈ 60–70 s na voz Matheus — duração obrigatória definida pelo usuário: 1:00 a 1:10)
+
+Narrador em 3ª pessoa contando uma história (às vezes 2ª pessoa: "Se você dormir segurando…"). Frases curtas, tom de conversa, humor seco. Personagens chamados pelo papel ("o inventor", "o chefe", "o cozinheiro", "o capitão"); o nome real, se houver, só aparece no fim ou nem aparece.
+
+| Bloco | Tempo | O que faz | Exemplo de estrutura (não copiar) |
+|---|---|---|---|
+| 1. Gancho-ação | 0–3 s | A ação absurda, já no meio da cena. Sem pergunta, sem "você sabia", sem introdução. | "Ele serrou buracos nos trilhos a cada doze metros." |
+| 2. Deboche | 3–10 s | Alguém ri, chama de louco, ameaça demitir. | "O chefe ficou roxo. 'Você tá destruindo minha ferrovia!'" |
+| 3. Contexto + aposta | 10–30 s | O que estava em jogo; o rival faz "do jeito certo" e parece vencer. | "A outra empresa assentou os trilhos colados. Liso. Silencioso." |
+| 4. Virada | 30–45 s | Algo muda (tempo passa, estação, noite, tempestade). Tensão sobe. Começa com "Até que…/Então…/Só que…". | "Até que chegou o verão." |
+| 5. Explicação | 45–55 s | O porquê em 2–3 frases simples ("Sabe por quê?", "Acontece que…"). Uma palavra técnica no máximo (e vira rótulo na tela). | "Metal dilata no calor. Os buracos eram espaço pra ele crescer." |
+| 6. Clímax + fim seco | últimos 3–6 s | A consequência visual (explosão, onda, terremoto, trilho torto) e uma frase final que fecha o círculo. **Sem CTA, sem pergunta, sem "segue o canal".** Termina no impacto → o vídeo volta ao início (loop). | "…e o trem perfeito saiu voando do cânion." |
+
+Regras extras: uma fala direta curta entre aspas a cada ~15 s (deixa a história viva); números falados por extenso e arredondados; nada de lista de dados.
+**V2:** a duração vem do tamanho do roteiro, nunca de desacelerar a voz (atempo) nem de silêncio no fim. Os 5 vídeos de referência não têm nenhuma pausa > 0,25 s e terminam na última palavra.
+
+Legenda do post (fora do vídeo): 1 frase de curiosidade + pergunta curta para comentário + 3–5 hashtags (#curiosidades #história #fatoscuriosos + tema). O CTA fica no post, nunca no vídeo.
+
+## 4. Visual (engenharia reversa das câmeras, cortes, personagens)
+
+**Personagens (elenco por história, 2–4 bonecos):** cabeça redonda branca com contorno preto grosso e sombreado leve (volume), olhos de ponto, sobrancelhas que fazem a expressão, corpo em cápsula colorida com sombra lateral, braços e pernas de palito. O papel é dito pelo chapéu/roupa (chef, capitão, coroa, boné listrado, cartola, capacete, chapéu-coco, cabelo). Expressões fortes e exageradas: desconfiado, bravo (rosto pode ficar roxo + vapor), rindo, chocado (olhos grandes), assustado (dentes + suor), convencido. O protagonista mantém a mesma roupa a história toda. Desenho próprio — não reproduzir personagens do canal de referência.
+→ No motor: `atores` com `chapeu`, `roupa`, `expr`, `pose`, `rosto` (cor), `bigode`, `suor`, `vapor`, `fala`/`fala_em`, `andando`, `para`; V2: `expr_em`, `pose_em`; V3.1: `ancora` (seção 10).
+
+**Câmera (nunca parada):** todo plano tem movimento contínuo — push-in lento (padrão), pan lateral, subida/descida, rotação ±3–10° (dutch nos closes de reação), tremor no clímax. Ângulos variados: plano geral de estabelecimento (cenário grande, boneco pequeno), plano médio com 2 bonecos (conversa/deboche), **close de rosto na reação** (cabeça ocupa ~50% da largura, fundo desfocado), insert/detalhe do objeto-chave, contra-plongée/POV ocasional.
+→ No motor: `camera.de/para` = `[cx, cy, zoom, rot]` ou `{"ator":0, "parte":"rosto|busto|corpo|pes", "zoom":z}`; `desfoque_fundo` (6–10) nos closes; `vfx tremor`.
+
+**Ritmo de corte:** troca de plano a cada 1–3 s (média ~2 s → 25–35 planos por vídeo de 60 s). Cada frase importante = novo plano. Mistura sugerida: 35% plano médio, 25% close de reação, 20% plano geral, 20% insert/explicação.
+
+**Transições:** maioria corte seco; whip pan (chicote com borrão + whoosh) ao mudar de lugar; dissolve para passagem de tempo e para entrar na explicação; flash branco no clímax.
+→ No motor: `transicao`: `corte | whip | dissolve | flash`.
+
+**Luz que conta a história:** começo em luz quente/dia → virada em noite/fria/tempestade → clímax com fogo, pôr do sol ou flash. Cenários "render 3D" com profundidade (horizonte, piso em perspectiva, brilho de luz, vinheta).
+→ No motor: **fundos 3D `placa3d` (seção 10) sempre que o lugar existir no catálogo**; senão cenários `interior`, `exterior` (dia/por_do_sol/noite/tempestade), `mar` (ondas animadas), `spot` (sala escura com lâmpada), `cor`; cenário específico da história vai em `extras.py`.
+
+**Explicação visual:** o bloco 5 ganha plano próprio com diagrama simples desenhado (corte do objeto, setas, rótulo de 1 palavra tipo "HIPNAGOGIA", "DILATAÇÃO"). É o único texto além da legenda, junto com rótulos diegéticos (jornal, placa).
+
+**Legenda:** 1–2 palavras por vez, branca, Poppins Bold ~66 px (medido na referência: letra com ~48 px de altura em 1920), contorno preto fino + sombra leve, centralizada em y≈1350 (faixa 69–72% da altura). Sem cor de destaque, sem karaokê, sem cards, sem enquete.
+
+**1º quadro:** já na ação — protagonista em plano médio/close segurando ou fazendo a coisa absurda, com a legenda já visível. Nada de logo, título ou tela vazia.
+
+**Último plano:** o clímax (1–3 s) e corte seco na última palavra.
+
+**Som:** voz normalizada (-15 LUFS); música ambiente opcional bem baixa (≤10%); SFX: whoosh nos whips, impacto/rumble no clímax, pop nas linhas de impacto, impacto no flash (o motor gera sozinho).
+
+**Formato técnico:** 1080×1920, 30 fps, **60–70 s** (definido pelo usuário em 28/11/2026).
+
+## 5. Fluxo diário (pipeline)
+
+1. Tema (seção 1) + 3 títulos candidatos → escolher 1.
+2. Pesquisa: tabela fato | fonte.
+3. Roteiro na estrutura da seção 3 (190–210 palavras, 60–70 s).
+4. Voz ElevenLabs (Matheus, eleven_v4) + transcrição → `palavras.json`.
+5. Decupagem: tabela plano | tempo (início pelo `start` da palavra) | frase | enquadramento | câmera | transição | atores/expressão. Plano novo a cada 1–3 s.
+6. `projeto.json` + `extras.py` (cenário/props específicos da história) → `python3 motor_cinematico.py projeto.json saida.mp4`. Com fundos 3D: `"extras": "extras_placas_3d.py"` e o `extras.py` da história como `EXTRAS_BASE` (seção 10).
+7. Revisão em loop (máx. 3): folha com 3 quadros por plano antes do render (enquadramento) e folha com 1 quadro por plano/segundo depois; conferir: nenhum plano > 3,5 s, nenhum plano sem movimento, closes nítidos, legenda legível sem cobrir o rosto principal, 1º quadro com ação + legenda, fim seco no clímax, duração 60–70 s, e o checklist V2 (seção 9).
+8. Entrega/agendamento pelo GitHub (claude/metodo-imagens-codigo.md).
+
+## 6. projeto.json (motor_cinematico.py)
+
+```json
+{"audio": "voz.mp3", "palavras": "palavras.json", "extras": "extras.py", "musica": null,
+ "shots": [
+  {"inicio": 0.0, "cenario": {"tipo": "interior", "luz": "quente", "parede": [150,40,45], "tapete": [120,25,35], "luminaria": true},
+   "camera": {"de": [560,1180,1.7], "para": [540,1150,1.95]},
+   "atores": [{"x": 430, "y": 1640, "escala": 1.15, "expr": "desconfiado", "chapeu": "imperador", "roupa": "azul", "detalhe": "cinto", "pose": "aponta", "fala": true},
+              {"x": 760, "y": 1600, "escala": 0.9, "expr": "neutro", "chapeu": "coroa", "roupa": "vermelho", "espelhar": true}],
+   "props": [{"tipo": "caixa", "x": 700, "y": 1660, "w": 260, "h": 300, "cor": "dourado", "escala": 0.8}]},
+  {"inicio": 2.0, "transicao": "corte", "desfoque_fundo": 8, "cenario": {"tipo": "interior", "luz": "quente"},
+   "camera": {"de": {"ator": 0, "parte": "rosto", "zoom": 4.2, "rot": -3}, "para": {"ator": 0, "parte": "rosto", "zoom": 4.8}},
+   "atores": [{"x": 540, "y": 1700, "expr": "rindo", "chapeu": "coroa", "roupa": "vermelho"}]},
+  {"inicio": 3.6, "transicao": "whip", "cenario": {"tipo": "exterior", "luz": "noite", "caminho": [90,90,110]},
+   "camera": {"de": [540,1100,1.25], "para": [540,1000,1.4]},
+   "atores": [{"x": 300, "y": 1650, "para": [700,1600], "expr": "assustado", "andando": true, "suor": true}]},
+  {"inicio": 6.0, "transicao": "dissolve", "cenario": {"tipo": "mar", "luz": "tempestade", "ondas": 2.0}, "vfx": [{"tipo": "chuva"}],
+   "camera": {"de": [540,1000,1.2,4], "para": [560,1050,1.35,-4]}},
+  {"inicio": 8.4, "transicao": "flash", "cenario": {"tipo": "exterior", "luz": "por_do_sol"},
+   "vfx": [{"tipo": "explosao", "em": 0.3, "x": 540, "y": 1150, "tam": 520}, {"tipo": "tremor", "em": 0.3, "forca": 22}],
+   "texto_tela": {"texto": "DILATAÇÃO", "em": 0.5, "y": 520}}
+ ]}
+```
+- `fim` de cada plano = `inicio` do próximo (automático). Coordenadas em 1080×1920; atores pelos pés (`y`).
+- Expressões: neutro, desconfiado, bravo, feliz, rindo, chocado, assustado, triste, convencido, dormindo, sorriso_largo, pensando.
+- Poses: normal, cintura, aponta, bracos_cima, explica, segura, cruzado, acena, mao_cabeca, empurra (ou `bracos` com ângulos próprios). **V3:** `coca_cabeca` (coça o lado da cabeça), `dedo_riste` (dedo levantado balançando, outra mão na cintura), `maos_rosto` (mãos nas bochechas), `comemora` (punhos para cima + pulinho). Valem em `pose` e `pose_em`.
+- Chapéus: nenhum, cabelo, chef, capitao, coroa, bone, cartola, coco, capacete, imperador, bandana (`cor_chapeu`).
+- Detalhes: gravata, cinto, avental, botoes. Extras: `bigode`, `suor`, `vapor`, `rosto` (ex. [150,90,200] para raiva roxa).
+- `fala_em`: [[ini, fim], …] (segundos relativos ao plano) para a boca mexer só quando o boneco fala. **V3:** com `fala`/`fala_em` ativo a boca sincroniza com as sílabas do `palavras.json` (aberta/média/redonda/fechada, respeitando a expressão); `"boca_sync": false` (projeto ou ator) volta a boca piscando.
+- **V3 – virar a cabeça:** `"olhar_em": [[0, "esq"], [1.2, "dir"], [2, "centro"]]` (ou número de -1 a 1) vira a cabeça com transição suave (olhos + boca + inclinação leve; `"gira_auto": false` tira a inclinação). `"gira"`/`"gira_em": [[t, graus]]` inclina a cabeça.
+- **V3.1 – âncora (Bloco 6):** `"ancora": "<angulo>:<índice>"` (ex. `"frente:1"`; ou só `"1"` = índice no ângulo do plano; ou `"close_mesa"` em props) → o motor põe `x`, `y` e `escala` pela calibração do fundo 3D. Valores explícitos no ator vencem (ex. `"x": 1020` com `"ancora"` para entrar andando); `"ancora_dx"`/`"ancora_dy"` deslocam, `"escala_k"` multiplica a escala, `"para_ancora": "frente:3"` dá o destino de quem anda.
+- **V3.1 – câmera limitada às bordas:** nos planos `placa3d` a câmera nunca mostra fora do fundo (sem faixa preta). Em cenário próprio do `extras.py` (1620×2880), ligar com `"limitar_camera": true` no plano.
+- `props`: caixa, placa (texto curto, ex. jornal), imagem (PNG desenhado por código), `objeto3d` (seção 10), ou PROPS do `extras.py`.
+- `vfx`: explosao, tremor, chuva, poeira, brilho, linhas (V2). **V3 (clímax):** `fogo` {x, y (base), largura, altura, intensidade}, `fumaca` {x, y, largura, escura, vento; `"cobre": true` enche o quadro}, `onda` {em, dur, `"de": "esquerda"`} (parede de água que cobre o quadro e fica), `desabamento` {em, dur, material: pedra|madeira|tijolo|misto, chao, pecas, nevoa}. Onda e desabamento já tremem a câmera; fogo, onda e desabamento já tocam SFX. `sfx`: [{"em": 0.2, "nome": "pop|whoosh|impacto|rumble|fogo|onda|desabamento"}].
+- `extras.py`: `CENARIOS = {"ferrovia": func(p) -> (Image 1620×2880 RGBA, dyn|None)}`, `PROPS = {"jarro": func(p) -> Image RGBA}`. `dyn(fr, t, w2s, fator, lt)` desenha por quadro (animação de cenário).
+- Render: ~40 s para 12 s de vídeo (~3 min para 60 s) no V2; V3 com fundos 3D + VFX ≈ 5 s por segundo de vídeo (~5 min para 60 s). Exemplos no repositório: `exemplos/2026-11-28-demo-bloco5/` (recursos V3) e `exemplos/2026-11-29-pagodes/` (vídeo completo com fundos 3D, âncora, closes, camadas animadas).
+
+## 7. Pós-publicação (48 h depois)
+
+- Retenção média (meta 75%+), duração média vs. total, ponto onde a curva cai, e **% que assistiu de novo (loop)** — o fim seco existe para isso.
+- Vídeo fraco não se apaga.
+
+## Checklist final
+
+- Gancho é uma AÇÃO absurda nos primeiros 3 s (não pergunta).
+- Tem deboche, virada, explicação e clímax visual.
+- Sem CTA/pergunta dentro do vídeo; termina seco no impacto.
+- Todo fato confere com a fonte.
+- Plano novo a cada 1–3 s; nenhum plano parado.
+- Closes de reação nítidos com fundo desfocado.
+- Legenda 1–2 palavras, branca, ~66 px, y≈1350.
+- Personagens e cenários originais (desenhados por código / Blender por código).
+- 60–70 s.
+- Checklist V2 da seção 9.
+
+## 8. Regras de coerência (lições da revisão de 28/11/2026)
+
+O 1º demo falhou porque os planos foram feitos sem olhar a frase: "a corte caiu na gargalhada" em cima de um cozinheiro no mar, "o chão abriu" numa sala escura. Regras:
+- **Cada plano nasce da frase que está sendo dita.** Decupar marcando o início do plano na palavra (`[ID]` no roteiro, como em `claude/exemplo-virada-build.py`): o que a legenda diz tem que estar na tela (falou "bacia" → bacia aparece; "riram" → bonecos rindo; "germe" → germe).
+- Mesmo personagem = mesma roupa/chapéu em todos os planos; cada papel com chapéu próprio.
+- Placa/texto de cenário só onde aparece inteiro no enquadramento; senão, tirar.
+- Cabeça nunca cortada pela borda; pés só podem sair do quadro no enquadramento `busto` (corpo cortado na cintura/peito pela borda de baixo, como na referência). Conferir no último quadro do plano (a câmera se move).
+- Legenda nunca em cima de rosto: o motor desvia sozinho (abaixo ou acima das cabeças); conferir na folha.
+- Insert de objeto (mãos, gráfico, microscópio) precisa ser legível em 1 s: objeto grande, fundo limpo.
+- Nenhum plano acima de 3,5 s: frase longa vira 2 planos.
+- Brilho/luz sem borda quadrada (corrigido no motor).
+- Vídeo só visual para validar: `"sem_audio": true, "duracao": X` no projeto.json + palavras.json com tempos estimados (o build de exemplo gera).
+
+Exemplo completo aprovado para revisão (28/11/2026): "O médico que mandou lavar as mãos" (Semmelweis, Viena 1847), 164 palavras, 64,6 s, 35 planos (média 1,85 s). Arquivos: `claude/exemplo-virada-build.py` (roteiro com marcas + decupagem) e `claude/exemplo-virada-extras.py` (cenários: enfermaria, autópsia, porta, Viena, hospício, hospital, microscópio, mãos, gráfico).
+
+## 9. Calibração V2 – Semmelweis × canal de referência (28/11/2026)
+
+Comparação quadro a quadro do vídeo final do Semmelweis (63 s, 38 planos) com os 5 exemplos do canal (Downloads/Exemplo 1–5.mp4). Nota geral: **acuracidade de formato 76%**, **modelagem visual 44%**, média ponderada **58%**. O formato (ritmo, duração, legenda, gancho, estrutura) já está perto; o que mais separa é o visual (cenário, composição, atuação, cor) e o clímax.
+
+| Critério | Referência | Semmelweis | Nota |
+|---|---|---|---|
+| Ritmo de corte | ~1–2 s, câmera sempre em movimento | 1,64 s de média, 5% de quadros parados | 9/10 |
+| Duração | 60–65 s | 63 s | 10/10 |
+| Legenda | 1–3 palavras, ~48 px de letra, y 69–72% | 1–2 palavras, 78 px (grande demais) | 8/10 |
+| Gancho-ação | ação já acontecendo no quadro 1 | boneco parado ao lado da bacia | 7/10 |
+| Estrutura absurdo → deboche → virada → prova | completa | completa, mas o final é triste e sem evento | 7/10 |
+| Clímax visual + fim seco | explosão/onda/desabamento na última palavra | pia do banheiro + 1 s de silêncio | 3/10 |
+| Áudio | sem nenhuma pausa > 0,25 s, -14 LUFS | 3 pausas, voz desacelerada 6% | 6/10 |
+| Cenários | densos, 3 camadas de profundidade, contorno preto, muita cor | paredes lisas, poucos objetos, tons marrons | 3/10 |
+| Composição | bonecos fora do centro, sobrepostos, objeto em primeiro plano | boneco centralizado de frente, sem primeiro plano | 4/10 |
+| Atuação | expressão muda dentro do plano a cada fala, linhas de impacto | expressão fixa por plano | 4/10 |
+| Cor e luz | saturada, arco dia → noite → fogo | dessaturada, quase tudo marrom/cinza | 4/10 |
+| Variedade de lugar | cenário muda com a história | "porta" em 14 de 38 planos (37%) | 5/10 |
+| Texto na tela | quase zero (só placas diegéticas) | cards "VIENA, 1847", "1 EM CADA 10" e gráfico de barras | 5/10 |
+
+### O que o motor V2 já faz sozinho
+- Legenda 66 px, y 1350, sombra mais leve.
+- Saturação 1,22 e contraste 1,06 em todo quadro (mudar com `"saturacao"`/`"contraste"` no projeto.json).
+- Câmera com `de` = `para` vira push-in de 6% (nenhum plano parado).
+- Rotação sem cantos pretos (o zoom de compensação antigo era insuficiente acima de ~3°).
+- SFX automático: pop nas linhas de impacto, impacto no flash.
+
+### Recursos novos do motor V2 (usar em todo vídeo)
+- `"expr_em": [[0.8, "chocado"]]` e `"pose_em": [[0.8, "bracos_cima"]]` no ator: a reação acontece na palavra, dentro do plano. **Mínimo 1 a cada 3 planos com bonecos.**
+- Prop com `"frente": true` (opcional `"paralaxe": 1.35`, `"desfoque": 6`): objeto grande e desfocado em primeiro plano, na borda do quadro. **Mínimo 6 planos por vídeo** (os fundos 3D já trazem objetos de 1º plano em cada ângulo; prop `objeto3d` com `"frente": true` em y≈1640 e largura 300–350 aparece na borda de baixo).
+- `{"tipo": "linhas", "em": 0.8, "x": .., "y": .., "estilo": "impacto|velocidade"}`: linhas de ênfase em susto, grito, corrida (x/y no centro da cabeça).
+- Câmera `"parte": "busto"`: plano médio com o corpo cortado pela borda de baixo (o enquadramento mais usado na referência).
+- `M.contorno(im, 6)` no extras.py: contorno preto em qualquer camada/objeto (estilo cel-shading).
+
+### Regras novas de decupagem e cenário
+1. **Cenário denso:** todo cenário do extras.py tem 3 camadas (fundo, meio, objetos perto), pelo menos 8 objetos da época/lugar, 1 fonte de luz com `brilho`, contorno preto nos objetos e cores saturadas. Parede lisa ou piso vazio = refazer.
+2. **Variedade:** nenhum cenário em mais de 25% dos planos. Cada lugar novo entra com whip ou dissolve.
+3. **Composição:** boneco fora do centro (terço esquerdo/direito), 2–3 bonecos sobrepostos em profundidade no deboche, dutch de 6–10° nos closes de reação.
+4. **Texto:** nada de card de título ("CIDADE, ANO") nem gráfico de barras em fundo liso. Dado vira objeto da cena (placa na parede, quadro-negro, jornal na mão do personagem).
+5. **Clímax:** os últimos 3–6 s são um evento visual grande com `flash` + `tremor` + `explosao`/VFX, e a última palavra coincide com o impacto. Nada de plano calmo no final.
+6. **Áudio:** duração pelo roteiro (190–210 palavras), sem `atempo` e sem silêncio no fim; nenhum trecho mudo > 0,25 s.
+7. **1º quadro:** ação em andamento (mão no objeto, objeto caindo, boneco correndo), não pose parada.
+
+### Checklist V2 (somar à revisão em loop)
+- Folha 1 quadro/s: nenhum cenário em > 25% dos planos; ≥ 6 planos com primeiro plano; ≥ 1/3 dos planos com bonecos usando `expr_em`.
+- Nenhum card de texto/gráfico em fundo liso.
+- Últimos 3 s: evento visual + flash/tremor, corte na última palavra.
+- `silencedetect=n=-40dB:d=0.4` no mp4 final: zero ocorrências (nenhum buraco de áudio, nem no fim).
+- Cantos do quadro sem preto nos planos com rotação.
+
+### Próximo nível
+- Híbrido 3D: **ativo desde 29/11/2026 (Bloco 6)** na forma de fundos pré-renderizados no Blender + bonecos/VFX do motor 2D (seção 10). Documentação: `claude/modelo-3d-hibrido.md`.
+- 3D completo (vídeo inteiro em 3D, render no PC do usuário): `claude/modelo-3d-completo.md` — stand-by, só se o usuário pedir.
+
+## 10. Fundos 3D (regra obrigatória desde 29/11/2026 – Bloco 6)
+
+**Regra:** usar `placa3d` sempre que existir fundo para o lugar. Se o lugar não existir no catálogo (`claude/biblioteca-fundos-3d.md`):
+- **com o PC do usuário disponível** (sessão acompanhada, app do Claude aberto e pasta `Downloads\piloto3d` conectada): gerar o cenário com `blender/biblioteca_3d.py` (novo `cenarios_loteN.py`, 3 ângulos × dia/noite, 4 pontos de calibração, ≥15 objetos, 1º plano com `fp()`), testar em 0,2× na nuvem, renderizar no PC, subir em `fundos/<cenario>/` e acrescentar a linha no catálogo;
+- **sem o PC** (tarefa agendada na nuvem): cenário 2D desenhado no `extras.py` (como no Semmelweis) e anotar no histórico o cenário que vale gerar depois.
+
+**Uso no projeto.json** (repositório clonado; `FUNDOS_DIR=<clone>/fundos`, `OBJETOS_DIR` padrão `<clone>/objetos`):
+- `"extras": "extras_placas_3d.py"` (copiar de `motor/`) e o `extras.py` da história ao lado (é carregado como `EXTRAS_BASE`: cenários/props 2D próprios continuam valendo).
+- Plano: `"cenario": {"tipo": "placa3d", "nome": "<cenario>", "angulo": "frente|direita|esquerda|close_mesa|close_chao", "hora": "dia|noite"}`.
+- Atores: `"ancora": "<angulo>:<índice>"` (ex. `"frente:1"`) — posição e escala pela calibração, sem conta manual. Os pontos 0–1 ficam perto da câmera (escala ~2: usar `busto`/close), 2–3 mais ao fundo (~1,3: plano médio/geral).
+- Inserts: close (`close_mesa`/`close_chao`) + prop `{"tipo": "objeto3d", "nome": "lupa", "vista": "tres_quartos", "cenario": "<cenario>", "close": "close_mesa", "ancora": "close_mesa"}` (tamanho real automático).
+- Cenário próprio que reaproveita a calibração de um fundo: incluir `"nome"` e `"angulo"` no dicionário do cenário (ex. `{"tipo": "asakusa_anim", "nome": "asakusa", "angulo": "alto"}`) e `"limitar_camera": true` no plano.
+- **Animar partes do fundo 3D** (prédio balançando, desabando): o Blender grava camadas do ângulo (`render_camadas` em `blender/cenarios_lote4.py`: base sem as peças + PNG transparente de cada peça + camada `frente` com o que fica na frente) e o `extras.py` compõe por quadro com `dyn` (exemplo: `exemplos/2026-11-29-pagodes/extras.py`, `asakusa_anim`).
+- Variedade (seção 9): ângulos diferentes do mesmo cenário contam como planos diferentes, mas o mesmo cenário não deve passar de ~30% dos planos.
+
+Vídeo-teste do Bloco 6 (29/11/2026): "Por que os pagodes do Japão não caem" (67,2 s, 32 planos) — resultado e nota na seção 9 do plano `claude/plano-biblioteca-3d.md`.
