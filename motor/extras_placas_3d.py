@@ -14,6 +14,8 @@ Objetos 3D (OBJETOS_DIR = objetos/ do repositorio): prop {"tipo": "objeto3d", "n
 "cenario": "laboratorio", "close": "close_mesa", "x": .., "y": ..} -> PNG transparente ja no tamanho real do close
 (tamanho_real_m x px_por_m). Sem cenario/close: "largura" (px do mundo) ou tamanho do arquivo. "aumento" multiplica.
 "espelhar": true inverte na horizontal.
+Bloco 6 (motor V3.1): ANCORA(cenario, ancora) -> {"x", "y", "escala"} para "ancora" nos atores/props do plano placa3d:
+"frente:1" (angulo:indice), "1" (indice no angulo do plano) ou "close_mesa"/"close_chao" (ponto do objeto, sem escala).
 """
 import importlib.util, os, json
 from PIL import Image, ImageEnhance
@@ -71,3 +73,18 @@ def prop_objeto3d(p):
     if abs(k - 1) > .01: im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
     return im
 PROPS["objeto3d"] = prop_objeto3d
+
+
+def ancora_placa(cen, anc):
+    """Bloco 6: ponto de calibracao -> posicao (projeto 1080x1920) e escala do boneco (cabeca no 'topo' do ponto)."""
+    ang, i = cen.get("angulo", "frente"), 0
+    if isinstance(anc, int): i = anc
+    elif ":" in str(anc): ang, i = str(anc).split(":"); i = int(i)
+    elif str(anc).isdigit(): i = int(anc)
+    else: ang = str(anc)
+    pts = calibracao(cen["nome"], ang)
+    if not pts: raise KeyError(f"sem calibracao {cen['nome']}/{ang}")
+    p = pts[i]; r = {"x": round(p["pe"][0] / 1.5), "y": round(p["pe"][1] / 1.5)}
+    if "topo" in p: r["escala"] = round((p["pe"][1] - p["topo"][1]) / 1.5 / 359, 3)
+    return r
+ANCORA = ancora_placa
