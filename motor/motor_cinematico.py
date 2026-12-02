@@ -15,6 +15,13 @@ V3.1 (28/11/2026, Bloco 6): "ancora": "<angulo>:<i>" (ou "<i>", ou "close_mesa")
 calibracao do fundo 3D (o extras.py registra ANCORA(cenario, ancora) -> dict); x/y/escala explicitos no ator vencem;
 "ancora_dx"/"ancora_dy" deslocam, "escala_k" multiplica, "para_ancora" da o destino de quem anda. Camera limitada as
 bordas do fundo nos planos placa3d (sem faixa preta; "limitar_camera": false desliga; true liga em qualquer cenario).
+V4 (29/11/2026, 2a comparacao com os 5 videos do canal): liga com "v4": true no projeto.json (sem ele = V3.1 identico).
+Camera viva (dolly + deriva lateral quando o plano se move pouco, tremido de mao, "entrada": "snap"); transicoes sem
+corte seco ("viagem" = zoom atravessando, "deslize" = pan lateral com borrao; auto pelo cenario); "look" por plano ou
+"arco": [[t, "dia|entardecer|noite|tempestade|fogo|interior"], ...] (tom sombra/luz, bloom, raios de luz; fundo placa3d
+vira noite sozinho); atuacao (balanco, cabeca balanca ao falar, "pop" na troca de expressao/pose, inclinacao nos gestos);
+boneco integrado a luz da cena (tinta ambiente + luz de recorte); desfoque de fundo automatico pelo zoom; gestos de acao
+martela, serra, ergue, empurra_forte, corre; -14 LUFS. Opcoes em "v4_cfg". Auditoria: motor/auditoria_v4.py.
 Extensao por video: "extras": "extras.py" no projeto.json; o arquivo pode registrar
 CENARIOS[nome] = func(p) -> (Image RGBA 1620x2880, dyn ou None) e PROPS[nome] = func(p) -> Image RGBA.
 """
@@ -44,6 +51,7 @@ def ease(k, tipo="inout"):
     if tipo == "linear": return k
     if tipo == "out": return 1 - (1 - k) ** 3
     if tipo == "in": return k ** 3
+    if tipo == "out2": return 1 - (1 - k) ** 2   # V4: arranca rapido e assenta (camera da referencia)
     return 3 * k * k - 2 * k * k * k
 
 def gradiente_v(w, h, c1, c2):
@@ -389,9 +397,26 @@ def _gesto(nome, t, cx, ombro_y, bw, hx, hy, r):
         pump = abs(math.sin(t * 6.5))
         return {"maos": {s: (cx + s * (bw * .42 + 62), ombro_y - 188 - pump * 34, "punho") for s in (-1, 1)},
                 "base": "normal", "salto": pump * 30}
+    # V4: gestos de ACAO (gancho e atuacao) - ciclos rapidos, com ferramenta na mao
+    if nome == "martela":
+        q = (t * 2.4) % 1; k = ease(q / .3, "in") if q < .3 else 1 - ease((q - .3) / .7)
+        return {"maos": {1: (cx + bw * .5 + k * 70, ombro_y - 170 + k * 230, "martelo")}, "base": "normal", "salto": 0, "lean": 3 + k * 6}
+    if nome == "serra":
+        w = math.sin(t * 13) * 48
+        return {"maos": {1: (cx + bw * .62 + w, ombro_y + 115, "serrote"), -1: (cx + bw * .1 + w, ombro_y + 125, None)}, "base": "normal", "salto": 0, "lean": 9}
+    if nome == "ergue":
+        tr = math.sin(t * 16) * 7
+        return {"maos": {s: (cx + s * 72, ombro_y - 205 + tr, "punho") for s in (-1, 1)}, "base": "normal", "salto": abs(tr) * .6, "lean": math.sin(t * 5) * 2}
+    if nome == "empurra_forte":
+        tr = math.sin(t * 22) * 5
+        return {"maos": {s: (cx + bw * .62 + 70 + tr, ombro_y + 10 + s * 28, "punho") for s in (-1, 1)}, "base": "normal", "salto": 0, "lean": 13}
+    if nome == "corre":
+        return {"maos": {s: (cx + s * bw * .3 + math.sin(t * 12 + (0 if s > 0 else math.pi)) * 60, ombro_y + 70 - abs(math.sin(t * 12 + (0 if s > 0 else math.pi))) * 40, "punho") for s in (-1, 1)},
+                "base": "normal", "salto": abs(math.sin(t * 12)) * 14, "lean": 10}
     return None
 
-GESTOS = ("coca_cabeca", "dedo_riste", "maos_rosto", "comemora")
+GESTOS = ("coca_cabeca", "dedo_riste", "maos_rosto", "comemora", "martela", "serra", "ergue", "empurra_forte", "corre")
+GESTOS_ACAO = ("martela", "serra", "ergue", "empurra_forte", "corre", "comemora", "maos_rosto")  # V4 (auditoria do gancho)
 
 def _anim(keys, lt, v0, conv=float, trans=.25):
     """V3: [[t, valor], ...] com transicao suave (trans s) a partir de cada chave"""
@@ -404,6 +429,7 @@ def _anim(keys, lt, v0, conv=float, trans=.25):
 def _conv_olhar(v): return {"esq": -1.0, "dir": 1.0, "centro": 0.0, "frente": 0.0}.get(v, v) if isinstance(v, str) else float(v)
 
 
+_LEAN = 0
 def desenhar_boneco(a, t, alvo=1.0):
     """alvo = escala final na tela; o desenho e feito ja nessa resolucao (Q)."""
     Q = max(.5, alvo * a.get("escala", 1.0))
@@ -414,6 +440,7 @@ def desenhar_boneco(a, t, alvo=1.0):
     k = (22, 22, 26, 255); lw = 8
     Wc, Hc = 780, 1100; im = Image.new("RGBA", (int(Wc * Q), int(Hc * Q))); d = _PD(im, Q)
     cx = Wc / 2; pe = Hc - 30
+    if a.get("pose") == "corre": a = dict(a, andando=True, vel_anda=a.get("vel_anda", 5.5))  # V4
     fase = t * a.get("vel_anda", 3.2) * 2 * math.pi if a.get("andando") else 0
     resp = math.sin(t * 2.2 + a.get("seed", 0)) * 4  # respiracao
     corpo_alt = a.get("altura_corpo", 330); perna = a.get("perna", 170)
@@ -430,6 +457,12 @@ def desenhar_boneco(a, t, alvo=1.0):
     sh = Image.new("L", im.size, 0); _PD(sh, Q).rounded_rectangle((corpo[0] + bw * .55, corpo[1] + 10, corpo[2] - 8, corpo[3] - 8), int(bw * .3), fill=70)
     sh = sh.filter(ImageFilter.GaussianBlur(18 * Q)); dark = Image.new("RGBA", im.size, (0, 0, 0, 0)); dark.putalpha(ImageChops.multiply(sh, im.split()[-1]))
     im.alpha_composite(dark); d = _PD(im, Q)
+    if a.get("_v4"):  # V4: volume no corpo (base escurecida + brilho em cima/esquerda), mais perto do boneco 3D da referencia
+        al = im.split()[-1]; g = Image.new("L", im.size, 0); gd = ImageDraw.Draw(g); y0_, y1_ = int(corpo[1] * Q), int(corpo[3] * Q); st_ = max(1, int(6 * Q))
+        for yy in range(y0_, y1_, st_): gd.rectangle((0, yy, im.width, yy + st_), fill=int(95 * ((yy - y0_) / max(1, y1_ - y0_)) ** 1.6))
+        dk = Image.new("RGBA", im.size, (10, 10, 30, 0)); dk.putalpha(ImageChops.multiply(g, al)); im.alpha_composite(dk)
+        hl = Image.new("L", im.size, 0); _PD(hl, Q).ellipse((corpo[0] + bw * .14, corpo[1] + 30, corpo[0] + bw * .44, corpo[1] + corpo_alt * .5), fill=90)
+        lt_ = Image.new("RGBA", im.size, (255, 255, 255, 0)); lt_.putalpha(ImageChops.multiply(hl.filter(ImageFilter.GaussianBlur(16 * Q)), al)); im.alpha_composite(lt_); d = _PD(im, Q)
     det = a.get("detalhe")  # gola/gravata/cinto
     if det == "gravata": d.polygon([(cx - 14, topo_corpo + 20), (cx + 14, topo_corpo + 20), (cx + 20, topo_corpo + 170), (cx, topo_corpo + 200), (cx - 20, topo_corpo + 170)], fill=(200, 40, 40, 255), outline=k)
     if det == "cinto": d.rectangle((corpo[0] + 6, topo_corpo + corpo_alt * .55, corpo[2] - 6, topo_corpo + corpo_alt * .55 + 26), fill=(230, 180, 50, 255))
@@ -446,6 +479,7 @@ def desenhar_boneco(a, t, alvo=1.0):
     pz = a.get("bracos") or poses.get(a.get("pose", "normal"), poses["normal"])
     gs = None if a.get("bracos") else _gesto(a.get("pose"), t, cx, ombro_y, bw, cx + a.get("inclina", 0) * 20, topo_corpo - r * .78 + resp * .5, r)  # V3
     if gs: pz = poses[gs["base"]]
+    global _LEAN; _LEAN = gs.get("lean", 0) if gs else 0  # V4: inclinacao do corpo pedida pelo gesto
     for s, (u, f) in zip((-1, 1), pz):
         ox = cx + s * bw * .42; L1, L2 = 120, 110
         alvo_m = gs["maos"].get(s) if gs else None
@@ -458,6 +492,15 @@ def desenhar_boneco(a, t, alvo=1.0):
         if alvo_m and alvo_m[2] == "dedo":
             d.line([(x2, y2), (x2 - s * 3, y2 - 50)], fill=k, width=10); d.ellipse((x2 - s * 3 - 7, y2 - 57, x2 - s * 3 + 7, y2 - 43), fill=k)
         if alvo_m and alvo_m[2] == "punho": d.ellipse((x2 - 22, y2 - 22, x2 + 22, y2 + 22), fill=k)
+        if alvo_m and alvo_m[2] == "martelo":  # V4
+            hx_, hy_ = x2 + s * 14, y2 - 120
+            d.line([(x2, y2), (hx_, hy_)], fill=(150, 95, 50, 255), width=16); d.line([(x2, y2), (hx_, hy_)], fill=k, width=4)
+            d.rounded_rectangle((hx_ - 52, hy_ - 26, hx_ + 52, hy_ + 22), 8, fill=(120, 125, 135, 255), outline=k, width=6)
+        if alvo_m and alvo_m[2] == "serrote":  # V4
+            pts = [(x2 + s * 20, y2 - 18), (x2 + s * 250, y2 - 4), (x2 + s * 250, y2 + 30), (x2 + s * 20, y2 + 46)]
+            d.polygon(pts, fill=(200, 205, 215, 255), outline=k, width=5)
+            for j in range(9): xx = x2 + s * (40 + j * 24); d.polygon([(xx, y2 + 44), (xx + s * 12, y2 + 60), (xx + s * 24, y2 + 44)], fill=(200, 205, 215, 255), outline=k)
+            d.rounded_rectangle((x2 - 26, y2 - 30, x2 + 26, y2 + 52), 12, fill=(170, 60, 40, 255), outline=k, width=5)
     # cabeca (esfera branca com sombreamento + contorno grosso)
     hx, hy = cx + a.get("inclina", 0) * 20, topo_corpo - r * .78 + resp * .5
     vira = a.get("_vira", a.get("vira"))  # V3: -1 (esq) .. 1 (dir), cabeca virada
@@ -468,6 +511,9 @@ def desenhar_boneco(a, t, alvo=1.0):
     hm = Image.new("L", im.size, 0); _PD(hm, Q).ellipse((hx - r, hy - r, hx + r, hy + r), fill=255)
     sh = ImageChops.multiply(sh.filter(ImageFilter.GaussianBlur(30 * Q)), hm)
     dark = Image.new("RGBA", im.size, (40, 40, 60, 0)); dark.putalpha(sh); im.alpha_composite(dark); d = _PD(im, Q)
+    if a.get("_v4"):  # V4: brilho especular na cabeca (esfera)
+        hl = Image.new("L", im.size, 0); _PD(hl, Q).ellipse((hx - r * .66, hy - r * .8, hx - r * .06, hy - r * .22), fill=150)
+        lt_ = Image.new("RGBA", im.size, (255, 255, 255, 0)); lt_.putalpha(ImageChops.multiply(hl.filter(ImageFilter.GaussianBlur(18 * Q)), hm)); im.alpha_composite(lt_); d = _PD(im, Q)
     d.ellipse((hx - r, hy - r, hx + r, hy + r), outline=k, width=lw)
     # rosto: olhar desloca olhos
     if vira is None: ol = {"esq": -.18, "dir": .18}.get(a.get("olhar"), 0) * r; mx = 0
@@ -728,7 +774,7 @@ SFX = {"whoosh": "anoisesrc=d=0.35:c=pink:a=0.6,bandpass=f=1200:w=900,afade=t=in
        "desabamento": "anoisesrc=d=2.4:c=brown:a=1,lowpass=f=260,tremolo=f=7:d=0.6,afade=t=out:st=0.6:d=1.8,volume=2.6"}
 
 def mixar(cfg, video, audio, eventos, saida):
-    ins = ["-i", video, "-i", audio]; fil = ["[1:a]loudnorm=I=-15:TP=-1.5:LRA=11,apad[v0]"]; mix = ["[v0]"]; n = 2
+    ins = ["-i", video, "-i", audio]; fil = [f"[1:a]loudnorm=I={cfg.get('lufs', -15)}:TP=-1.5:LRA=11,apad[v0]"]; mix = ["[v0]"]; n = 2
     if cfg.get("musica") and os.path.exists(cfg["musica"]):
         ins += ["-stream_loop", "-1", "-i", cfg["musica"]]; fil.append(f"[{n}:a]volume={cfg.get('volume_musica', 0.10)}[mu]"); mix.append("[mu]"); n += 1
     for i, (t, nome) in enumerate(eventos):
@@ -740,6 +786,101 @@ def mixar(cfg, video, audio, eventos, saida):
     fil.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0,alimiter=limit=0.9[a]")
     subprocess.run(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(fil), "-map", "0:v", "-map", "[a]",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{duracao(video):.3f}", saida], check=True)
+
+# ---------------- V4: cor e luz, atuacao, integracao do boneco, transicoes ----------------
+V4, V4CFG = False, {}
+LOOKS = {  # tom das sombras/luzes, saturacao, contraste, bloom, raios de luz (cor, alfa), brilho do boneco, cor da luz de recorte
+    "dia":        dict(sombra=(25, 55, 115), luz=(255, 238, 205), sat=1.30, con=1.10, bloom=.22, raios=None, bon=1.00, rim=(255, 246, 225)),
+    "entardecer": dict(sombra=(70, 35, 110), luz=(255, 165, 85), sat=1.34, con=1.10, bloom=.38, raios=((255, 190, 120), 80), bon=.96, rim=(255, 185, 115)),
+    "noite":      dict(sombra=(8, 22, 85), luz=(140, 175, 255), sat=1.20, con=1.14, bloom=.45, raios=((165, 195, 255), 55), bon=.78, rim=(150, 190, 255)),
+    "tempestade": dict(sombra=(18, 32, 72), luz=(165, 195, 230), sat=1.12, con=1.16, bloom=.28, raios=None, bon=.80, rim=(175, 210, 255)),
+    "fogo":       dict(sombra=(70, 12, 18), luz=(255, 145, 55), sat=1.36, con=1.14, bloom=.60, raios=((255, 150, 70), 70), bon=.94, rim=(255, 150, 60)),
+    "interior":   dict(sombra=(55, 28, 40), luz=(255, 205, 150), sat=1.28, con=1.10, bloom=.38, raios=((255, 210, 150), 60), bon=.94, rim=(255, 210, 160)),
+}
+_LUT_CACHE, _RAIOS = {}, {}
+
+def _luts(forca):
+    if forca not in _LUT_CACHE:
+        _LUT_CACHE[forca] = ([int((255 - v) * forca) for v in range(256)], [int(max(0, v - 110) / 145 * 255 * forca * .7) for v in range(256)],
+                             [min(255, max(0, (v - 165) * 3)) for v in range(256)] * 3)
+    return _LUT_CACHE[forca]
+
+def _raios(cor_, alfa, src):
+    key = (tuple(cor_), alfa, tuple(src))
+    if key not in _RAIOS:
+        w, h = W // 4, H // 4; m = Image.new("L", (w, h), 0); d = ImageDraw.Draw(m); rnd = random.Random(4)
+        sx, sy = src[0] * w, src[1] * h
+        for i in range(16):
+            a = math.radians(rnd.uniform(55, 125)); lg = math.radians(rnd.uniform(1.2, 3.5)); L_ = h * 1.7
+            d.polygon([(sx, sy), (sx + math.cos(a - lg) * L_, sy + math.sin(a - lg) * L_), (sx + math.cos(a + lg) * L_, sy + math.sin(a + lg) * L_)],
+                      fill=int(rnd.uniform(.35, 1) * alfa))
+        m = m.filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BILINEAR)
+        _RAIOS[key] = Image.composite(Image.new("RGB", (W, H), tuple(cor_)), Image.new("RGB", (W, H), (0, 0, 0)), m)
+    return _RAIOS[key]
+
+def aplicar_look(fr, sh, lt):
+    """V4: grade de cor da referencia - sombras frias/luzes quentes (split-toning), bloom nas luzes, raios de luz."""
+    lk = dict(LOOKS.get(sh.get("_look"), LOOKS["dia"]), **sh.get("look_ajuste", {}))
+    rgb = fr.convert("RGB"); L = rgb.convert("L"); ls, lh, lb = _luts(V4CFG.get("tom", .24))
+    rgb = Image.composite(Image.new("RGB", (W, H), lk["sombra"]), rgb, L.point(ls))
+    rgb = Image.composite(Image.new("RGB", (W, H), lk["luz"]), rgb, L.point(lh))
+    if lk["bloom"]:
+        sm = rgb.resize((W // 4, H // 4), Image.BILINEAR).point(lb).filter(ImageFilter.GaussianBlur(9)).resize((W, H), Image.BILINEAR)
+        rgb = ImageChops.screen(rgb, ImageEnhance.Brightness(sm).enhance(lk["bloom"]))
+    if lk["raios"] and sh.get("raios", True):
+        ray = _raios(lk["raios"][0], lk["raios"][1], sh.get("raios_de", (.8, -.05)))
+        rgb = ImageChops.screen(rgb, ImageEnhance.Brightness(ray).enhance(.85 + .15 * math.sin(lt * 1.7)))
+    rgb = ImageEnhance.Color(rgb).enhance(lk["sat"]); rgb = ImageEnhance.Contrast(rgb).enhance(lk["con"])
+    return rgb.convert("RGBA")
+
+def _v4_ator(img, ax, ay, o, oo, lt, t, sh, fr, sx, sy, es):
+    """V4: atuacao (balanco, cabeca/corpo no ritmo da fala, pop na troca de expressao, inclinacao do gesto) +
+    integracao na luz da cena (tinta ambiente amostrada do fundo, brilho do look, luz de recorte)."""
+    lk = LOOKS.get(sh.get("_look"), LOOKS["dia"]); ang, kz, dy = 0.0, 1.0, 0.0; sd = o.get("seed", 0)
+    if o.get("atua", V4CFG.get("atuacao", True)):
+        ang += math.sin(t * 1.3 + sd) * 1.3
+        if oo.get("fala"): dy -= abs(math.sin(t * 9 + sd)) * 9 * es; ang += math.sin(t * 4.6 + sd) * 2.2
+        trocas = [tt for ch in ("expr_em", "pose_em") for tt, _ in o.get(ch, []) if 0 < tt <= lt]
+        if trocas:
+            q = (lt - max(trocas)) / .24
+            if q < 1: kz = 1 + .09 * math.sin(q * math.pi); dy -= 26 * es * math.sin(q * math.pi)
+        if o.get("em", 0) > 0 and lt - o["em"] < .22: kz *= .72 + .28 * ease((lt - o["em"]) / .22, "out")
+        ang += (_LEAN + o.get("inclina_corpo", 0)) * (-1 if o.get("espelhar") else 1)
+    if o.get("integra", V4CFG.get("integra", True)):
+        bx0, by0 = int(clamp(sx - 160, 0, W - 2)), int(clamp(sy - 900 * es, 0, H - 2))
+        amb = fr.crop((bx0, by0, int(clamp(sx + 160, bx0 + 1, W)), int(clamp(sy, by0 + 1, H)))).convert("RGB").resize((1, 1), Image.BOX).getpixel((0, 0))
+        mx_ = max(1, max(amb)); amb = tuple(int(lerp(255, c * 255 / mx_, .28) * lk["bon"]) for c in amb)
+        al = img.split()[3]; rgb = ImageChops.multiply(img.convert("RGB"), Image.new("RGB", img.size, amb))
+        dd = max(2, int(7 * es * 2)); edge = ImageChops.subtract(al, ImageChops.offset(al, -dd, dd))
+        edge = ImageChops.multiply(edge.filter(ImageFilter.GaussianBlur(max(1, dd // 3))), al).point(lambda v: int(v * .7))
+        rgb = Image.composite(Image.new("RGB", img.size, lk["rim"]), rgb, edge)
+        img = rgb.convert("RGBA"); img.putalpha(al)
+    if abs(kz - 1) > .003:
+        img = img.resize((max(1, int(img.width * kz)), max(1, int(img.height * kz))), Image.BILINEAR); ax, ay = ax * kz, ay * kz
+    if abs(ang) > .05:
+        img = img.rotate(ang, resample=Image.BILINEAR, center=(ax, ay))
+    return img, ax, ay - dy
+
+def _zoom(fr, z):
+    if z <= 1.002: return fr
+    w, h = int(W / z), int(H / z); x0, y0 = (W - w) // 2, (H - h) // 2
+    return fr.crop((x0, y0, x0 + w, y0 + h)).resize((W, H), Image.BILINEAR)
+
+def _zblur(fr, z, f):
+    a = _zoom(fr, z)
+    if f < .08: return a
+    return Image.blend(Image.blend(a, _zoom(fr, z * (1 + .05 * f)), .5), _zoom(fr, z * (1 + .11 * f)), .33)
+
+def trans_viagem(a, b, k):
+    """V4: a camera 'atravessa' para o proximo lugar - o plano velho afunda num zoom borrado e o novo chega assentando."""
+    m = math.sin(k * math.pi)
+    return Image.blend(_zblur(a, 1 + .55 * k, m), _zblur(b, 1.32 - .32 * ease(k, "out"), m), ease(k))
+
+def trans_deslize(a, b, k, d=1):
+    """V4: pan lateral rapido de um enquadramento ao outro (mesmo lugar), com borrao de movimento."""
+    off = int(W * ease(k)); out = Image.new("RGBA", (W, H))
+    out.paste(a, (-off * d, 0)); out.paste(b, ((W - off) * d, 0))
+    return whip(out, k, d)
 
 # ---------------- camera + render ----------------
 def camera(sh, lt):
@@ -755,6 +896,12 @@ def camera(sh, lt):
             tre = max(tre, v.get("forca", 14 if v["tipo"] == "desabamento" else 9))  # V3
     if tre:
         cx += math.sin(lt * 53) * tre; cy += math.cos(lt * 47) * tre
+    if V4:  # V4: camera de mao (nunca 100% parada) + entrada "snap" (chega com tranco de zoom)
+        s0 = sh.get("_idx", 0) * 1.7; th = sh.get("tremido", V4CFG.get("tremido", 1.0))
+        if th:
+            cx += (math.sin(lt * 1.9 + s0) * .6 + math.sin(lt * 3.7 + s0 * 2) * .4) * 4 * th / z
+            cy += (math.cos(lt * 1.6 + s0) * .6 + math.sin(lt * 4.1 + s0) * .4) * 4 * th / z; rot += math.sin(lt * 1.3 + s0) * .3 * th
+        if sh.get("entrada") == "snap" and lt < .32: z *= 1 + .28 * (1 - ease(lt / .32, "out"))
     if sh.get("limitar_camera", sh.get("cenario", {}).get("tipo") == "placa3d") and sh.get("_bg") is not None:  # V3.1
         bw, bh = sh["_bg"].size; zz = max(.6, z); hx, hy = W / (2 * zz), H / (2 * zz)
         cx = min(max(cx, hx), bw / S - hx) if bw / S >= 2 * hx else bw / S / 2
@@ -791,6 +938,7 @@ def montar_quadro(sh, lt, t):
             fala = o.get("fala_em") and any(a_ <= lt <= b_ for a_, b_ in o["fala_em"])
             e = fator * S * .5  # 1 px do boneco base = 0,5 unidade do projeto
             oo = dict(o, fala=fala or o.get("fala"))
+            if V4: oo["_v4"] = True
             for chave in ("expr", "pose"):  # V2: [[t, valor], ...] troca expressao/pose no meio do plano (reacao na palavra)
                 for t_, v_ in sorted(o.get(chave + "_em", [])):
                     if lt >= t_: oo[chave] = v_
@@ -800,6 +948,7 @@ def montar_quadro(sh, lt, t):
             if oo.get("fala") and PALAVRAS and BOCA_SYNC and o.get("boca_sync", True): oo["_visema"] = visema(t)  # V3
             img, (ax, ay) = desenhar_boneco(oo, t, e)
             sx, sy = p2s(x, y); es = e * o.get("escala", 1)
+            if V4: img, ax, ay = _v4_ator(img, ax, ay, o, oo, lt, t, sh, fr, sx, sy, es)
             if o.get("sombra", True): sombra_chao(fr, sx, sy, int(150 * es), int(30 * es), 90)
             fr.alpha_composite(img, (int(sx - ax), int(sy - ay)))
             hr = 122 * e * o.get("escala", 1); hy_ = sy - 595 * e * o.get("escala", 1)
@@ -826,8 +975,10 @@ def montar_quadro(sh, lt, t):
     # foco raso: desfoca o fundo em closes (simula profundidade de campo) -> feito no bg pre-processado
     gr = sh.get("_grade")
     if gr: fr = Image.blend(fr, Image.new("RGBA", (W, H), gr + (255,)), sh.get("forca_grade", .12))
-    if SATURACAO != 1.0: fr = ImageEnhance.Color(fr).enhance(SATURACAO)  # V2: cores vivas como na referencia
-    if CONTRASTE != 1.0: fr = ImageEnhance.Contrast(fr).enhance(CONTRASTE)
+    if V4 and sh.get("_look"): fr = aplicar_look(fr, sh, lt)  # V4: substitui saturacao/contraste fixos
+    else:
+        if SATURACAO != 1.0: fr = ImageEnhance.Color(fr).enhance(SATURACAO)  # V2: cores vivas como na referencia
+        if CONTRASTE != 1.0: fr = ImageEnhance.Contrast(fr).enhance(CONTRASTE)
     fr.alpha_composite(VINHETA)
     return fr
 
@@ -865,6 +1016,27 @@ def resolver_camera(sh):
     if "de" in c and list(c["de"])[:3] == list(c["para"])[:3]:  # V2: camera parada vira push-in leve
         d = list(c["para"]) + [0] * (4 - len(c["para"])); c["para"] = [d[0], d[1], d[2] * 1.06, d[3]]
     sh["camera"] = c
+    if V4: preparar_v4(sh)
+
+def preparar_v4(sh):
+    """V4: look pelo arco de luz, hora do fundo, camera viva (dolly + deriva) e desfoque de fundo pelo zoom."""
+    if sh.get("_v4ok"): return
+    sh["_v4ok"] = True; lk = sh.get("look")
+    if lk is None:
+        for t_, nome in sorted(V4CFG.get("arco", [])):
+            if sh.get("inicio", 0) >= t_ - 1e-6: lk = nome
+    sh["_look"] = lk or V4CFG.get("look", "dia")
+    cen = sh.get("cenario", {})
+    if "hora" not in cen and cen.get("tipo") == "placa3d": cen["hora"] = "noite" if sh["_look"] == "noite" else "dia"
+    c = sh.get("camera", {})
+    if "de" in c and sh.get("camera_viva", V4CFG.get("camera_viva", True)):
+        de = list(c["de"]) + [0] * (4 - len(c["de"])); pa = list(c["para"]) + [0] * (4 - len(c["para"]))
+        s_ = 1 if sh.get("_idx", 0) % 2 == 0 else -1
+        if abs(pa[2] / de[2] - 1) < .14 and math.hypot(pa[0] - de[0], pa[1] - de[1]) < 60 / de[2]:
+            pa = [pa[0] + s_ * 55 / de[2], pa[1], de[2] * 1.18, pa[3] + s_ * 1.8]   # movimento fraco -> dolly + deriva lateral
+        c["de"], c["para"] = de, pa; c.setdefault("ease", "out2")
+        if "desfoque_fundo" not in sh and sh.get("atores"):
+            z0 = de[2]; sh["desfoque_fundo"] = 7 if z0 >= 2.6 else (3 if z0 >= 1.6 else 0)
 
 
 def carregar_extras(cfg):
@@ -903,9 +1075,27 @@ def y_legenda_livre(y, h, w=500):
         if 260 < yc < H - 180 and not bate(yc): return yc
     return y
 
+def ativar_v4(cfg):
+    """V4: liga pelo projeto.json ("v4": true, opcoes em "v4_cfg"); define transicoes automaticas e loudness -14."""
+    global V4, V4CFG
+    V4 = bool(cfg.get("v4")); V4CFG = dict(cfg.get("v4_cfg", {}))
+    if not V4: return
+    cfg.setdefault("lufs", -14)
+    if "arco" in cfg: V4CFG.setdefault("arco", cfg["arco"])
+    shots = cfg["shots"]
+    for i, sh in enumerate(shots):
+        sh["_idx"] = i
+        tr = sh.get("transicao")
+        if i > 0 and (tr is None or (tr == "corte" and V4CFG.get("sem_corte_seco", True) and not sh.get("corte_seco"))):
+            a_, b_ = shots[i - 1].get("cenario", {}), sh.get("cenario", {})
+            mesmo = a_.get("tipo") == b_.get("tipo") and a_.get("nome") == b_.get("nome")
+            sh["transicao"] = "deslize" if mesmo else "viagem"
+            if sh["transicao"] == "deslize": sh.setdefault("dir_whip", 1 if i % 2 else -1)
+
 def main(cfg_path, saida):
     global VINHETA, SATURACAO, CONTRASTE, PALAVRAS, BOCA_SYNC
     base = os.path.dirname(os.path.abspath(cfg_path)); cfg = json.load(open(cfg_path, encoding="utf-8")); os.chdir(base)
+    ativar_v4(cfg)
     carregar_extras(cfg); VINHETA = vinheta(W, H, cfg.get("vinheta", 150))
     SATURACAO, CONTRASTE = cfg.get("saturacao", SATURACAO), cfg.get("contraste", CONTRASTE)
     audio = cfg.get("audio"); sem_audio = cfg.get("sem_audio") or not audio
@@ -934,6 +1124,7 @@ def main(cfg_path, saida):
         for p in sh.get("props", []): p["_img"] = PROPS[p["tipo"]](p)
         tr = sh.get("transicao", "corte")
         if i > 0 and tr == "whip": eventos.append((sh["inicio"] - .12, "whoosh"))
+        if i > 0 and tr in ("viagem", "deslize"): eventos.append((sh["inicio"] - .05, "whoosh"))  # V4
         if i > 0 and tr == "flash": eventos.append((sh["inicio"], "impacto"))  # V2
         for v in sh.get("vfx", []):
             if v["tipo"] == "linhas": eventos.append((sh["inicio"] + v.get("em", 0), "pop"))  # V2
@@ -951,6 +1142,10 @@ def main(cfg_path, saida):
         fr = montar_quadro(sh, lt, t)
         tr = sh.get("transicao", "corte")
         if idx > 0:
+            if tr in ("viagem", "deslize") and lt < V4CFG.get("dur_transicao", .26):  # V4
+                prev = shots[idx - 1]; cab = list(CABECAS); a_ = montar_quadro(prev, t - prev["inicio"], t); CABECAS[:] = cab
+                k_ = lt / V4CFG.get("dur_transicao", .26)
+                fr = trans_viagem(a_, fr, k_) if tr == "viagem" else trans_deslize(a_, fr, k_, sh.get("dir_whip", 1))
             if tr == "dissolve" and lt < .35:
                 prev = shots[idx - 1]; cab = list(CABECAS); fr = Image.blend(montar_quadro(prev, t - prev["inicio"], t), fr, ease(lt / .35)); CABECAS[:] = cab
             elif tr == "whip" and lt < .12:

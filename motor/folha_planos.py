@@ -5,7 +5,7 @@ import sys, os, json, importlib.util
 from PIL import Image, ImageDraw, ImageFilter
 spec = importlib.util.spec_from_file_location("motor_cinematico", os.environ.get("MOTOR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "motor_cinematico.py")))
 M = importlib.util.module_from_spec(spec); sys.modules["motor_cinematico"] = M; spec.loader.exec_module(M)
-cfg = json.load(open(sys.argv[1], encoding="utf-8")); so = sys.argv[3].split(",") if len(sys.argv) > 3 else None
+cfg = json.load(open(sys.argv[1], encoding="utf-8")); M.ativar_v4(cfg); so = sys.argv[3].split(",") if len(sys.argv) > 3 else None
 M.carregar_extras(cfg); M.VINHETA = M.vinheta(M.W, M.H, 150); M.PALAVRAS = json.load(open(cfg["palavras"], encoding="utf-8")); M.BOCA_SYNC = True
 shots = cfg["shots"]; dur = cfg["duracao"] if cfg.get("sem_audio") or not cfg.get("audio") else M.duracao(cfg["audio"]); cache = {}; tiles = []
 for i, sh in enumerate(shots):
