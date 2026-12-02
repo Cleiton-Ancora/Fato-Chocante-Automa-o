@@ -24,9 +24,21 @@ OBJETOS_DIR = os.environ.get("OBJETOS_DIR", os.path.join(os.path.dirname(os.path
 PLACAS_DIR = os.environ.get("PLACAS_DIR", "/mnt/user-data/uploads/Downloads/piloto3d/placas")
 EXTRAS_BASE = os.environ.get("EXTRAS_BASE", "extras.py")
 CENARIOS, PROPS = {}, {}
+# Biblioteca 2D (02/12/2026): cenarios/props 2D de videos anteriores, reaproveitaveis sem reescrever codigo.
+# motor/biblioteca_2d/<colecao>.py -> "tipo": "<colecao>.<nome>" (ex.: "para_raios.torre"). Catalogo: biblioteca_2d/CATALOGO.md.
+# No extras.py da historia, BIB["<colecao>"] da acesso as funcoes auxiliares (ex.: BIB["para_raios"].relampago).
+BIBLIOTECA_2D = os.environ.get("BIBLIOTECA_2D", os.path.join(os.path.dirname(os.path.abspath(FUNDOS_DIR)), "motor", "biblioteca_2d"))
+BIB = {}
+if os.path.isdir(BIBLIOTECA_2D):
+    for _arq in sorted(os.listdir(BIBLIOTECA_2D)):
+        if not _arq.endswith(".py"): continue
+        _col = _arq[:-3]; _spec = importlib.util.spec_from_file_location(f"bib2d_{_col}", os.path.join(BIBLIOTECA_2D, _arq))
+        _b = importlib.util.module_from_spec(_spec); _b.M = M; _spec.loader.exec_module(_b); BIB[_col] = _b
+        CENARIOS.update({f"{_col}.{k}": v for k, v in getattr(_b, "CENARIOS", {}).items()})
+        PROPS.update({f"{_col}.{k}": v for k, v in getattr(_b, "PROPS", {}).items()})
 if os.path.exists(EXTRAS_BASE):
     _spec = importlib.util.spec_from_file_location("ex_base", EXTRAS_BASE)
-    _m = importlib.util.module_from_spec(_spec); _m.M = M; _spec.loader.exec_module(_m)
+    _m = importlib.util.module_from_spec(_spec); _m.M = M; _m.BIB = BIB; _spec.loader.exec_module(_m)
     CENARIOS.update(getattr(_m, "CENARIOS", {})); PROPS.update(getattr(_m, "PROPS", {}))
 
 def _achar(nome, angulo, hora):

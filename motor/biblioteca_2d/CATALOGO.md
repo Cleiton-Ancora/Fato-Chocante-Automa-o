@@ -1,0 +1,50 @@
+# Biblioteca 2D – catálogo
+
+Os cenários e props 2D dos vídeos anteriores podem ser reaproveitados sem reescrever código. O `extras_placas_3d.py` carrega todos sozinho.
+
+- No projeto: `"cenario": {"tipo": "<colecao>.<nome>", ...}` e `"props": [{"tipo": "<colecao>.<nome>", ...}]`.
+- No `extras.py` da história (carregado como EXTRAS_BASE), `BIB["<colecao>"]` dá acesso às funções auxiliares. Exemplo: `BIB["para_raios"].relampago(fr, w2s, fator, x0, y0, x1, y1, seed)`.
+- Só escreva cenário novo no `extras.py` quando nenhum daqui servir. Se servir, reaproveite.
+- Ao fim do dia, copie o `extras.py` novo para `motor/biblioteca_2d/<colecao>.py`, sem alterar o código, e acrescente as linhas da nova coleção aqui.
+- Mundo 1620×2880. A hora e o céu saem do parâmetro `ceu`/`luz`. Confira na folha de planos.
+
+## para_raios (02/12/2026 – para-raios)
+| tipo | parâmetros | o que é |
+|---|---|---|
+| para_raios.telhado | ceu, vara, corrente [t0,t1], raios | telhado de casa com vara de ferro e fio descendo |
+| para_raios.torre | ceu, listrada, vara, balanca, corrente, chao_brilho, multi, raios | torre de igreja com sino (multi = 3 torres) |
+| para_raios.sino | ceu, balanca, choque t, mao [x,y] | sala do sino, corda até o sineiro, choque |
+| para_raios.diagrama | modo caminho/ponta/fio/sino | quadro-negro com desenho em giz |
+| para_raios.paiol | – | porão de pedra com barris de pólvora |
+| para_raios.brescia | ceu, explode t | cidade italiana com bastião que explode (clímax) |
+| para_raios.placa_raio | nome, angulo, hora, raios | fundo 3D + relâmpagos por cima |
+
+O parâmetro `raios` é `[[t, x0, y0, x1, y1, seed, dur], ...]`: relâmpago com clarão. Os valores de `ceu` são dia, entardecer, tempestade, noite e fogo.
+Funções auxiliares em `BIB["para_raios"]`:
+- `_ceu(im, ceu)`: céu com nuvens
+- `_casas(d, yb, seed, ceu)`: fileira de sobrados
+- `relampago(...)` e `_brilho(fr, x, y, r, cor)`
+- `_corrente(...)`: corrente correndo no fio
+- `_vara(...)`, `_torre(...)`, `_sino_desenho(...)`, `_barril(...)`
+- `_compor(...)`: cola uma imagem do mundo no quadro
+
+## pagodes (29/11/2026 – pagodes do Japão)
+| tipo | parâmetros | o que é |
+|---|---|---|
+| pagodes.asakusa_anim | modo parado/tremor/queda, amp, rachar [ini,fim], queda {...} | camadas 3D de Asakusa animadas: pagode balançando por andar, torre rígida rachando e caindo |
+| pagodes.diagrama | modo solto/monta/balanca/pilar | pergaminho com o corte do pagode (sobre o close da mesa oriental) |
+| prop pagodes.tronco | – | tora de madeira em pé |
+
+## semmelweis (29/11/2026 – lavar as mãos, Viena 1847)
+| tipo | parâmetros | o que é |
+|---|---|---|
+| semmelweis.enfermaria | luz, pacientes | enfermaria com camas |
+| semmelweis.autopsia | – | sala de autópsia |
+| semmelweis.porta | parede, placa | porta com placa |
+| semmelweis.viena | luz | exterior de cidade europeia (horizonte) |
+| semmelweis.hospicio | – | hospício à noite |
+| semmelweis.hospital | – | fachada de hospital, dia |
+| semmelweis.microscopio | forte | visão de microscópio (círculo) |
+| semmelweis.maos | fundo, sujas | close de mãos (limpas/sujas) |
+| semmelweis.grafico | t2 | gráfico de queda (evite: regra "sem gráfico em fundo liso") |
+| prop semmelweis.bacia / semmelweis.caixa_pertences | – | bacia de lavar / caixa de pertences |
