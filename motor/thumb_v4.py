@@ -3,6 +3,7 @@ motor (look do arco, bloom, feixes, bonecos integrados) + recorte circular do ga
 
 Uso (na pasta do projeto do video, com FUNDOS_DIR se usar fundos 3D):
   python3 thumb_v4.py projeto.json "TITULO DA CAPA" [--destaque PALAVRA] [--climax S32] [--gancho S01] [--t 0.7]
+                      [--gancho-t 0.6] [--inset-centro x,y,r] [--sem-inset] [--seta]
 Saida (na pasta atual):
   thumb_youtube.jpg  1080x1920, < 2 MB  -> vidiq_upload_image + thumbnailImageId (SO no YouTube)
 MOTOR=<motor_cinematico.py> (padrao: ../../motor/motor_cinematico.py relativo a este arquivo, ou ao lado dele).
@@ -111,12 +112,15 @@ def pilula(img, txt, cx, cy):
     d.text((w / 2, h / 2 + 2), txt, font=f, fill=AMARELO, anchor="mm")
     img.alpha_composite(p, (int(cx - w / 2), int(cy - h / 2)))
 
-def inset_circular(fr, cabs, diam=440):
-    """Recorte circular centrado na 1a cabeca do quadro do gancho (ou no centro)."""
-    if cabs:
+def inset_circular(fr, cabs, diam=440, centro=None):
+    """Recorte circular centrado na 1a cabeca do quadro do gancho (ou no centro); centro=(x, y, r) fixa o recorte."""
+    if centro: cx, cy, r = centro
+    elif cabs:
         x0, y0, x1, y1 = cabs[0]; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 + (y1 - y0) * .35; r = max(x1 - x0, y1 - y0) * 1.25
     else: cx, cy, r = W / 2, H * .55, 380
-    r = min(max(r, 260), W / 2 - 1); cx = min(max(cx, r), W - r); cy = min(max(cy, r), H - r)
+    r = max(r, 260)
+    if r > W / 2 - 1 and cabs and not centro: r = max((y1 - y0) * .8, 260)   # cabeca muito grande (close): recorte so cabeca e ombros
+    r = min(r, W / 2 - 1); cx = min(max(cx, r), W - r); cy = min(max(cy, r), H - r)
     box = (int(cx - r), int(cy - r), int(cx + r), int(cy + r))
     rec = fr.crop(box).resize((diam, diam), Image.LANCZOS).convert("RGBA")
     m = Image.new("L", (diam * 4, diam * 4), 0); ImageDraw.Draw(m).ellipse((0, 0, diam * 4 - 1, diam * 4 - 1), fill=255)
@@ -139,7 +143,9 @@ def seta(img, de, para, larg=34):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("projeto"); ap.add_argument("titulo")
     ap.add_argument("--destaque"); ap.add_argument("--climax"); ap.add_argument("--gancho"); ap.add_argument("--t", type=float, default=.7)
-    ap.add_argument("--sem-inset", action="store_true"); ap.add_argument("--seta", action="store_true"); ap.add_argument("--marca", default="FATO CHOCANTE")
+    ap.add_argument("--sem-inset", action="store_true"); ap.add_argument("--seta", action="store_true")
+    ap.add_argument("--inset-centro", help="x,y,r do recorte no quadro do gancho (1080x1920), ex.: 520,640,520")
+    ap.add_argument("--gancho-t", type=float, default=.6); ap.add_argument("--marca", default="FATO CHOCANTE")
     ap.add_argument("--saida", default=".")
     a = ap.parse_args(); saida = os.path.abspath(a.saida)
     M, cfg, dur = carregar(a.projeto)
@@ -156,7 +162,8 @@ def main():
     if not a.sem_inset:
         sg = byid[a.gancho] if a.gancho else cfg["shots"][0]
         if sg is not sc:
-            fg, cabs = quadro(M, sg, .6); ins = inset_circular(fg, cabs)
+            fg, cabs = quadro(M, sg, a.gancho_t)
+            ins = inset_circular(fg, cabs, centro=tuple(float(v) for v in a.inset_centro.split(",")) if a.inset_centro else None)
             ix, iy = 40, max(yfim + 160, 1010); fundo.alpha_composite(ins, (ix, iy))
             if a.seta: seta(fundo, (ix + ins.width - 40, iy + ins.height * .42), (ix + ins.width + 230, iy + ins.height * .10))
     fundo.alpha_composite(tit)
