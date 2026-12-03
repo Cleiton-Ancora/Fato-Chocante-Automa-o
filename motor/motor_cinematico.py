@@ -784,8 +784,23 @@ def mixar(cfg, video, audio, eventos, saida):
         ms = max(0, int(t * 1000)); ins += ["-i", arq]
         fil.append(f"[{n}:a]adelay={ms}|{ms},volume={cfg.get('volume_sfx', 0.35)}[s{i}]"); mix.append(f"[s{i}]"); n += 1
     fil.append("".join(mix) + f"amix=inputs={len(mix)}:duration=first:normalize=0,alimiter=limit=0.9[a]")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(fil), "-map", "0:v", "-map", "[a]",
-                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{duracao(video):.3f}", saida], check=True)
+    dur = f"{duracao(video):.3f}"
+    # Passo 1: mixagem em WAV (só áudio). Passo 2: mede a mixagem. Passo 3: normalização LINEAR (só ganho) para
+    # -14 LUFS com pico real <= -1,5 dBTP. Antes o pico ficava em ~-0,1 dBTP e podia estourar na recompressão
+    # das plataformas. O vídeo continua copiado sem recodificar (imagem idêntica).
+    tmp = saida + ".mix.wav"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(fil), "-map", "[a]",
+                    "-t", dur, "-c:a", "pcm_s16le", tmp], check=True)
+    alvo = f"I={cfg.get('lufs', -15)}:TP=-1.5:LRA=20"
+    med = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", tmp, "-af", f"loudnorm={alvo}:print_format=json",
+                          "-f", "null", "-"], capture_output=True, text=True).stderr
+    m = json.loads(med[med.rfind("{"):med.rfind("}") + 1])
+    ln = (f"loudnorm={alvo}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
+          f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample=48000")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", video, "-i", tmp, "-filter_complex", f"[1:a]{ln}[a]",
+                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", dur, saida],
+                   check=True)
+    os.remove(tmp)
 
 # ---------------- V4: cor e luz, atuacao, integracao do boneco, transicoes ----------------
 V4, V4CFG = False, {}
