@@ -8,6 +8,17 @@ Os cenários e props 2D dos vídeos anteriores podem ser reaproveitados sem rees
 - Ao fim do dia, copie o `extras.py` novo para `motor/biblioteca_2d/<colecao>.py`, sem alterar o código, e acrescente as linhas da nova coleção aqui.
 - Mundo 1620×2880. A hora e o céu saem do parâmetro `ceu`/`luz`. Confira na folha de planos.
 
+## leiden (03/12/2026 – cerco de Leiden, diques abertos em 1574)
+| tipo | parâmetros | o que é |
+|---|---|---|
+| leiden.dique | ceu, rachado, quebra, jorro t0, inunda [t0, t1, n0, n1] | dique entre o mar e o campo (moinho, casa, feno); rachadura esguichando, jorro pelo rombo e campo alagando |
+| leiden.campo | ceu, agua, sobe [t0, t1, a0, a1], barcos [[x, y, esc]], navega px/s, encalhado, forte | campo plano com forte espanhol e cidade murada no horizonte; poças/lama ou lago; frota de barcos de fundo chato (bandeira laranja-branco-azul) navegando ou encalhada |
+| leiden.forte | ceu, agua | close do forte de terra espanhol (bandeira com cruz em X); bonecos no topo em y≈1213 do projeto |
+| leiden.muralha | ceu, desaba t | muralha de tijolo da cidade com torre, fosso e acampamento (tendas, canhão, fogueira); trecho do meio desaba em t |
+| leiden.diagrama | modo barco/exercito, sobe [t0, t1] | pergaminho sobre a mesa do palácio: barco de fundo chato flutuando ("FUNDO CHATO") ou soldado e canhão atolados ("ATOLADO"), água subindo |
+
+Funções auxiliares em `BIB["leiden"]`: `_moinho`, `_casa`, `_arvore`, `_ondas`, `_barco_img` (sprite do barco), `_leiden` (silhueta da cidade murada), `_forte`, `_muro`.
+
 ## para_raios (02/12/2026 – para-raios)
 | tipo | parâmetros | o que é |
 |---|---|---|
