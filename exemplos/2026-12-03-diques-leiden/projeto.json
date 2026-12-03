@@ -1,0 +1,2729 @@
+{
+ "audio": "voz.mp3",
+ "palavras": "palavras.json",
+ "extras": "extras_placas_3d.py",
+ "volume_sfx": 0.25,
+ "shots": [
+  {
+   "cenario": {
+    "tipo": "dique",
+    "ceu": "dia",
+    "rachado": true
+   },
+   "entrada": "snap",
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.9,
+     "rot": -6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 2.25,
+     "rot": -2
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "coroa",
+     "roupa": [
+      232,
+      118,
+      30
+     ],
+     "detalhe": "botoes",
+     "seed": 1,
+     "x": 400,
+     "y": 975,
+     "escala": 1.45,
+     "expr": "convencido",
+     "pose": "martela",
+     "expr_em": [
+      [
+       0.35,
+       "sorriso_largo"
+      ]
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.05,
+     "x": 470,
+     "y": 560
+    }
+   ],
+   "sfx": [
+    {
+     "em": 0,
+     "nome": "impacto"
+    },
+    {
+     "em": 0.35,
+     "nome": "pop"
+    }
+   ],
+   "inicio": 0.0,
+   "id": "S01",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "dique",
+    "ceu": "dia",
+    "jorro": 0.0
+   },
+   "camera": {
+    "de": [
+     540,
+     980,
+     2.1,
+     4
+    ],
+    "para": [
+     540,
+     1260,
+     1.35,
+     -2
+    ]
+   },
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.15,
+     "x": 540,
+     "y": 1050,
+     "estilo": "velocidade"
+    },
+    {
+     "tipo": "tremor",
+     "em": 0.05,
+     "forca": 9,
+     "dur": 0.5
+    }
+   ],
+   "sfx": [
+    {
+     "em": 0.05,
+     "nome": "onda"
+    }
+   ],
+   "inicio": 0.6,
+   "id": "S01B",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "dique",
+    "ceu": "dia",
+    "jorro": -1.0,
+    "inunda": [
+     0.0,
+     1.4,
+     0.05,
+     0.75
+    ]
+   },
+   "camera": {
+    "de": [
+     560,
+     1250,
+     1.1,
+     -3
+    ],
+    "para": [
+     540,
+     1480,
+     1.3,
+     2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "coroa",
+     "roupa": [
+      232,
+      118,
+      30
+     ],
+     "detalhe": "botoes",
+     "seed": 1,
+     "x": 300,
+     "y": 975,
+     "escala": 0.75,
+     "expr": "convencido",
+     "pose": "comemora",
+     "expr_em": [
+      [
+       0.4,
+       "sorriso_largo"
+      ]
+     ]
+    }
+   ],
+   "inicio": 2.08,
+   "id": "S01C",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "taverna_cozinha",
+    "angulo": "frente"
+   },
+   "camera": {
+    "de": [
+     560,
+     1060,
+     1.25,
+     -3
+    ],
+    "para": [
+     540,
+     1000,
+     1.5,
+     2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      150,
+      100,
+      50
+     ],
+     "roupa": [
+      150,
+      95,
+      60
+     ],
+     "detalhe": "avental",
+     "seed": 3,
+     "ancora": "frente:0",
+     "expr": "chocado",
+     "pose": "maos_rosto",
+     "expr_em": [
+      [
+       0.5,
+       "assustado"
+      ]
+     ]
+    },
+    {
+     "chapeu": "bone",
+     "cor_chapeu": [
+      60,
+      110,
+      60
+     ],
+     "roupa": [
+      70,
+      110,
+      160
+     ],
+     "detalhe": "cinto",
+     "bigode": true,
+     "seed": 2,
+     "ancora": "frente:3",
+     "expr": "bravo",
+     "pose": "aponta",
+     "vapor": true,
+     "rosto": [
+      200,
+      120,
+      160
+     ],
+     "pose_em": [
+      [
+       0.6,
+       "dedo_riste"
+      ]
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.45,
+     "x": 260,
+     "y": 820
+    }
+   ],
+   "inicio": 3.88,
+   "id": "S02",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "taverna_cozinha",
+    "angulo": "esquerda"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 3.3,
+     "rot": 8
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 3.8,
+     "rot": 6
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "bone",
+     "cor_chapeu": [
+      60,
+      110,
+      60
+     ],
+     "roupa": [
+      70,
+      110,
+      160
+     ],
+     "detalhe": "cinto",
+     "bigode": true,
+     "seed": 2,
+     "ancora": "esquerda:0",
+     "expr": "bravo",
+     "fala": true,
+     "vapor": true,
+     "rosto": [
+      200,
+      120,
+      160
+     ],
+     "expr_em": [
+      [
+       0.45,
+       "assustado"
+      ]
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.2,
+     "x": 586,
+     "y": 900
+    }
+   ],
+   "inicio": 5.48,
+   "id": "S03",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "dique",
+    "ceu": "dia",
+    "jorro": -1.0,
+    "inunda": [
+     0.0,
+     2.0,
+     0.1,
+     0.45
+    ]
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45,
+     "rot": -4
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.75,
+     "rot": -1
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      150,
+      100,
+      50
+     ],
+     "roupa": [
+      150,
+      95,
+      60
+     ],
+     "detalhe": "avental",
+     "seed": 3,
+     "x": 330,
+     "y": 1850,
+     "escala": 1.35,
+     "expr": "assustado",
+     "pose": "aponta",
+     "fala": true,
+     "suor": true,
+     "expr_em": [
+      [
+       1.0,
+       "chocado"
+      ]
+     ],
+     "pose_em": [
+      [
+       1.0,
+       "maos_rosto"
+      ]
+     ]
+    },
+    {
+     "chapeu": "bone",
+     "cor_chapeu": [
+      60,
+      110,
+      60
+     ],
+     "roupa": [
+      70,
+      110,
+      160
+     ],
+     "detalhe": "cinto",
+     "bigode": true,
+     "seed": 2,
+     "x": 800,
+     "y": 1880,
+     "escala": 1.4,
+     "expr": "bravo",
+     "pose": "dedo_riste",
+     "olhar_em": [
+      [
+       0,
+       "esq"
+      ],
+      [
+       1.0,
+       "centro"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "tipo": "objeto3d",
+     "nome": "barril",
+     "vista": "frente",
+     "largura": 341.0,
+     "x": 900,
+     "y": 1640,
+     "frente": true,
+     "desfoque": 6
+    }
+   ],
+   "inicio": 6.4,
+   "id": "S04",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "palacio",
+    "angulo": "frente"
+   },
+   "camera": {
+    "de": [
+     540,
+     1080,
+     1.25,
+     3
+    ],
+    "para": [
+     560,
+     1020,
+     1.5,
+     -2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cartola",
+     "cor_chapeu": [
+      35,
+      35,
+      40
+     ],
+     "roupa": [
+      60,
+      50,
+      110
+     ],
+     "detalhe": "gravata",
+     "seed": 4,
+     "ancora": "frente:0",
+     "expr": "rindo",
+     "pose": "cintura",
+     "pose_em": [
+      [
+       0.6,
+       "aponta"
+      ]
+     ],
+     "expr_em": [
+      [
+       0.5,
+       "sorriso_largo"
+      ]
+     ]
+    },
+    {
+     "chapeu": "coroa",
+     "roupa": [
+      232,
+      118,
+      30
+     ],
+     "detalhe": "botoes",
+     "seed": 1,
+     "ancora": "frente:3",
+     "expr": "convencido",
+     "pose": "cruzado",
+     "olhar_em": [
+      [
+       0,
+       "esq"
+      ],
+      [
+       0.9,
+       "centro"
+      ]
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.5,
+     "x": 250,
+     "y": 830
+    }
+   ],
+   "inicio": 8.44,
+   "id": "S05",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "palacio",
+    "angulo": "direita"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 3.0,
+     "rot": -8
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 3.5,
+     "rot": -6
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "coroa",
+     "roupa": [
+      232,
+      118,
+      30
+     ],
+     "detalhe": "botoes",
+     "seed": 1,
+     "ancora": "direita:0",
+     "expr": "desconfiado",
+     "olhar_em": [
+      [
+       0,
+       "dir"
+      ],
+      [
+       0.6,
+       "centro"
+      ]
+     ],
+     "expr_em": [
+      [
+       0.7,
+       "convencido"
+      ]
+     ]
+    }
+   ],
+   "inicio": 9.8,
+   "id": "S05B",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "muralha",
+    "ceu": "entardecer"
+   },
+   "camera": {
+    "de": [
+     540,
+     700,
+     1.25,
+     -2
+    ],
+    "para": [
+     540,
+     1150,
+     1.15,
+     2
+    ]
+   },
+   "vfx": [
+    {
+     "tipo": "brilho",
+     "em": 0.2,
+     "x": 205,
+     "y": 790,
+     "raio": 160
+    }
+   ],
+   "props": [
+    {
+     "tipo": "objeto3d",
+     "nome": "barril",
+     "vista": "frente",
+     "largura": 341.0,
+     "x": 900,
+     "y": 1640,
+     "frente": true,
+     "desfoque": 6
+    }
+   ],
+   "inicio": 11.32,
+   "id": "S06",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "forte",
+    "ceu": "entardecer"
+   },
+   "camera": {
+    "de": [
+     540,
+     1000,
+     1.05,
+     2
+    ],
+    "para": [
+     520,
+     950,
+     1.3,
+     -2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "capacete",
+     "roupa": [
+      170,
+      35,
+      45
+     ],
+     "detalhe": "cinto",
+     "bigode": true,
+     "seed": 5,
+     "x": 330,
+     "y": 1213,
+     "escala": 1.25,
+     "expr": "convencido",
+     "pose": "cintura",
+     "pose_em": [
+      [
+       0.9,
+       "aponta"
+      ]
+     ]
+    },
+    {
+     "chapeu": "capacete",
+     "roupa": [
+      140,
+      45,
+      55
+     ],
+     "detalhe": "botoes",
+     "seed": 6,
+     "x": 760,
+     "y": 1213,
+     "escala": 1.15,
+     "expr": "convencido",
+     "pose": "cruzado",
+     "olhar_em": [
+      [
+       0,
+       "esq"
+      ]
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.9,
+     "x": 330,
+     "y": 830
+    }
+   ],
+   "props": [
+    {
+     "tipo": "objeto3d",
+     "nome": "caixote",
+     "vista": "frente",
+     "largura": 308.0,
+     "x": 900,
+     "y": 1640,
+     "frente": true,
+     "desfoque": 6
+    }
+   ],
+   "inicio": 12.52,
+   "id": "S07",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "taverna_cozinha",
+    "angulo": "direita",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.5,
+     "rot": 4
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.75,
+     "rot": 7
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "coco",
+     "cor_chapeu": [
+      90,
+      70,
+      55
+     ],
+     "roupa": [
+      115,
+      108,
+      98
+     ],
+     "detalhe": "botoes",
+     "seed": 8,
+     "ancora": "direita:0",
+     "expr": "triste",
+     "pose": "mao_cabeca",
+     "olhar_em": [
+      [
+       0,
+       "esq"
+      ],
+      [
+       1.0,
+       "centro"
+      ]
+     ],
+     "expr_em": [
+      [
+       1.0,
+       "assustado"
+      ]
+     ]
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      60,
+      45,
+      35
+     ],
+     "roupa": [
+      95,
+      120,
+      110
+     ],
+     "detalhe": "avental",
+     "seed": 9,
+     "ancora": "direita:1",
+     "expr": "triste",
+     "pose": "segura"
+    }
+   ],
+   "props": [
+    {
+     "tipo": "objeto3d",
+     "nome": "balde",
+     "vista": "frente",
+     "largura": 231.00000000000003,
+     "x": 900,
+     "y": 1640,
+     "frente": true,
+     "desfoque": 6
+    }
+   ],
+   "inicio": 14.8,
+   "id": "S08",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "rua_epoca",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     420,
+     1150,
+     1.2,
+     -2
+    ],
+    "para": [
+     440,
+     1060,
+     1.4,
+     2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      60,
+      45,
+      35
+     ],
+     "roupa": [
+      95,
+      120,
+      110
+     ],
+     "detalhe": "avental",
+     "seed": 9,
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "maos_rosto",
+     "expr_em": [
+      [
+       0.8,
+       "chocado"
+      ]
+     ]
+    },
+    {
+     "chapeu": "coco",
+     "cor_chapeu": [
+      90,
+      70,
+      55
+     ],
+     "roupa": [
+      115,
+      108,
+      98
+     ],
+     "detalhe": "botoes",
+     "seed": 8,
+     "ancora": "frente:2",
+     "expr": "triste",
+     "pose": "mao_cabeca"
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.8,
+     "x": 239,
+     "y": 820
+    }
+   ],
+   "props": [
+    {
+     "tipo": "objeto3d",
+     "nome": "lampiao",
+     "vista": "frente",
+     "largura": 231.00000000000003,
+     "x": 180,
+     "y": 1640,
+     "frente": true,
+     "desfoque": 6
+    }
+   ],
+   "inicio": 16.84,
+   "id": "S09",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "forte",
+    "ceu": "entardecer"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.7,
+     "rot": -5
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 2.0,
+     "rot": -2
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "capacete",
+     "roupa": [
+      170,
+      35,
+      45
+     ],
+     "detalhe": "cinto",
+     "bigode": true,
+     "seed": 5,
+     "x": 420,
+     "y": 1213,
+     "escala": 1.25,
+     "expr": "convencido",
+     "pose": "cruzado",
+     "expr_em": [
+      [
+       0.4,
+       "sorriso_largo"
+      ]
+     ]
+    }
+   ],
+   "inicio": 19.26,
+   "id": "S10",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "campo",
+    "ceu": "entardecer",
+    "agua": 0.1
+   },
+   "camera": {
+    "de": [
+     300,
+     1000,
+     1.4,
+     -3
+    ],
+    "para": [
+     700,
+     1080,
+     1.2,
+     2
+    ]
+   },
+   "props": [
+    {
+     "tipo": "objeto3d",
+     "nome": "caixote",
+     "vista": "frente",
+     "largura": 308.0,
+     "x": 900,
+     "y": 1640,
+     "frente": true,
+     "desfoque": 6
+    }
+   ],
+   "inicio": 20.16,
+   "id": "S11",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "forte",
+    "ceu": "entardecer"
+   },
+   "camera": {
+    "de": [
+     560,
+     1050,
+     1.3,
+     3
+    ],
+    "para": [
+     560,
+     950,
+     1.55,
+     -2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "capacete",
+     "roupa": [
+      140,
+      45,
+      55
+     ],
+     "detalhe": "botoes",
+     "seed": 6,
+     "x": 380,
+     "y": 1213,
+     "escala": 1.2,
+     "expr": "sorriso_largo",
+     "pose": "cruzado",
+     "gira_em": [
+      [
+       0,
+       0
+      ],
+      [
+       0.5,
+       10
+      ]
+     ]
+    },
+    {
+     "chapeu": "capacete",
+     "roupa": [
+      170,
+      35,
+      45
+     ],
+     "detalhe": "cinto",
+     "bigode": true,
+     "seed": 5,
+     "x": 720,
+     "y": 1213,
+     "escala": 1.25,
+     "expr": "convencido",
+     "pose": "cintura",
+     "olhar_em": [
+      [
+       0,
+       "esq"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "tipo": "objeto3d",
+     "nome": "barril",
+     "vista": "frente",
+     "largura": 341.0,
+     "x": 180,
+     "y": 1640,
+     "frente": true,
+     "desfoque": 6
+    }
+   ],
+   "inicio": 21.92,
+   "id": "S12",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "forte",
+    "ceu": "entardecer"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 3.4,
+     "rot": 8
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 3.9,
+     "rot": 10
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "capacete",
+     "roupa": [
+      170,
+      35,
+      45
+     ],
+     "detalhe": "cinto",
+     "bigode": true,
+     "seed": 5,
+     "x": 540,
+     "y": 1213,
+     "escala": 1.25,
+     "expr": "rindo",
+     "fala": true,
+     "pose": "cintura",
+     "expr_em": [
+      [
+       0.9,
+       "sorriso_largo"
+      ]
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.3,
+     "x": 540,
+     "y": 840
+    }
+   ],
+   "inicio": 22.84,
+   "id": "S13",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "palacio",
+    "angulo": "esquerda"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.5,
+     "rot": 5
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.8,
+     "rot": 8
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "coroa",
+     "roupa": [
+      232,
+      118,
+      30
+     ],
+     "detalhe": "botoes",
+     "seed": 1,
+     "ancora": "esquerda:0",
+     "expr": "convencido",
+     "pose": "explica",
+     "fala": true,
+     "pose_em": [
+      [
+       1.1,
+       "aponta"
+      ]
+     ],
+     "expr_em": [
+      [
+       1.1,
+       "sorriso_largo"
+      ]
+     ]
+    }
+   ],
+   "inicio": 24.44,
+   "id": "S14",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "navio",
+    "angulo": "frente"
+   },
+   "camera": {
+    "de": [
+     540,
+     1150,
+     1.15,
+     -2
+    ],
+    "para": [
+     540,
+     1000,
+     1.4,
+     2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "capitao",
+     "roupa": [
+      40,
+      70,
+      140
+     ],
+     "detalhe": "botoes",
+     "bigode": true,
+     "seed": 7,
+     "ancora": "frente:1",
+     "expr": "feliz",
+     "pose": "acena",
+     "pose_em": [
+      [
+       0.8,
+       "comemora"
+      ]
+     ]
+    },
+    {
+     "chapeu": "bone",
+     "cor_chapeu": [
+      60,
+      110,
+      60
+     ],
+     "roupa": [
+      70,
+      110,
+      160
+     ],
+     "detalhe": "cinto",
+     "bigode": true,
+     "seed": 2,
+     "ancora": "frente:2",
+     "expr": "sorriso_largo",
+     "pose": "bracos_cima"
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.8,
+     "x": 810,
+     "y": 820
+    }
+   ],
+   "inicio": 26.6,
+   "id": "S15",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "campo",
+    "ceu": "dia",
+    "sobe": [
+     0,
+     0,
+     0.82,
+     0.82
+    ],
+    "barcos": [
+     [
+      260,
+      2050,
+      1.1
+     ],
+     [
+      900,
+      1850,
+      0.8
+     ],
+     [
+      1350,
+      2350,
+      1.3
+     ],
+     [
+      620,
+      1650,
+      0.55
+     ]
+    ],
+    "navega": 120
+   },
+   "camera": {
+    "de": [
+     380,
+     1150,
+     1.2,
+     -2
+    ],
+    "para": [
+     720,
+     1250,
+     1.35,
+     2
+    ]
+   },
+   "inicio": 28.44,
+   "id": "S16",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "campo",
+    "ceu": "dia",
+    "sobe": [
+     0,
+     1.2,
+     0.3,
+     0.18
+    ],
+    "barcos": [
+     [
+      330,
+      2150,
+      1.15
+     ],
+     [
+      1200,
+      2000,
+      0.95
+     ],
+     [
+      760,
+      1720,
+      0.6
+     ]
+    ],
+    "encalhado": true
+   },
+   "camera": {
+    "de": [
+     540,
+     1350,
+     1.15,
+     2
+    ],
+    "para": [
+     540,
+     1250,
+     1.38,
+     -2
+    ]
+   },
+   "props": [
+    {
+     "tipo": "objeto3d",
+     "nome": "barril",
+     "vista": "frente",
+     "largura": 341.0,
+     "x": 180,
+     "y": 1640,
+     "frente": true,
+     "desfoque": 6
+    }
+   ],
+   "inicio": 30.44,
+   "id": "S17",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "campo",
+    "ceu": "dia",
+    "agua": 0.25,
+    "barcos": [
+     [
+      330,
+      2150,
+      1.15
+     ],
+     [
+      1200,
+      2000,
+      0.95
+     ],
+     [
+      760,
+      1720,
+      0.6
+     ]
+    ],
+    "encalhado": true
+   },
+   "camera": {
+    "de": [
+     260,
+     1350,
+     1.8,
+     -4
+    ],
+    "para": [
+     320,
+     1420,
+     2.1,
+     2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "capitao",
+     "roupa": [
+      40,
+      70,
+      140
+     ],
+     "detalhe": "botoes",
+     "bigode": true,
+     "seed": 7,
+     "x": 200,
+     "y": 1350,
+     "escala": 0.75,
+     "expr": "chocado",
+     "pose": "empurra_forte",
+     "expr_em": [
+      [
+       0.8,
+       "bravo"
+      ]
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.9,
+     "x": 200,
+     "y": 1130
+    }
+   ],
+   "inicio": 31.88,
+   "id": "S18",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "campo",
+    "ceu": "dia",
+    "agua": 0.25,
+    "barcos": [
+     [
+      330,
+      2150,
+      1.15
+     ],
+     [
+      1200,
+      2000,
+      0.95
+     ],
+     [
+      760,
+      1720,
+      0.6
+     ]
+    ],
+    "encalhado": true
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 3.1,
+     "rot": -8
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 3.6,
+     "rot": -10
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "capitao",
+     "roupa": [
+      40,
+      70,
+      140
+     ],
+     "detalhe": "botoes",
+     "bigode": true,
+     "seed": 7,
+     "x": 430,
+     "y": 1780,
+     "escala": 1.4,
+     "expr": "bravo",
+     "fala": true,
+     "pose": "bracos_cima",
+     "vapor": true,
+     "rosto": [
+      200,
+      120,
+      160
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.15,
+     "x": 430,
+     "y": 1240
+    }
+   ],
+   "inicio": 34.04,
+   "id": "S19",
+   "limitar_camera": true
+  },
+  {
+   "transicao": "dissolve",
+   "cenario": {
+    "tipo": "campo",
+    "ceu": "entardecer",
+    "agua": 0.25,
+    "barcos": [
+     [
+      330,
+      2150,
+      1.15
+     ],
+     [
+      1200,
+      2000,
+      0.95
+     ],
+     [
+      760,
+      1720,
+      0.6
+     ]
+    ],
+    "encalhado": true
+   },
+   "camera": {
+    "de": [
+     540,
+     1300,
+     1.25,
+     2
+    ],
+    "para": [
+     540,
+     1200,
+     1.5,
+     -2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "capitao",
+     "roupa": [
+      40,
+      70,
+      140
+     ],
+     "detalhe": "botoes",
+     "bigode": true,
+     "seed": 7,
+     "x": 700,
+     "y": 1700,
+     "escala": 1.1,
+     "expr": "triste",
+     "pose": "mao_cabeca",
+     "expr_em": [
+      [
+       1.4,
+       "dormindo"
+      ]
+     ]
+    },
+    {
+     "chapeu": "bone",
+     "cor_chapeu": [
+      60,
+      110,
+      60
+     ],
+     "roupa": [
+      70,
+      110,
+      160
+     ],
+     "detalhe": "cinto",
+     "bigode": true,
+     "seed": 2,
+     "x": 330,
+     "y": 1750,
+     "escala": 1.15,
+     "expr": "triste",
+     "pose": "cruzado",
+     "olhar_em": [
+      [
+       0,
+       "dir"
+      ],
+      [
+       1.2,
+       "esq"
+      ]
+     ]
+    }
+   ],
+   "props": [
+    {
+     "tipo": "objeto3d",
+     "nome": "caixote",
+     "vista": "frente",
+     "largura": 308.0,
+     "x": 900,
+     "y": 1640,
+     "frente": true,
+     "desfoque": 6
+    }
+   ],
+   "inicio": 34.92,
+   "id": "S20",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "forte",
+    "ceu": "entardecer"
+   },
+   "camera": {
+    "de": [
+     560,
+     1000,
+     1.3,
+     -3
+    ],
+    "para": [
+     540,
+     940,
+     1.55,
+     3
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "capacete",
+     "roupa": [
+      170,
+      35,
+      45
+     ],
+     "detalhe": "cinto",
+     "bigode": true,
+     "seed": 5,
+     "x": 330,
+     "y": 1213,
+     "escala": 1.25,
+     "expr": "rindo",
+     "pose": "aponta",
+     "expr_em": [
+      [
+       0.8,
+       "sorriso_largo"
+      ]
+     ]
+    },
+    {
+     "chapeu": "capacete",
+     "roupa": [
+      140,
+      45,
+      55
+     ],
+     "detalhe": "botoes",
+     "seed": 6,
+     "x": 740,
+     "y": 1213,
+     "escala": 1.15,
+     "expr": "rindo",
+     "pose": "cintura",
+     "pose_em": [
+      [
+       0.9,
+       "comemora"
+      ]
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.5,
+     "x": 330,
+     "y": 830
+    }
+   ],
+   "props": [
+    {
+     "tipo": "objeto3d",
+     "nome": "caixote",
+     "vista": "frente",
+     "largura": 308.0,
+     "x": 900,
+     "y": 1640,
+     "frente": true,
+     "desfoque": 6
+    }
+   ],
+   "inicio": 37.32,
+   "id": "S21",
+   "limitar_camera": true
+  },
+  {
+   "look": "tempestade",
+   "cenario": {
+    "tipo": "para_raios.placa_raio",
+    "nome": "navio",
+    "angulo": "frente",
+    "hora": "noite",
+    "raios": [
+     [
+      0.3,
+      300,
+      -100,
+      600,
+      1300,
+      5,
+      0.5
+     ],
+     [
+      1.1,
+      1300,
+      -100,
+      1100,
+      1200,
+      8,
+      0.4
+     ]
+    ]
+   },
+   "camera": {
+    "de": [
+     540,
+     1100,
+     1.1,
+     3
+    ],
+    "para": [
+     560,
+     1000,
+     1.35,
+     -3
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "capitao",
+     "roupa": [
+      40,
+      70,
+      140
+     ],
+     "detalhe": "botoes",
+     "bigode": true,
+     "seed": 7,
+     "ancora": "frente:1",
+     "expr": "chocado",
+     "pose": "normal",
+     "pose_em": [
+      [
+       0.4,
+       "bracos_cima"
+      ]
+     ],
+     "expr_em": [
+      [
+       0.35,
+       "sorriso_largo"
+      ]
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "chuva"
+    },
+    {
+     "tipo": "tremor",
+     "em": 0.3,
+     "forca": 9,
+     "dur": 0.4
+    }
+   ],
+   "sfx": [
+    {
+     "em": 0.3,
+     "nome": "rumble"
+    }
+   ],
+   "inicio": 39.64,
+   "id": "S22",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "dique",
+    "ceu": "tempestade",
+    "jorro": -1.0
+   },
+   "camera": {
+    "de": [
+     300,
+     700,
+     1.4,
+     -4
+    ],
+    "para": [
+     600,
+     950,
+     1.6,
+     3
+    ]
+   },
+   "vfx": [
+    {
+     "tipo": "chuva"
+    },
+    {
+     "tipo": "linhas",
+     "em": 0.2,
+     "x": 540,
+     "y": 900,
+     "estilo": "velocidade"
+    }
+   ],
+   "sfx": [
+    {
+     "em": 0.1,
+     "nome": "onda"
+    }
+   ],
+   "inicio": 41.24,
+   "id": "S23",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "dique",
+    "ceu": "tempestade",
+    "jorro": -1.0,
+    "inunda": [
+     0,
+     1.2,
+     0.2,
+     0.7
+    ]
+   },
+   "camera": {
+    "de": [
+     540,
+     950,
+     1.8,
+     3
+    ],
+    "para": [
+     540,
+     1350,
+     1.3,
+     -2
+    ]
+   },
+   "vfx": [
+    {
+     "tipo": "chuva"
+    },
+    {
+     "tipo": "tremor",
+     "em": 0.1,
+     "forca": 10,
+     "dur": 0.5
+    }
+   ],
+   "props": [
+    {
+     "tipo": "objeto3d",
+     "nome": "lampiao",
+     "vista": "frente",
+     "largura": 231.00000000000003,
+     "x": 900,
+     "y": 1640,
+     "frente": true,
+     "desfoque": 6
+    }
+   ],
+   "inicio": 42.52,
+   "id": "S24",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "campo",
+    "ceu": "tempestade",
+    "sobe": [
+     0,
+     1.0,
+     0.3,
+     0.82
+    ],
+    "barcos": [
+     [
+      260,
+      2050,
+      1.1
+     ],
+     [
+      900,
+      1850,
+      0.8
+     ],
+     [
+      1350,
+      2350,
+      1.3
+     ],
+     [
+      620,
+      1650,
+      0.55
+     ]
+    ]
+   },
+   "camera": {
+    "de": [
+     540,
+     1500,
+     1.4,
+     -2
+    ],
+    "para": [
+     540,
+     1150,
+     1.15,
+     2
+    ]
+   },
+   "vfx": [
+    {
+     "tipo": "chuva"
+    },
+    {
+     "tipo": "linhas",
+     "em": 0.5,
+     "x": 540,
+     "y": 1300,
+     "estilo": "velocidade"
+    }
+   ],
+   "sfx": [
+    {
+     "em": 0,
+     "nome": "onda"
+    }
+   ],
+   "inicio": 43.8,
+   "id": "S25",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "campo",
+    "ceu": "tempestade",
+    "sobe": [
+     0,
+     0,
+     0.82,
+     0.82
+    ],
+    "barcos": [
+     [
+      260,
+      2050,
+      1.1
+     ],
+     [
+      900,
+      1850,
+      0.8
+     ],
+     [
+      1350,
+      2350,
+      1.3
+     ],
+     [
+      620,
+      1650,
+      0.55
+     ]
+    ],
+    "navega": 220
+   },
+   "camera": {
+    "de": [
+     300,
+     1250,
+     1.45,
+     -3
+    ],
+    "para": [
+     800,
+     1200,
+     1.25,
+     3
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "capitao",
+     "roupa": [
+      40,
+      70,
+      140
+     ],
+     "detalhe": "botoes",
+     "bigode": true,
+     "seed": 7,
+     "x": 420,
+     "y": 1330,
+     "escala": 0.65,
+     "expr": "sorriso_largo",
+     "pose": "comemora"
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "chuva"
+    },
+    {
+     "tipo": "linhas",
+     "em": 0.3,
+     "x": 420,
+     "y": 1150
+    }
+   ],
+   "inicio": 45.2,
+   "id": "S26",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "palacio",
+    "angulo": "frente"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.5,
+     "rot": 6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.75,
+     "rot": 8
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "coroa",
+     "roupa": [
+      232,
+      118,
+      30
+     ],
+     "detalhe": "botoes",
+     "seed": 1,
+     "ancora": "frente:1",
+     "expr": "convencido",
+     "pose": "dedo_riste",
+     "fala": true,
+     "expr_em": [
+      [
+       0.4,
+       "sorriso_largo"
+      ]
+     ]
+    }
+   ],
+   "inicio": 47.24,
+   "id": "S27",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "diagrama",
+    "modo": "barco",
+    "sobe": [
+     0.2,
+     1.2
+    ]
+   },
+   "camera": {
+    "de": [
+     540,
+     950,
+     1.15,
+     -2
+    ],
+    "para": [
+     540,
+     900,
+     1.35,
+     2
+    ]
+   },
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.6,
+     "x": 540,
+     "y": 470
+    }
+   ],
+   "inicio": 48.04,
+   "id": "S28",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "campo",
+    "ceu": "dia",
+    "sobe": [
+     0,
+     0,
+     0.82,
+     0.82
+    ],
+    "barcos": [
+     [
+      260,
+      2050,
+      1.1
+     ],
+     [
+      900,
+      1850,
+      0.8
+     ],
+     [
+      1350,
+      2350,
+      1.3
+     ],
+     [
+      620,
+      1650,
+      0.55
+     ]
+    ],
+    "navega": 150
+   },
+   "camera": {
+    "de": [
+     250,
+     1300,
+     2.0,
+     -3
+    ],
+    "para": [
+     330,
+     1330,
+     1.7,
+     2
+    ]
+   },
+   "inicio": 49.84,
+   "id": "S29",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "forte",
+    "ceu": "dia",
+    "agua": 0.6
+   },
+   "camera": {
+    "de": [
+     540,
+     950,
+     1.3,
+     -2
+    ],
+    "para": [
+     540,
+     1100,
+     1.5,
+     3
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "capacete",
+     "roupa": [
+      170,
+      35,
+      45
+     ],
+     "detalhe": "cinto",
+     "bigode": true,
+     "seed": 5,
+     "x": 360,
+     "y": 1213,
+     "escala": 1.25,
+     "expr": "assustado",
+     "pose": "maos_rosto",
+     "suor": true,
+     "expr_em": [
+      [
+       0.6,
+       "chocado"
+      ]
+     ]
+    },
+    {
+     "chapeu": "capacete",
+     "roupa": [
+      140,
+      45,
+      55
+     ],
+     "detalhe": "botoes",
+     "seed": 6,
+     "x": 740,
+     "y": 1213,
+     "escala": 1.15,
+     "expr": "assustado",
+     "pose": "bracos_cima",
+     "olhar_em": [
+      [
+       0,
+       "dir"
+      ],
+      [
+       0.6,
+       "esq"
+      ]
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.6,
+     "x": 360,
+     "y": 840
+    }
+   ],
+   "props": [
+    {
+     "tipo": "objeto3d",
+     "nome": "barril",
+     "vista": "frente",
+     "largura": 341.0,
+     "x": 900,
+     "y": 1640,
+     "frente": true,
+     "desfoque": 6
+    }
+   ],
+   "inicio": 51.44,
+   "id": "S30",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "diagrama",
+    "modo": "exercito",
+    "sobe": [
+     0.1,
+     1.0
+    ]
+   },
+   "camera": {
+    "de": [
+     600,
+     1100,
+     1.4,
+     2
+    ],
+    "para": [
+     540,
+     1000,
+     1.2,
+     -2
+    ]
+   },
+   "inicio": 52.64,
+   "id": "S31",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "forte",
+    "ceu": "dia",
+    "agua": 0.6
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6,
+     "rot": -6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.9,
+     "rot": -9
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "capacete",
+     "roupa": [
+      170,
+      35,
+      45
+     ],
+     "detalhe": "cinto",
+     "bigode": true,
+     "seed": 5,
+     "x": 480,
+     "y": 1213,
+     "escala": 1.25,
+     "expr": "assustado",
+     "pose": "empurra_forte",
+     "suor": true,
+     "expr_em": [
+      [
+       0.7,
+       "chocado"
+      ]
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.7,
+     "x": 480,
+     "y": 840
+    },
+    {
+     "tipo": "tremor",
+     "em": 0.7,
+     "forca": 8,
+     "dur": 0.3
+    }
+   ],
+   "inicio": 53.8,
+   "id": "S32",
+   "limitar_camera": true
+  },
+  {
+   "transicao": "dissolve",
+   "cenario": {
+    "tipo": "muralha",
+    "ceu": "noite"
+   },
+   "camera": {
+    "de": [
+     540,
+     650,
+     1.2,
+     2
+    ],
+    "para": [
+     540,
+     1150,
+     1.1,
+     -2
+    ]
+   },
+   "props": [
+    {
+     "tipo": "objeto3d",
+     "nome": "lampiao",
+     "vista": "frente",
+     "largura": 231.00000000000003,
+     "x": 180,
+     "y": 1640,
+     "frente": true,
+     "desfoque": 6
+    }
+   ],
+   "inicio": 55.32,
+   "id": "S33",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "muralha",
+    "ceu": "noite"
+   },
+   "camera": {
+    "de": [
+     555,
+     1250,
+     1.3,
+     -3
+    ],
+    "para": [
+     555,
+     1050,
+     1.7,
+     2
+    ]
+   },
+   "props": [
+    {
+     "tipo": "objeto3d",
+     "nome": "barril",
+     "vista": "frente",
+     "largura": 341.0,
+     "x": 180,
+     "y": 1640,
+     "frente": true,
+     "desfoque": 6
+    }
+   ],
+   "inicio": 56.52,
+   "id": "S34",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "muralha",
+    "ceu": "noite",
+    "desaba": 0.12
+   },
+   "camera": {
+    "de": [
+     555,
+     1050,
+     1.5,
+     3
+    ],
+    "para": [
+     555,
+     1100,
+     1.25,
+     -3
+    ]
+   },
+   "vfx": [
+    {
+     "tipo": "desabamento",
+     "em": 0.12,
+     "dur": 1.2,
+     "material": "tijolo",
+     "x": 555,
+     "largura": 300,
+     "chao": 1200,
+     "pecas": 18
+    },
+    {
+     "tipo": "tremor",
+     "em": 0.12,
+     "forca": 16,
+     "dur": 0.8
+    },
+    {
+     "tipo": "poeira"
+    }
+   ],
+   "sfx": [
+    {
+     "em": 0.12,
+     "nome": "desabamento"
+    }
+   ],
+   "inicio": 58.16,
+   "id": "S35",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "muralha",
+    "ceu": "noite",
+    "desaba": -5
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 2.9,
+     "rot": 8
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 3.4,
+     "rot": 10
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "capacete",
+     "roupa": [
+      170,
+      35,
+      45
+     ],
+     "detalhe": "cinto",
+     "bigode": true,
+     "seed": 5,
+     "x": 700,
+     "y": 1760,
+     "escala": 1.35,
+     "expr": "chocado",
+     "suor": true,
+     "olhar_em": [
+      [
+       0,
+       "esq"
+      ],
+      [
+       0.7,
+       "centro"
+      ]
+     ],
+     "expr_em": [
+      [
+       0.6,
+       "assustado"
+      ]
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.5,
+     "x": 700,
+     "y": 1240
+    }
+   ],
+   "inicio": 59.36,
+   "id": "S36",
+   "limitar_camera": true
+  },
+  {
+   "look": "noite",
+   "cenario": {
+    "tipo": "dique",
+    "ceu": "noite",
+    "jorro": 0.0
+   },
+   "camera": {
+    "de": [
+     540,
+     1000,
+     1.9,
+     -4
+    ],
+    "para": [
+     540,
+     1250,
+     1.4,
+     3
+    ]
+   },
+   "vfx": [
+    {
+     "tipo": "tremor",
+     "em": 0.05,
+     "forca": 12,
+     "dur": 0.6
+    },
+    {
+     "tipo": "linhas",
+     "em": 0.1,
+     "x": 540,
+     "y": 1050,
+     "estilo": "velocidade"
+    }
+   ],
+   "sfx": [
+    {
+     "em": 0,
+     "nome": "onda"
+    }
+   ],
+   "inicio": 60.56,
+   "id": "S36B",
+   "limitar_camera": true
+  },
+  {
+   "transicao": "flash",
+   "cenario": {
+    "tipo": "muralha",
+    "ceu": "noite",
+    "desaba": -5
+   },
+   "camera": {
+    "de": [
+     540,
+     1350,
+     1.25,
+     -2
+    ],
+    "para": [
+     600,
+     1400,
+     1.4,
+     4
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "capacete",
+     "roupa": [
+      170,
+      35,
+      45
+     ],
+     "detalhe": "cinto",
+     "bigode": true,
+     "seed": 5,
+     "x": 380,
+     "y": 1720,
+     "escala": 1.25,
+     "pose": "corre",
+     "para": [
+      1050,
+      1720
+     ],
+     "expr": "assustado",
+     "suor": true,
+     "dur_mov": 1.6
+    },
+    {
+     "chapeu": "capacete",
+     "roupa": [
+      140,
+      45,
+      55
+     ],
+     "detalhe": "botoes",
+     "seed": 6,
+     "x": 150,
+     "y": 1800,
+     "escala": 1.35,
+     "pose": "corre",
+     "para": [
+      900,
+      1800
+     ],
+     "expr": "assustado",
+     "suor": true,
+     "dur_mov": 1.6
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "onda",
+     "em": 0.45,
+     "dur": 1.3,
+     "de": "esquerda"
+    },
+    {
+     "tipo": "tremor",
+     "em": 0,
+     "forca": 18,
+     "dur": 1.8
+    },
+    {
+     "tipo": "linhas",
+     "em": 0.1,
+     "x": 380,
+     "y": 1300,
+     "estilo": "velocidade"
+    }
+   ],
+   "sfx": [
+    {
+     "em": 0,
+     "nome": "impacto"
+    }
+   ],
+   "inicio": 62.013,
+   "id": "S37",
+   "limitar_camera": true
+  }
+ ],
+ "v4": true,
+ "arco": [
+  [
+   0,
+   "dia"
+  ],
+  [
+   11.32,
+   "entardecer"
+  ],
+  [
+   14.8,
+   "interior"
+  ],
+  [
+   16.84,
+   "noite"
+  ],
+  [
+   19.26,
+   "entardecer"
+  ],
+  [
+   24.44,
+   "interior"
+  ],
+  [
+   26.6,
+   "dia"
+  ],
+  [
+   34.92,
+   "entardecer"
+  ],
+  [
+   39.64,
+   "tempestade"
+  ],
+  [
+   47.24,
+   "interior"
+  ],
+  [
+   49.84,
+   "dia"
+  ],
+  [
+   55.32,
+   "noite"
+  ]
+ ]
+}
