@@ -8,6 +8,17 @@ Os cenários e props 2D dos vídeos anteriores podem ser reaproveitados sem rees
 - Ao fim do dia, copie o `extras.py` novo para `motor/biblioteca_2d/<colecao>.py`, sem alterar o código, e acrescente as linhas da nova coleção aqui.
 - Mundo 1620×2880. A hora e o céu saem do parâmetro `ceu`/`luz`. Confira na folha de planos.
 
+## londres (04/12/2026 – Grande Incêndio de Londres, 1666)
+| tipo | parâmetros | o que é |
+|---|---|---|
+| londres.londres | ceu, fogo [x0, x1], fogo_t [t0, t1], brecha [g0, g1], explode t, morre t, ruinas, barcos, vento | vista do rio: fileira de casas de enxaimel (Tudor), torre de igreja, barcos com gente fugindo; parede de fogo animada que avança, brecha (aceiro) com casas que explodem em t, chamas que apagam a partir de "morre" |
+| londres.telhados | ceu, fogo [[i, t0], ...], barris, explode [i, t], vento | rua com 4 sobrados de enxaimel de perto; casa i pega fogo em t0; barris de pólvora nas portas; casa i some em t (explosão/derrubada) |
+| londres.diagrama | modo come/buraco/para, t0, rotulo | pergaminho sobre a mesa do palácio: fileira de casinhas, fogo comendo casa por casa, brecha tracejada e rótulo "ACEIRO" |
+| londres.quintal | t0 | close do chão de terra à noite (fazenda close_chao) com cova, pá, garrafas e queijo descendo na cova |
+| prop londres.queijo | w, elev | roda de queijo parmesão (elev = espaço transparente embaixo, para ficar na altura das mãos) |
+
+Funções auxiliares em `BIB["londres"]`: `_fogo` (chamas em coordenadas do mundo, `glow=False` para paredão), `_fumaca_dyn`, `_casa_tudor`, `_fileira`, `_torre_igreja`, `_barco`. Depende da coleção `para_raios` (importa a irmã quando carregada pela biblioteca).
+
 ## leiden (03/12/2026 – cerco de Leiden, diques abertos em 1574)
 | tipo | parâmetros | o que é |
 |---|---|---|
