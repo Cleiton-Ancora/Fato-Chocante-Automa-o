@@ -153,7 +153,7 @@ def render_closes(cen, pasta, so=None, lente=35, fstop=1.4):
             "close_chao": (O_c, O_c + Vector((-d[0] * 1.1, -d[1] * 1.1, .55)), O_c + Vector((d[0] * 1.5, d[1] * 1.5, .05)), "chao")}
     if SUP[cen][0] == "mesa_baixa":   # mesa oriental baixa: camera mais perto do tampo
         defs["close_mesa"] = (O_m, O_m + Vector((-d[0] * .7, -d[1] * .7, .36)), O_m + Vector((d[0] * 1.2, d[1] * 1.2, .05)), "mesa_baixa")
-    arq = os.path.join(saida, "closes.json")
+    arq = os.path.join(saida, f"closes{B.SUF}.json")
     calib = json.load(open(arq)) if os.path.exists(arq) else {}
     sup = [o for o in bpy.data.objects if o.name.startswith("cl_") and o.type in ("MESH", "CURVE")]
     for nome in (so or defs):
@@ -171,7 +171,7 @@ def render_closes(cen, pasta, so=None, lente=35, fstop=1.4):
             _esconder(C, O, SUP[cen][4] / 2 + .05 if nome == "close_mesa" else .35)
             if nome == "close_chao":
                 for o in sup: o.hide_render = True
-            sc.render.filepath = os.path.join(saida, f"{cen}_{nome}_{hh}.png")
+            sc.render.filepath = os.path.join(saida, f"{cen}_{nome}_{hh}{B.SUF}.png")
             bpy.ops.render.render(write_still=True)
     json.dump(calib, open(arq, "w"), indent=1, ensure_ascii=False)
     print(f"CLOSES OK {cen}", flush=True)
