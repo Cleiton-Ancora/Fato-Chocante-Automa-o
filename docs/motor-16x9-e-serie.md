@@ -15,6 +15,9 @@ python3 motor/motor_16x9.py projeto.json folha.jpg --folha        # folha de con
 - Fundos: `fundos/<nome>/<nome>_<angulo>_<hora>_16x9.jpg` + `calibracao_16x9.json`, renderizados das **mesmas cenas
   3D** por `blender/rodar_16x9.sh <pasta_temp> [cenarios]` (`PLACA_FORMATO=16x9` no `biblioteca_3d.py`; mesma câmera,
   quadro horizontal, mesma escala de pixel). Cenário 3D novo: rodar o lote normal (9:16) **e** o `rodar_16x9.sh`.
+- **Fundos 16:9 existentes são só de teste do motor** (hospital, tribunal, laboratorio, cenas dos Shorts). Os cenários do
+  vídeo longo saem do DNA do molde longo (`estudio-canais/canais/fato-chocante-longo.yaml`, modelo próprio, nada herdado
+  dos Shorts): gerar com `rodar_16x9.sh` só depois da dissecação das referências.
 - Legenda `"legenda": "frase"` (padrão): até 6 palavras, palavra falada em amarelo, embaixo; foge do rosto para o topo.
   `"palavra"` = estilo Shorts; `"nenhuma"`.
 - Capítulos: `"capitulos": [{"t": 0, "titulo": "..."}]` → cartela "CAPÍTULO N" e `saida.mp4.capitulos.txt` (00:00 Título).

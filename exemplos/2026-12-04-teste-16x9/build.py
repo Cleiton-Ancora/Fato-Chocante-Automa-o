@@ -43,7 +43,7 @@ shots = [
      "atores": [ator(SEMMEL, ancora="frente:0", expr="bravo", pose="dedo_riste", fala=True), ator(MEDICO, ancora="frente:1", expr="assustado", pose="normal")]},
     {"id": "S09", "inicio": F(8), "cenario": {"tipo": "placa3d", "nome": "hospital", "angulo": "direita"},
      "camera": {"de": [960, 540, 1.0], "para": [960, 520, 1.15]},
-     "atores": [ator(SEMMEL, ancora="direita:0", expr="feliz", pose="comemora"), ator(PARTEIRA, ancora="direita:1", expr="sorriso_largo", pose="bracos_cima")]},
+     "atores": [ator(SEMMEL, ancora="direita:0", expr="feliz", pose="comemora"), ator(PARTEIRA, ancora="direita:2", expr="sorriso_largo", pose="bracos_cima")]},
     {"id": "S10", "inicio": F(9), "cenario": {"tipo": "placa3d", "nome": "tribunal", "angulo": "frente"},
      "camera": {"de": [960, 540, 1.0], "para": [960, 530, 1.12]},
      "atores": [ator(PROF, ancora="frente:0", expr="bravo", pose="cruzado"), ator(MEDICO, ancora="frente:1", expr="convencido", pose="cintura")]},
