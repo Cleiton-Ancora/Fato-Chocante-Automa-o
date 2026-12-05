@@ -8,6 +8,16 @@ Os cenários e props 2D dos vídeos anteriores podem ser reaproveitados sem rees
 - Ao fim do dia, copie o `extras.py` novo para `motor/biblioteca_2d/<colecao>.py`, sem alterar o código, e acrescente as linhas da nova coleção aqui.
 - Mundo 1620×2880. A hora e o céu saem do parâmetro `ceu`/`luz`. Confira na folha de planos.
 
+## bessemer (05/12/2026 – conversor de Bessemer, ar frio no ferro derretido)
+Efeitos e objetos POR CIMA de fundos 3D (o lugar continua sendo o fundo 3D do catálogo; não é cenário 2D).
+| tipo | parâmetros | o que é |
+|---|---|---|
+| bessemer.fx | nome, angulo, hora, conv {x, y, h, esp}, taxa [[t, faíscas/s]], chama [[t, 0..1]], erupcao t0, jatos [{x, y, taxa, t0, vel, larg}], forno {x, y, h}, barra [x0, y0, x1, y1] | fundo 3D + conversor de chapa rebitada (cano de ar e volante), faíscas balísticas, chama branca, erupção com ferro em brasa e clarões; "jatos" = faíscas saindo de qualquer ponto (telhado, chaminé); forno de pudlagem com barra |
+| bessemer.lousa | nome (sala_aula), angulo close_mesa, hora, modo corte/esfria/carbono/queima/calor/vento, t0 | lousinha de giz em pé sobre a mesa do close: conversor em corte com bolhas de ar, metal esfriando, carbono queimando, termômetro subindo |
+| bessemer.casca | nome (fabrica), close_mesa, modo vento/casca, t0 | pedaços de ferro no caminho do vento; casca brilhante de aço |
+| bessemer.trilho | nome (estacao_trem), close_chao, racha [t0, t1] | trilho de ferro gasto rachando |
+| prop bessemer.forno / bessemer.barra | h / comp, ang | forno de pudlagem de tijolo com porta em brasa / barra de ferro |
+
 ## londres (04/12/2026 – Grande Incêndio de Londres, 1666)
 | tipo | parâmetros | o que é |
 |---|---|---|
