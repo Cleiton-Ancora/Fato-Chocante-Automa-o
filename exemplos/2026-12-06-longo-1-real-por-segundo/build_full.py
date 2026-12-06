@@ -118,7 +118,7 @@ D = [
     (1, "Não para nunca", {"cenario": COR((20, 15, 50)), "camera": push(1.0, 1.15), "overlays": [cont(86397, 86400, "a cada 24 horas", passo=1, conta_dur=1.4)]}),
     (1, "Parece o melhor", {"cenario": C("quarto", "frente", "dia"), "camera": busto(0), "atores": [A(VCP, "frente:0", "sorriso_largo", "comemora")]}),
     (1, "Mas fica até", {"cenario": C("quarto", "frente", "noite"), "look": "noite", "camera": push(1.05, 1.2), "atores": [A(VC, "frente:0", "pensando", "cruzado")]}),
-    (1, "porque em um ano", {"cenario": COR((15, 10, 25)), "camera": push(1.0, 1.1), "texto_tela": tt("EM UM ANO…", 470, 110),
+    (1, "porque em um ano", {"cenario": COR((15, 10, 25)), "camera": push(1.0, 1.1), "texto_tela": tt("EM UM ANO…", 150, 96),
                              "overlays": [cont(0, 31536000, "em 1 ano", conta_dur=2.4, y=330)]}),
     (1, "ninguém deveria", {"cenario": C("quarto", "cama", "noite"), "camera": push(1.2, 1.4), "vfx": [{"tipo": "tremor", "forca": 4, "em": 0, "dur": 2}]}),
 
@@ -211,7 +211,7 @@ D = [
     (6, "O Bené", {"cenario": C("sala_mae", "frente", "dia"), "camera": busto(0), "atores": [A(BENE, "frente:0", "feliz", "acena")],
                    "overlays": [cel_chat("Bené", [{"de": "outro", "texto": "Mano, empresta 50?", "em": .6}], pos="canto")]}),
     (6, "Você manda", {"cenario": COR((25, 20, 60)), "camera": push(1.0, 1.08),
-                       "overlays": [cel_chat("Bené", [{"de": "outro", "texto": "Mano, empresta 50?", "em": -1}, {"de": "eu", "texto": "Mandei 5 mil. Fica com Deus 🙏", "em": .3},
+                       "overlays": [cel_chat("Bené", [{"de": "outro", "texto": "Mano, empresta 50?", "em": 0}, {"de": "eu", "texto": "Mandei 5 mil. Fica com Deus 🙏", "em": .3},
                                                       {"de": "outro", "texto": "CINCO MIL??", "em": 1.4}], pos="centro")]}),
     (6, "Leva menos", {"cenario": COR((15, 40, 30)), "camera": push(1.0, 1.1), "overlays": [cont(0, 5000, "recupera em 1h23", conta_dur=1.8)]}),
 
@@ -297,7 +297,7 @@ D = [
     (11, "e de repente", {"cenario": C("predio_rua", "frente", "dia"), "transicao": "viagem", "camera": push(1.0, 1.12),
                           "atores": [A(REP, "frente:0", "feliz", "segura", fala=True)], "texto_tela": tt("AO VIVO", 120, 60)}),
     (11, "O homem que ganha", {"cenario": C("predio_rua", "esquerda", "dia"), "camera": busto(0), "atores": [A(REP, "esquerda:0", "convencido", "aponta", fala=True)],
-                               "texto_tela": tt("O HOMEM DO R$ 1 POR SEGUNDO", 940, 64)}),
+                               "texto_tela": tt("O HOMEM DO R$ 1 POR SEGUNDO", 150, 64)}),
     (11, "Seu nome vira", {"cenario": COR((30, 30, 40)), "camera": push(1.0, 1.08),
                            "overlays": [cel_notif([{"app": "X", "titulo": "Em alta", "texto": "#1RealPorSegundo", "em": .2}, {"app": "Notícias", "titulo": "Brasil", "texto": "Quem é o homem do Pix infinito?", "em": .9}], pos="centro")]}),
     (11, "Tem gente dizendo que é golpe", {"cenario": C("predio_rua", "direita", "dia"), "camera": push(1.0, 1.1), "atores": [A(POVO[0], "direita:0", "bravo", "aponta"), A(POVO[1], "direita:1", "desconfiado", "cruzado")]}),
@@ -375,9 +375,25 @@ for b, ancora, sh in D:
 shots.sort(key=lambda s: s["inicio"]); shots[0]["inicio"] = 0
 
 
-def variante(sh, k):
-    """sub-plano do mesmo lugar: troca o enquadramento (e o angulo, em fundo 3D com atores ancorados)."""
+def _adianta(o, dt):
+    """sobreposicao ja completa no sub-plano: tempos recuados em dt e sem SFX (o som tocou no 1o trecho)."""
+    o = copy.deepcopy(o); o["som"] = False
+    for ch in ("em", "conta_em"):
+        if ch in o: o[ch] = round(o[ch] - dt, 2)
+    if "em" not in o: o["em"] = -dt
+    for lista in ("notificacoes", "mensagens", "extrato"):
+        for it in o.get(lista, []): it["em"] = round(it.get("em", 0) - dt, 2)
+    return o
+
+
+def variante(sh, k, t=None):
+    """sub-plano do mesmo lugar: troca o enquadramento (e o angulo, em fundo 3D com atores ancorados);
+    contador, celular e texto na tela continuam visiveis, ja no estado final."""
     v = {kk: copy.deepcopy(vv) for kk, vv in sh.items() if kk not in ("overlays", "texto_tela", "transicao", "vfx", "entrada")}
+    if t is not None:
+        dt = t - sh["inicio"]
+        if sh.get("overlays"): v["overlays"] = [_adianta(o, dt) for o in sh["overlays"]]
+        if sh.get("texto_tela"): v["texto_tela"] = dict(sh["texto_tela"], em=0)
     cen = v.get("cenario", {})
     if cen.get("tipo") == "placa3d" and k % 2 == 1 and cen.get("angulo") in ANG_OUTRO and v.get("atores"):
         a0 = cen["angulo"]; a1 = ANG_OUTRO[a0] if a0 != "cama" else "frente"; cen["angulo"] = a1
@@ -406,13 +422,13 @@ for i, sh in enumerate(shots):
         passo = resto / n if ini > sh["inicio"] else dur / (n + 1)
         for k in range(n):
             t = ini + passo * k if ini > sh["inicio"] else sh["inicio"] + passo * (k + 1)
-            vv = variante(sh, k + 1); vv["inicio"] = round(t, 2); final.append(vv)
+            vv = variante(sh, k + 1, t); vv["inicio"] = round(t, 2); final.append(vv)
 
 caps = [(2, "Sessenta", "O primeiro minuto"), (4, "Fim do primeiro", "Dia 1"), (6, "Sete dias", "Dia 7"), (8, "Um mês", "Dia 30"),
         (9, "Em janeiro", "O fato real"), (10, "Noventa dias", "Dia 90: a campainha"), (12, "Seis meses", "Dia 180"), (14, "Um ano", "Dia 365"),
         (15, "O dinheiro resolveu", "Desfecho")]
 _cursor.clear()
-capitulos = [{"t": 0, "titulo": "Meia-noite, Pix de R$ 1"}] + [{"t": T(b, a), "titulo": tit} for b, a, tit in caps]
+capitulos = [{"t": T(b, a), "titulo": tit} for b, a, tit in caps]   # sem cartela no gancho; "00:00 Introducao" entra na descricao
 cfg = {"audio": "voz.wav", "palavras": "voz_palavras.json", "extras": "../../motor/extras_placas_3d.py", "volume_sfx": .22, "v4": True,
        "duracao": round(DUR, 2), "capitulos": capitulos, "shots": final}
 json.dump(cfg, open("projeto_full.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
