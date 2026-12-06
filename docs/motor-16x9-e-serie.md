@@ -1,7 +1,7 @@
 # Motores fc-v4-16x9 e serie-sobrevivencia (04/12/2026)
 
 Os dois rodam **por fora** do `motor/motor_cinematico.py` (importam o motor como módulo). O motor dos Shorts não foi
-alterado: o teste de regressão por hash (`motor/teste_regressao.py`, projeto do Incêndio de Londres, 1.972 quadros)
+alterado (06/12: ganhou só o gancho opcional `"overlays"`, ver abaixo): o teste de regressão por hash (`motor/teste_regressao.py`, projeto do Incêndio de Londres, 1.972 quadros)
 deu os mesmos quadros antes e depois.
 
 ## fc-v4-16x9 (vídeos longos, 1920×1080)
@@ -23,6 +23,32 @@ python3 motor/motor_16x9.py projeto.json folha.jpg --folha        # folha de con
 - Capítulos: `"capitulos": [{"t": 0, "titulo": "..."}]` → cartela "CAPÍTULO N" e `saida.mp4.capitulos.txt` (00:00 Título).
 - Desempenho: `--partes N` renderiza N faixas de quadros em paralelo (padrão: nº de núcleos, máx. 4), junta sem
   recodificar e mixa o áudio uma vez; fundos carregados só para os planos da faixa (cache de 6). `"fps": 24` corta ~20%.
+
+## Celular/app animado e contador grande (06/12/2026)
+
+Módulo `motor/overlays.py`, usado pelos **dois** motores. Liga só no plano que tem `"overlays": [...]`; plano sem a chave
+sai idêntico (regressão por hash nos Shorts). Tudo desenhado por código, sem imagem de terceiros nem IA.
+
+```json
+"overlays": [
+  {"tipo": "celular", "tela": "saldo", "pos": "mao", "de": 0, "para": 3, "passo": 1, "nome": "Olá, Gui",
+   "extrato": [{"texto": "Pix recebido", "valor": "+R$ 1,00", "em": 1.4}]},
+  {"tipo": "celular", "tela": "notificacao", "pos": "centro",
+   "notificacoes": [{"app": "Meu Banco", "titulo": "Pix recebido", "texto": "Você recebeu R$ 1,00", "em": .4}]},
+  {"tipo": "celular", "tela": "chat", "pos": "canto", "contato": "Bené",
+   "mensagens": [{"de": "outro", "texto": "De onde saiu esse dinheiro??", "em": .5}, {"de": "eu", "texto": "Só cai.", "em": 1.6}]},
+  {"tipo": "contador", "de": 0, "para": 86400, "prefixo": "R$ ", "rotulo": "em 1 dia", "fundo": true, "y": 300}
+]
+```
+
+- Tempos (`em`, `conta_em`, `em` de cada notificação/mensagem/linha) contam do início do plano; `dur` faz sair em fade.
+- `pos`: `centro`, `canto`, `mao` (mão estilizada segurando, balança leve), `close` (tela ocupa o quadro); `x`, `y`,
+  `altura`, `inclina` ajustam. `cor` muda a cor do app/papel de parede; `hora` o relógio.
+- Valores em formato brasileiro (R$ 31.536.000); saldo que cai para baixo do inicial termina em vermelho; o contador
+  termina em amarelo com um "pulo". `passo` conta em degraus.
+- SFX automáticos: whoosh na entrada do celular, "ding" em cada notificação/mensagem/linha, pop quando a conta termina
+  (`"som": false` desliga).
+- Exemplo: `exemplos/2026-12-06-teste-celular-contador/` ("E se caísse R$ 1 por segundo", 23 s, voz sintética).
 
 ## serie-sobrevivencia
 

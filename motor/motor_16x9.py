@@ -20,6 +20,7 @@ com coordenadas do PROJETO em 1920x1080 (x 0-1920, y 0-1080). Diferencas:
 - "capitulos": [{"t": 0, "titulo": "..."}, ...] -> cartela "CAPITULO N" nos primeiros 3,2 s de cada um e o arquivo
   <saida>.capitulos.txt (00:00 Titulo) para a descricao do YouTube.
 - "fps": 30 (padrao) ou 24 (render ~20% mais rapido em videos muito longos).
+- "overlays": [...] por plano: tela de celular/app animada (saldo, notificacao, chat) e contador grande (motor/overlays.py).
 - "crf": 20 (padrao). Camera sem "de" comeca no centro [960, 540, 1.0]. "texto_tela".y padrao 860.
 Desempenho: fundos e props carregados so para os planos da faixa (cache dos 6 ultimos), N processos em paralelo.
 """
@@ -145,6 +146,7 @@ def preparar(cfg_path):
             if v["tipo"] == "tremor": eventos.append((sh["inicio"] + v.get("em", 0), "rumble"))
             if v["tipo"] in ("fogo", "onda", "desabamento") and v.get("som", True): eventos.append((sh["inicio"] + v.get("em", 0), v["tipo"]))
         for s_ in sh.get("sfx", []): eventos.append((sh["inicio"] + s_.get("em", 0), s_["nome"]))
+        if sh.get("overlays"): eventos += M.overlays().eventos(sh)
     return cfg, dur, leg, shots, eventos, audio, sem_audio
 
 
@@ -202,6 +204,7 @@ def quadro(cfg, leg, shots, t):
     if sh.get("texto_tela") and lt >= sh["texto_tela"].get("em", 0):
         tt = sh["texto_tela"]; f = M.fonte(tt.get("tam", 72)); d = ImageDraw.Draw(fr)
         d.text((W_ / 2, tt.get("y", 860)), tt["texto"], font=f, fill=(255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(20, 30, 60))
+    if sh.get("overlays"): M.overlays().desenhar(fr, sh, lt, M)
     for n, c in enumerate(caps, 1):
         if c["t"] <= t < c["t"] + c.get("dur", 3.2):
             im, x, y = cartela_capitulo(n, c["titulo"], (t - c["t"]) / c.get("dur", 3.2)); fr.alpha_composite(im, (x, y))

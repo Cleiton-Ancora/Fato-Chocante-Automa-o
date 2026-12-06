@@ -22,6 +22,8 @@ corte seco ("viagem" = zoom atravessando, "deslize" = pan lateral com borrao; au
 vira noite sozinho); atuacao (balanco, cabeca balanca ao falar, "pop" na troca de expressao/pose, inclinacao nos gestos);
 boneco integrado a luz da cena (tinta ambiente + luz de recorte); desfoque de fundo automatico pelo zoom; gestos de acao
 martela, serra, ergue, empurra_forte, corre; -14 LUFS. Opcoes em "v4_cfg". Auditoria: motor/auditoria_v4.py.
+Overlays (06/12/2026, opcional): "overlays": [...] no plano -> celular/app animado e contador grande (motor/overlays.py);
+plano sem a chave renderiza identico.
 Extensao por video: "extras": "extras.py" no projeto.json; o arquivo pode registrar
 CENARIOS[nome] = func(p) -> (Image RGBA 1620x2880, dyn ou None) e PROPS[nome] = func(p) -> Image RGBA.
 """
@@ -771,7 +773,8 @@ SFX = {"whoosh": "anoisesrc=d=0.35:c=pink:a=0.6,bandpass=f=1200:w=900,afade=t=in
        "rumble": "anoisesrc=d=2.5:c=brown:a=0.9,lowpass=f=90,afade=t=in:d=0.6,afade=t=out:st=1.5:d=1,volume=2",
        "fogo": "anoisesrc=d=2.5:c=pink:a=0.8,bandpass=f=700:w=600,tremolo=f=13:d=0.7,afade=t=in:d=0.3,afade=t=out:st=1.6:d=0.9,volume=1.6",  # V3
        "onda": "anoisesrc=d=2.8:c=pink:a=1,lowpass=f=650,afade=t=in:d=1.1,afade=t=out:st=1.8:d=1,volume=2.2",
-       "desabamento": "anoisesrc=d=2.4:c=brown:a=1,lowpass=f=260,tremolo=f=7:d=0.6,afade=t=out:st=0.6:d=1.8,volume=2.6"}
+       "desabamento": "anoisesrc=d=2.4:c=brown:a=1,lowpass=f=260,tremolo=f=7:d=0.6,afade=t=out:st=0.6:d=1.8,volume=2.6",
+       "ding": "sine=f=1320:d=0.28,afade=t=out:st=0.02:d=0.26,volume=0.8"}  # overlays (celular)
 
 def mixar(cfg, video, audio, eventos, saida):
     ins = ["-i", video, "-i", audio]; fil = [f"[1:a]loudnorm=I={cfg.get('lufs', -15)}:TP=-1.5:LRA=11,apad[v0]"]; mix = ["[v0]"]; n = 2
@@ -1062,6 +1065,15 @@ def carregar_extras(cfg):
         CENARIOS.update(getattr(mod, "CENARIOS", {})); PROPS.update(getattr(mod, "PROPS", {}))
         ANCORA = getattr(mod, "ANCORA", ANCORA)  # V3.1
 
+_OVL = None
+def overlays():
+    """modulo overlays.py (celular/contador), carregado so quando um plano tem "overlays" (06/12/2026)."""
+    global _OVL
+    if _OVL is None:
+        sp = importlib.util.spec_from_file_location("overlays", os.path.join(os.path.dirname(os.path.abspath(__file__)), "overlays.py"))
+        _OVL = importlib.util.module_from_spec(sp); sp.loader.exec_module(_OVL)
+    return _OVL
+
 ANCORA = None  # V3.1: func(cenario, ancora) -> {"x", "y", "escala"?} (extras_placas_3d.py registra)
 def resolver_ancoras(sh):
     """V3.1: posiciona/escala atores e props pela calibracao do fundo ("ancora"). Valores explicitos vencem."""
@@ -1148,6 +1160,7 @@ def main(cfg_path, saida):
             if v["tipo"] == "tremor": eventos.append((sh["inicio"] + v.get("em", 0), "rumble"))
             if v["tipo"] in ("fogo", "onda", "desabamento") and v.get("som", True): eventos.append((sh["inicio"] + v.get("em", 0), v["tipo"]))  # V3
         for s_ in sh.get("sfx", []): eventos.append((sh["inicio"] + s_.get("em", 0), s_["nome"]))
+        if sh.get("overlays"): eventos += overlays().eventos(sh)  # celular/contador (opcional nos Shorts)
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "_video.mp4"], stdin=subprocess.PIPE)
     n = int(dur * FPS) + 1
@@ -1172,6 +1185,7 @@ def main(cfg_path, saida):
         if sh.get("texto_tela") and lt >= sh["texto_tela"].get("em", 0):
             tt = sh["texto_tela"]; f = fonte(tt.get("tam", 64)); d = ImageDraw.Draw(fr)
             d.text((W / 2, tt.get("y", 1550)), tt["texto"], font=f, fill=(255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(20, 30, 60))
+        if sh.get("overlays"): overlays().desenhar(fr, sh, lt, sys.modules[__name__])
         b = next((x for x in leg if x["ini"] - .03 <= t < x["fim"]), None)
         if b and not sh.get("sem_legenda"):
             e = 1 + .08 * (1 - ease((t - b["ini"]) / .1, "out")); img = b["img"]
