@@ -179,4 +179,4 @@ Agora me diz uma coisa nos comentários.
 Você aceitaria um real por segundo pra sempre, com tudo isso que vem junto?
 Ou preferia dez milhões de reais de uma vez, agora, e nunca mais nenhum Pix?
 Escreve aí: segundo ou dez milhões.
-E se inscreve, porque toda semana tem um novo e se você por aqui.
+E se inscreve, porque toda semana tem um novo "e se" por aqui.
