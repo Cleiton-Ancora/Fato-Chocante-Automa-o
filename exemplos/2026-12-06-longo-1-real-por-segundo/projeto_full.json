@@ -272,32 +272,32 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "quarto",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "noite"
    },
    "camera": {
-    "de": [
-     960,
-     540,
-     1.0
-    ],
-    "para": [
-     960,
-     540,
-     1.1
-    ]
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.85
+    }
    },
    "atores": [
     {
      "chapeu": "cabelo",
      "roupa": [
-      120,
-      150,
-      200
+      175,
+      220,
+      170
      ],
      "detalhe": null,
      "seed": 5,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "dormindo",
      "pose": "normal"
     }
@@ -328,9 +328,9 @@
     {
      "chapeu": "cabelo",
      "roupa": [
-      120,
-      150,
-      200
+      175,
+      220,
+      170
      ],
      "detalhe": null,
      "seed": 5,
@@ -502,7 +502,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "quarto",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "noite"
    },
    "camera": {
@@ -521,13 +521,13 @@
     {
      "chapeu": "cabelo",
      "roupa": [
-      120,
-      150,
-      200
+      175,
+      220,
+      170
      ],
      "detalhe": null,
      "seed": 5,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "dormindo",
      "pose": "normal"
     }
@@ -558,8 +558,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -680,9 +680,9 @@
     {
      "chapeu": "cabelo",
      "roupa": [
-      120,
-      150,
-      200
+      175,
+      220,
+      170
      ],
      "detalhe": null,
      "seed": 5,
@@ -718,8 +718,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -841,32 +841,32 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "quarto",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
     "de": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.25
+     "zoom": 1.6
     },
     "para": {
      "ator": 0,
-     "parte": "busto",
-     "zoom": 1.45
+     "parte": "rosto",
+     "zoom": 1.85
     }
    },
    "atores": [
     {
      "chapeu": "cabelo",
      "roupa": [
-      120,
-      150,
-      200
+      175,
+      220,
+      170
      ],
      "detalhe": null,
      "seed": 5,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "chocado",
      "pose": "segura"
     }
@@ -932,9 +932,9 @@
     {
      "chapeu": "cabelo",
      "roupa": [
-      120,
-      150,
-      200
+      175,
+      220,
+      170
      ],
      "detalhe": null,
      "seed": 5,
@@ -985,7 +985,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "quarto",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
@@ -1004,13 +1004,13 @@
     {
      "chapeu": "cabelo",
      "roupa": [
-      120,
-      150,
-      200
+      175,
+      220,
+      170
      ],
      "detalhe": null,
      "seed": 5,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "pensando",
      "pose": "explica"
     }
@@ -1104,9 +1104,9 @@
     {
      "chapeu": "cabelo",
      "roupa": [
-      120,
-      150,
-      200
+      175,
+      220,
+      170
      ],
      "detalhe": null,
      "seed": 5,
@@ -1121,32 +1121,32 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "quarto",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
     "de": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.2
+     "zoom": 1.6
     },
     "para": {
      "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
+     "parte": "rosto",
+     "zoom": 1.85
     }
    },
    "atores": [
     {
      "chapeu": "cabelo",
      "roupa": [
-      120,
-      150,
-      200
+      175,
+      220,
+      170
      ],
      "detalhe": null,
      "seed": 5,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "chocado",
      "pose": "maos_rosto"
     }
@@ -1176,9 +1176,9 @@
     {
      "chapeu": "cabelo",
      "roupa": [
-      120,
-      150,
-      200
+      175,
+      220,
+      170
      ],
      "detalhe": null,
      "seed": 5,
@@ -1213,8 +1213,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -1250,8 +1250,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -1306,8 +1306,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -1360,8 +1360,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -1402,8 +1402,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -1500,8 +1500,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -1550,8 +1550,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -1604,8 +1604,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -1658,8 +1658,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -1946,8 +1946,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -2075,8 +2075,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -2119,8 +2119,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -2135,7 +2135,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "agencia",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "dia"
    },
    "transicao": "viagem",
@@ -2166,7 +2166,7 @@
      ],
      "detalhe": "gravata",
      "seed": 31,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "neutro",
      "pose": "segura",
      "fala": true
@@ -2178,20 +2178,20 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "agencia",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.6
-    },
-    "para": {
-     "ator": 0,
-     "parte": "rosto",
-     "zoom": 1.95
-    }
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
    },
    "atores": [
     {
@@ -2208,7 +2208,7 @@
      ],
      "detalhe": "gravata",
      "seed": 31,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "desconfiado",
      "pose": "explica",
      "fala": true
@@ -2352,8 +2352,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -2369,32 +2369,32 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "sala_mae",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "noite"
    },
    "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.2
-    },
-    "para": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
-    }
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
    },
    "atores": [
     {
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "triste",
      "pose": "segura",
      "fala": true
@@ -2406,7 +2406,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "agencia",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
@@ -2436,7 +2436,7 @@
      ],
      "detalhe": "gravata",
      "seed": 31,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "pensando",
      "pose": "cruzado"
     }
@@ -2586,8 +2586,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -2602,32 +2602,32 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "quarto",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.2
-    },
-    "para": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
-    }
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
    },
    "atores": [
     {
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "pensando",
      "pose": "segura"
     }
@@ -2786,8 +2786,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -2802,32 +2802,32 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "quarto",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.25
-    },
-    "para": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.45
-    }
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
    },
    "atores": [
     {
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "feliz",
      "pose": "segura",
      "fala": true
@@ -2881,48 +2881,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "sala_mae",
-    "angulo": "direita",
-    "hora": "dia"
-   },
-   "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.2
-    },
-    "para": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
-    }
-   },
-   "atores": [
-    {
-     "chapeu": "cabelo",
-     "cor_chapeu": [
-      150,
-      150,
-      155
-     ],
-     "roupa": [
-      170,
-      60,
-      110
-     ],
-     "detalhe": "avental",
-     "seed": 21,
-     "ancora": "direita:0",
-     "expr": "triste",
-     "pose": "segura"
-    }
-   ],
-   "inicio": 159.55
-  },
-  {
-   "cenario": {
-    "tipo": "placa3d",
-    "nome": "sala_mae",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
@@ -2934,7 +2893,7 @@
     "para": [
      960,
      540,
-     1.12
+     1.08
     ]
    },
    "atores": [
@@ -2952,7 +2911,48 @@
      ],
      "detalhe": "avental",
      "seed": 21,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 159.55
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "sala_mae",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.85
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      150,
+      150,
+      155
+     ],
+     "roupa": [
+      170,
+      60,
+      110
+     ],
+     "detalhe": "avental",
+     "seed": 21,
+     "ancora": "frente:0",
      "expr": "chocado",
      "pose": "maos_rosto"
     }
@@ -3082,8 +3082,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -3148,8 +3148,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -3164,19 +3164,19 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "quarto",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "noite"
    },
    "camera": {
     "de": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.2
+     "zoom": 1.6
     },
     "para": {
      "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
+     "parte": "rosto",
+     "zoom": 1.85
     }
    },
    "atores": [
@@ -3184,12 +3184,12 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "pensando",
      "pose": "cruzado"
     }
@@ -3347,8 +3347,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -3381,19 +3381,19 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "concessionaria",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
     "de": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.2
+     "zoom": 1.6
     },
     "para": {
      "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
+     "parte": "rosto",
+     "zoom": 1.85
     }
    },
    "atores": [
@@ -3401,12 +3401,12 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "feliz",
      "pose": "aponta"
     },
@@ -3424,7 +3424,7 @@
      ],
      "detalhe": "gravata",
      "seed": 51,
-     "ancora": "direita:1",
+     "ancora": "frente:1",
      "expr": "neutro",
      "pose": "segura"
     }
@@ -3435,20 +3435,20 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "concessionaria",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.25
-    },
-    "para": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.45
-    }
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
    },
    "atores": [
     {
@@ -3465,7 +3465,7 @@
      ],
      "detalhe": "gravata",
      "seed": 51,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "pensando",
      "pose": "segura"
     }
@@ -3491,19 +3491,19 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "concessionaria",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
     "de": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.25
+     "zoom": 1.6
     },
     "para": {
      "ator": 0,
-     "parte": "busto",
-     "zoom": 1.45
+     "parte": "rosto",
+     "zoom": 1.85
     }
    },
    "atores": [
@@ -3511,12 +3511,12 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "convencido",
      "pose": "cintura"
     }
@@ -3527,32 +3527,32 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "concessionaria",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.2
-    },
-    "para": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
-    }
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
    },
    "atores": [
     {
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "convencido",
      "pose": "cintura"
     }
@@ -3636,8 +3636,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -3652,32 +3652,32 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "quarto",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.2
-    },
-    "para": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
-    }
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
    },
    "atores": [
     {
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "pensando",
      "pose": "explica"
     }
@@ -3758,14 +3758,14 @@
     {
      "chapeu": "bone",
      "cor_chapeu": [
-      40,
-      140,
-      60
+      100,
+      60,
+      140
      ],
      "roupa": [
+      130,
       80,
-      150,
-      80
+      170
      ],
      "seed": 81,
      "ancora": "frente:0",
@@ -3798,14 +3798,14 @@
     {
      "chapeu": "bone",
      "cor_chapeu": [
-      40,
-      140,
-      60
+      100,
+      60,
+      140
      ],
      "roupa": [
+      130,
       80,
-      150,
-      80
+      170
      ],
      "seed": 81,
      "ancora": "direita:0",
@@ -4055,8 +4055,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -4071,32 +4071,32 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "quarto",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.6
-    },
-    "para": {
-     "ator": 0,
-     "parte": "rosto",
-     "zoom": 1.95
-    }
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
    },
    "atores": [
     {
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "convencido",
      "pose": "explica"
     }
@@ -4127,8 +4127,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -4278,19 +4278,19 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "concessionaria",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
     "de": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.25
+     "zoom": 1.6
     },
     "para": {
      "ator": 0,
-     "parte": "busto",
-     "zoom": 1.45
+     "parte": "rosto",
+     "zoom": 1.85
     }
    },
    "atores": [
@@ -4308,7 +4308,7 @@
      ],
      "detalhe": "gravata",
      "seed": 51,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "convencido",
      "pose": "cruzado"
     }
@@ -4373,7 +4373,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "concessionaria",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
@@ -4385,7 +4385,7 @@
     "para": {
      "ator": 0,
      "parte": "rosto",
-     "zoom": 1.95
+     "zoom": 1.85
     }
    },
    "atores": [
@@ -4403,7 +4403,7 @@
      ],
      "detalhe": "gravata",
      "seed": 51,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "sorriso_largo",
      "pose": "bracos_cima"
     }
@@ -4414,20 +4414,20 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "concessionaria",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.25
-    },
-    "para": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.45
-    }
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
    },
    "atores": [
     {
@@ -4439,7 +4439,7 @@
      ],
      "detalhe": null,
      "seed": 5,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "pensando",
      "pose": "cintura"
     }
@@ -4506,8 +4506,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -4522,19 +4522,19 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "quarto",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "noite"
    },
    "camera": {
     "de": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.2
+     "zoom": 1.6
     },
     "para": {
      "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
+     "parte": "rosto",
+     "zoom": 1.85
     }
    },
    "atores": [
@@ -4542,12 +4542,12 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "desconfiado",
      "pose": "segura"
     }
@@ -4648,8 +4648,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -4857,7 +4857,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "quarto",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
@@ -4877,12 +4877,12 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "pensando",
      "pose": "explica"
     }
@@ -4914,8 +4914,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -4932,19 +4932,19 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "apto_novo",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
     "de": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.2
+     "zoom": 1.6
     },
     "para": {
      "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
+     "parte": "rosto",
+     "zoom": 1.85
     }
    },
    "atores": [
@@ -4952,12 +4952,12 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "direita:2",
+     "ancora": "frente:2",
      "expr": "sorriso_largo",
      "pose": "normal"
     }
@@ -4995,7 +4995,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "apto_novo",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
@@ -5025,7 +5025,7 @@
      ],
      "detalhe": "gravata",
      "seed": 121,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "feliz",
      "pose": "explica",
      "fala": true
@@ -5034,12 +5034,12 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "direita:1",
+     "ancora": "frente:1",
      "expr": "neutro",
      "pose": "normal"
     }
@@ -5070,8 +5070,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -5106,9 +5106,9 @@
     {
      "chapeu": "cabelo",
      "roupa": [
-      120,
-      150,
-      200
+      175,
+      220,
+      170
      ],
      "detalhe": null,
      "seed": 5,
@@ -5123,32 +5123,32 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "apto_novo",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "noite"
    },
    "camera": {
     "de": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.2
+     "zoom": 1.6
     },
     "para": {
      "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
+     "parte": "rosto",
+     "zoom": 1.85
     }
    },
    "atores": [
     {
      "chapeu": "cabelo",
      "roupa": [
-      120,
-      150,
-      200
+      175,
+      220,
+      170
      ],
      "detalhe": null,
      "seed": 5,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "neutro",
      "pose": "normal"
     }
@@ -5159,32 +5159,32 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "apto_novo",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "noite"
    },
    "camera": {
     "de": [
      960,
      540,
-     1.1
+     1.0
     ],
     "para": [
      960,
      540,
-     1.3
+     1.08
     ]
    },
    "atores": [
     {
      "chapeu": "cabelo",
      "roupa": [
-      120,
-      150,
-      200
+      175,
+      220,
+      170
      ],
      "detalhe": null,
      "seed": 5,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "pensando",
      "pose": "cruzado"
     }
@@ -5251,9 +5251,9 @@
     {
      "chapeu": "cabelo",
      "roupa": [
-      120,
-      150,
-      200
+      175,
+      220,
+      170
      ],
      "detalhe": null,
      "seed": 5,
@@ -5276,32 +5276,32 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "apto_novo",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "noite"
    },
    "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.2
-    },
-    "para": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
-    }
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
    },
    "atores": [
     {
      "chapeu": "cabelo",
      "roupa": [
-      120,
-      150,
-      200
+      175,
+      220,
+      170
      ],
      "detalhe": null,
      "seed": 5,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "triste",
      "pose": "segura"
     }
@@ -5482,7 +5482,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "agencia",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
@@ -5512,7 +5512,7 @@
      ],
      "detalhe": "gravata",
      "seed": 31,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "desconfiado",
      "pose": "segura"
     }
@@ -5647,8 +5647,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -5963,7 +5963,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "agencia",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
@@ -5993,7 +5993,7 @@
      ],
      "detalhe": "gravata",
      "seed": 31,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "desconfiado",
      "pose": "cruzado"
     }
@@ -6348,8 +6348,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -6526,7 +6526,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "apto_novo",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "noite"
    },
    "camera": {
@@ -6546,12 +6546,12 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "triste",
      "pose": "cruzado"
     }
@@ -6582,8 +6582,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -6656,8 +6656,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -6716,8 +6716,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -6839,7 +6839,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "agencia",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
@@ -6869,7 +6869,7 @@
      ],
      "detalhe": "gravata",
      "seed": 31,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "convencido",
      "pose": "explica",
      "fala": true
@@ -6888,7 +6888,7 @@
      ],
      "detalhe": "avental",
      "seed": 44,
-     "ancora": "direita:1",
+     "ancora": "frente:1",
      "expr": "chocado",
      "pose": "normal"
     }
@@ -6899,19 +6899,19 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "agencia",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
     "de": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.2
+     "zoom": 1.6
     },
     "para": {
      "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
+     "parte": "rosto",
+     "zoom": 1.85
     }
    },
    "atores": [
@@ -6929,7 +6929,7 @@
      ],
      "detalhe": "gravata",
      "seed": 31,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "convencido",
      "pose": "explica",
      "fala": true
@@ -6948,7 +6948,7 @@
      ],
      "detalhe": "avental",
      "seed": 44,
-     "ancora": "esquerda:1",
+     "ancora": "frente:1",
      "expr": "chocado",
      "pose": "normal"
     }
@@ -7476,8 +7476,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -7492,32 +7492,32 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "apto_novo",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.2
-    },
-    "para": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
-    }
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
    },
    "atores": [
     {
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "triste",
      "pose": "mao_cabeca"
     }
@@ -7548,8 +7548,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -7564,32 +7564,32 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "apto_novo",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "noite"
    },
    "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.2
-    },
-    "para": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
-    }
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
    },
    "atores": [
     {
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "triste",
      "pose": "cruzado"
     }
@@ -7646,7 +7646,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "agencia",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
@@ -7676,7 +7676,7 @@
      ],
      "detalhe": "gravata",
      "seed": 91,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "convencido",
      "pose": "explica",
      "fala": true
@@ -7835,8 +7835,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -7930,20 +7930,20 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "sala_mae",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "noite"
    },
    "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.2
-    },
-    "para": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
-    }
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
    },
    "atores": [
     {
@@ -7960,7 +7960,7 @@
      ],
      "detalhe": "avental",
      "seed": 21,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "triste",
      "pose": "maos_rosto"
     }
@@ -7971,7 +7971,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "apto_novo",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "transicao": "viagem",
@@ -7996,7 +7996,7 @@
       40
      ],
      "seed": 12,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "feliz",
      "pose": "segura"
     }
@@ -8069,8 +8069,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -8117,8 +8117,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -8133,7 +8133,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "apto_novo",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "noite"
    },
    "camera": {
@@ -8145,7 +8145,7 @@
     "para": [
      960,
      540,
-     1.15
+     1.08
     ]
    },
    "atores": [
@@ -8157,7 +8157,7 @@
       40
      ],
      "seed": 12,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "rindo",
      "pose": "segura"
     },
@@ -8165,12 +8165,12 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "esquerda:1",
+     "ancora": "frente:1",
      "expr": "rindo",
      "pose": "segura"
     }
@@ -8213,8 +8213,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -8229,19 +8229,19 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "apto_novo",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "noite"
    },
    "camera": {
     "de": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.55
+     "zoom": 1.6
     },
     "para": {
      "ator": 0,
      "parte": "rosto",
-     "zoom": 1.8
+     "zoom": 1.85
     }
    },
    "atores": [
@@ -8253,7 +8253,7 @@
       40
      ],
      "seed": 12,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "rindo",
      "pose": "segura"
     },
@@ -8261,12 +8261,12 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "esquerda:1",
+     "ancora": "frente:1",
      "expr": "rindo",
      "pose": "segura"
     }
@@ -8381,7 +8381,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "agencia",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
@@ -8411,7 +8411,7 @@
      ],
      "detalhe": "gravata",
      "seed": 91,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "convencido",
      "pose": "dedo_riste",
      "fala": true
@@ -8504,8 +8504,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -8520,19 +8520,19 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "agencia",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
     "de": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.25
+     "zoom": 1.6
     },
     "para": {
      "ator": 0,
-     "parte": "busto",
-     "zoom": 1.45
+     "parte": "rosto",
+     "zoom": 1.85
     }
    },
    "atores": [
@@ -8550,7 +8550,7 @@
      ],
      "detalhe": "botoes",
      "seed": 101,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "pensando",
      "pose": "segura"
     }
@@ -8567,20 +8567,20 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "agencia",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.2
-    },
-    "para": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
-    }
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
    },
    "atores": [
     {
@@ -8597,7 +8597,7 @@
      ],
      "detalhe": "botoes",
      "seed": 101,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "pensando",
      "pose": "segura"
     }
@@ -8685,7 +8685,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "agencia",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
@@ -8715,7 +8715,7 @@
      ],
      "detalhe": "botoes",
      "seed": 101,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "chocado",
      "pose": "explica",
      "fala": true
@@ -8727,20 +8727,20 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "agencia",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.2
-    },
-    "para": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
-    }
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
    },
    "atores": [
     {
@@ -8757,7 +8757,7 @@
      ],
      "detalhe": "botoes",
      "seed": 101,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "chocado",
      "pose": "explica",
      "fala": true
@@ -8769,19 +8769,19 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "agencia",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
     "de": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.55
+     "zoom": 1.6
     },
     "para": {
      "ator": 0,
      "parte": "rosto",
-     "zoom": 1.8
+     "zoom": 1.85
     }
    },
    "atores": [
@@ -8799,7 +8799,7 @@
      ],
      "detalhe": "botoes",
      "seed": 101,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "chocado",
      "pose": "explica",
      "fala": true
@@ -9124,8 +9124,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -9140,32 +9140,32 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "apto_novo",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.2
-    },
-    "para": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
-    }
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
    },
    "atores": [
     {
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "neutro",
      "pose": "segura"
     }
@@ -9389,7 +9389,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "apto_novo",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "noite"
    },
    "camera": {
@@ -9409,12 +9409,12 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "triste",
      "pose": "mao_cabeca"
     }
@@ -9445,8 +9445,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -9461,19 +9461,19 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "apto_novo",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "noite"
    },
    "camera": {
     "de": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.2
+     "zoom": 1.6
     },
     "para": {
      "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
+     "parte": "rosto",
+     "zoom": 1.85
     }
    },
    "atores": [
@@ -9481,12 +9481,12 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "triste",
      "pose": "cruzado"
     }
@@ -9517,8 +9517,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -9571,8 +9571,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -9587,19 +9587,19 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "sala_mae",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
     "de": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.2
+     "zoom": 1.6
     },
     "para": {
      "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
+     "parte": "rosto",
+     "zoom": 1.85
     }
    },
    "atores": [
@@ -9617,7 +9617,7 @@
      ],
      "detalhe": "avental",
      "seed": 21,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "feliz",
      "pose": "normal"
     },
@@ -9625,12 +9625,12 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "direita:1",
+     "ancora": "frente:1",
      "expr": "feliz",
      "pose": "normal"
     }
@@ -9661,8 +9661,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -9769,8 +9769,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -9785,43 +9785,7 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "apto_novo",
-    "angulo": "direita",
-    "hora": "noite"
-   },
-   "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.2
-    },
-    "para": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
-    }
-   },
-   "atores": [
-    {
-     "chapeu": "cabelo",
-     "roupa": [
-      40,
-      110,
-      200
-     ],
-     "detalhe": "botoes",
-     "seed": 5,
-     "ancora": "direita:0",
-     "expr": "triste",
-     "pose": "normal"
-    }
-   ],
-   "inicio": 585.22
-  },
-  {
-   "cenario": {
-    "tipo": "placa3d",
-    "nome": "apto_novo",
-    "angulo": "esquerda",
+    "angulo": "frente",
     "hora": "noite"
    },
    "camera": {
@@ -9833,8 +9797,44 @@
     "para": [
      960,
      540,
-     1.15
+     1.08
     ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      165,
+      90
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 585.22
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.85
+    }
    },
    "atores": [
     {
@@ -9845,7 +9845,7 @@
       40
      ],
      "seed": 12,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "feliz",
      "pose": "normal"
     },
@@ -9863,7 +9863,7 @@
      ],
      "detalhe": "avental",
      "seed": 21,
-     "ancora": "esquerda:1",
+     "ancora": "frente:1",
      "expr": "feliz",
      "pose": "normal"
     }
@@ -10017,8 +10017,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -10053,8 +10053,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -10206,8 +10206,8 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
@@ -10222,19 +10222,19 @@
    "cenario": {
     "tipo": "placa3d",
     "nome": "quarto",
-    "angulo": "direita",
+    "angulo": "frente",
     "hora": "noite"
    },
    "camera": {
     "de": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.2
+     "zoom": 1.6
     },
     "para": {
      "ator": 0,
-     "parte": "busto",
-     "zoom": 1.35
+     "parte": "rosto",
+     "zoom": 1.85
     }
    },
    "atores": [
@@ -10242,12 +10242,12 @@
      "chapeu": "cabelo",
      "roupa": [
       40,
-      110,
-      200
+      165,
+      90
      ],
      "detalhe": "botoes",
      "seed": 5,
-     "ancora": "direita:0",
+     "ancora": "frente:0",
      "expr": "sorriso_largo",
      "pose": "acena"
     }

@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 FUNDO, AMARELO, BRANCO, PRETO = [16, 34, 96], (255, 214, 40), (255, 255, 255), (10, 10, 20)
-VC = {"chapeu": "cabelo", "roupa": [40, 110, 200], "detalhe": "botoes", "seed": 5}
+VC = {"chapeu": "cabelo", "roupa": [40, 165, 90], "detalhe": "botoes", "seed": 5}
 cfg = {"sem_audio": True, "duracao": 4, "roteiro": "capa", "legenda": "nenhuma", "extras": "../../motor/extras_placas_3d.py", "v4": True,
        "shots": [{"inicio": 0, "cenario": {"tipo": "cor", "cor": FUNDO}, "camera": {"de": [960, 540, 1.0], "para": [960, 540, 1.0]},
                   "atores": [dict(VC, x=1430, y=1060, escala=1.45, expr="chocado", pose="maos_rosto")],

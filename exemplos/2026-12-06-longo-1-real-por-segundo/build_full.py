@@ -32,8 +32,8 @@ def T(b, frase): return round(max(0, pal[achar(b, frase)]["start"] - .08), 2)
 
 
 # ---------------- elenco ----------------
-VC = {"chapeu": "cabelo", "roupa": [40, 110, 200], "detalhe": "botoes", "seed": 5}          # voce
-VCP = dict(VC, roupa=[120, 150, 200], detalhe=None)                                           # voce de pijama
+VC = {"chapeu": "cabelo", "roupa": [40, 165, 90], "detalhe": "botoes", "seed": 5}           # voce (verde: o azul sumia nos fundos azuis)
+VCP = dict(VC, roupa=[175, 220, 170], detalhe=None)                                           # voce de pijama
 BENE = {"chapeu": "bone", "roupa": [230, 120, 40], "seed": 12}
 MAE = {"chapeu": "cabelo", "cor_chapeu": [150, 150, 155], "roupa": [170, 60, 110], "detalhe": "avental", "seed": 21}
 GER = {"chapeu": "cabelo", "cor_chapeu": [60, 45, 35], "roupa": [55, 55, 70], "detalhe": "gravata", "seed": 31}
@@ -41,7 +41,7 @@ CAIXA = {"chapeu": "cabelo", "cor_chapeu": [120, 60, 30], "roupa": [190, 50, 40]
 VEND = {"chapeu": "cabelo", "cor_chapeu": [30, 30, 30], "roupa": [30, 30, 40], "detalhe": "gravata", "seed": 51}
 TERNO = {"chapeu": "coco", "roupa": [30, 32, 40], "detalhe": "gravata", "seed": 61}
 REP = {"chapeu": "cabelo", "cor_chapeu": [200, 160, 60], "roupa": [200, 40, 60], "seed": 71}
-PRIMO = {"chapeu": "bone", "cor_chapeu": [40, 140, 60], "roupa": [80, 150, 80], "seed": 81}
+PRIMO = {"chapeu": "bone", "cor_chapeu": [100, 60, 140], "roupa": [130, 80, 170], "seed": 81}
 ADV = {"chapeu": "cabelo", "cor_chapeu": [90, 90, 95], "roupa": [50, 50, 80], "detalhe": "gravata", "seed": 91}
 PERITO = {"chapeu": "cabelo", "cor_chapeu": [40, 40, 40], "roupa": [235, 235, 235], "detalhe": "botoes", "seed": 101}
 JUIZ = {"chapeu": "cabelo", "cor_chapeu": [200, 200, 200], "roupa": [20, 20, 25], "seed": 111}
@@ -429,6 +429,30 @@ caps = [(2, "Sessenta", "O primeiro minuto"), (4, "Fim do primeiro", "Dia 1"), (
         (15, "O dinheiro resolveu", "Desfecho")]
 _cursor.clear()
 capitulos = [{"t": T(b, a), "titulo": tit} for b, a, tit in caps]   # sem cartela no gancho; "00:00 Introducao" entra na descricao
+# 06/12/2026 (pedido do usuario): nos angulos laterais destes cenarios o fundo e so parede (sem cama, carros, mesa) e o
+# personagem "se perde". Planos com personagem nesses angulos passam para "frente"; se o plano anterior ja e o mesmo
+# lugar/angulo, o enquadramento alterna (aberto x rosto) para nao virar corte pulado.
+FRACOS = {"quarto": ("direita", "esquerda"), "concessionaria": ("direita", "esquerda"), "agencia": ("direita", "esquerda"),
+          "apto_novo": ("direita", "esquerda"), "sala_mae": ("direita",)}
+
+
+def _zoom(c):
+    d = (c or {}).get("para") or (c or {}).get("de") or [0, 0, 1]
+    return d.get("zoom", 1) if isinstance(d, dict) else (d[2] if len(d) > 2 else 1)
+
+
+for i, s in enumerate(final):
+    cen = s.get("cenario", {})
+    if not (s.get("atores") and cen.get("tipo") == "placa3d" and cen.get("angulo") in FRACOS.get(cen.get("nome"), ())):
+        continue
+    a0 = cen["angulo"]; s["cenario"] = dict(cen, angulo="frente")
+    for at in s["atores"]:
+        for kk in ("ancora", "para_ancora"):
+            if isinstance(at.get(kk), str): at[kk] = at[kk].replace(a0 + ":", "frente:")
+    ant = final[i - 1] if i else {}
+    if ant.get("cenario", {}).get("nome") == cen.get("nome") and ant.get("cenario", {}).get("angulo") == "frente":
+        s["camera"] = push(1.0, 1.08) if _zoom(ant.get("camera")) >= 1.4 else rosto(0, 1.6, 1.85)
+
 cfg = {"audio": "voz.wav", "palavras": "voz_palavras.json", "extras": "../../motor/extras_placas_3d.py", "volume_sfx": .22, "v4": True,
        "duracao": round(DUR, 2), "capitulos": capitulos, "shots": final}
 json.dump(cfg, open("projeto_full.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
