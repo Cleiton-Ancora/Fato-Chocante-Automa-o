@@ -23,6 +23,7 @@ FUNDOS_DIR = os.environ.get("FUNDOS_DIR", "fundos")
 OBJETOS_DIR = os.environ.get("OBJETOS_DIR", os.path.join(os.path.dirname(os.path.abspath(FUNDOS_DIR)), "objetos"))
 PLACAS_DIR = os.environ.get("PLACAS_DIR", "/mnt/user-data/uploads/Downloads/piloto3d/placas")
 EXTRAS_BASE = os.environ.get("EXTRAS_BASE", "extras.py")
+SUFIXO = os.environ.get("FUNDOS_SUFIXO", "")   # "_16x9": motor_16x9.py (fundos 2880x1620 + calibracao_16x9.json); vazio = Shorts
 CENARIOS, PROPS = {}, {}
 # Biblioteca 2D (02/12/2026): cenarios/props 2D de videos anteriores, reaproveitaveis sem reescrever codigo.
 # motor/biblioteca_2d/<colecao>.py -> "tipo": "<colecao>.<nome>" (ex.: "para_raios.torre"). Catalogo: biblioteca_2d/CATALOGO.md.
@@ -42,14 +43,15 @@ if os.path.exists(EXTRAS_BASE):
     CENARIOS.update(getattr(_m, "CENARIOS", {})); PROPS.update(getattr(_m, "PROPS", {}))
 
 def _achar(nome, angulo, hora):
-    base = f"{nome}_{angulo}_{hora}"
+    base = f"{nome}_{angulo}_{hora}{SUFIXO}"
     for d in (f"{FUNDOS_DIR}/{nome}", FUNDOS_DIR, PLACAS_DIR):
         for ext in (".jpg", ".png"):
             if os.path.exists(f"{d}/{base}{ext}"): return f"{d}/{base}{ext}"
-    raise FileNotFoundError(f"fundo {base} nao encontrado em {FUNDOS_DIR}/{nome} nem {PLACAS_DIR}")
+    dica = f" (gerar com blender/rodar_16x9.sh <pasta_temp> {nome})" if SUFIXO else ""
+    raise FileNotFoundError(f"fundo {base} nao encontrado em {FUNDOS_DIR}/{nome} nem {PLACAS_DIR}{dica}")
 
 def calibracao(nome, angulo="frente"):
-    for p in (f"{FUNDOS_DIR}/{nome}/calibracao.json", f"{PLACAS_DIR}/{nome}_calibracao.json"):
+    for p in (f"{FUNDOS_DIR}/{nome}/calibracao{SUFIXO}.json", f"{PLACAS_DIR}/{nome}_calibracao{SUFIXO}.json"):
         if os.path.exists(p): return json.load(open(p))[angulo]
     return []
 

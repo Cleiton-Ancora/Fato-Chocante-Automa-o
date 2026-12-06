@@ -1,0 +1,313 @@
+{
+ "formato": "9:16",
+ "audio": "voz.wav",
+ "palavras": "palavras.json",
+ "extras": "extras_placas_3d.py",
+ "v4": true,
+ "volume_sfx": 0.25,
+ "serie": {
+  "nome": "Sobrevivendo 100 dias",
+  "formato_episodio": "Dia {n}: <acontecimento>",
+  "episodio": 7,
+  "total": 100,
+  "acontecimento": "A tempestade",
+  "gancho": "Amanhã: a água acaba",
+  "elenco": [
+   {
+    "nome": "Zé Palito",
+    "papel": "protagonista",
+    "aparencia": {
+     "chapeu": "bone",
+     "cor_chapeu": [
+      200,
+      40,
+      40
+     ],
+     "roupa": [
+      40,
+      62,
+      125
+     ],
+     "detalhe": "cinto",
+     "seed": 7
+    }
+   },
+   {
+    "nome": "Dona Neca",
+    "papel": "parceira",
+    "aparencia": {
+     "chapeu": "bandana",
+     "cor_chapeu": [
+      240,
+      200,
+      60
+     ],
+     "roupa": [
+      150,
+      60,
+      110
+     ],
+     "seed": 21
+    }
+   }
+  ],
+  "evolucao": [
+   {
+    "dias": [
+     1,
+     5
+    ],
+    "cenario": {
+     "tipo": "placa3d",
+     "nome": "fazenda",
+     "hora": "dia"
+    },
+    "look": "dia"
+   },
+   {
+    "dias": [
+     6,
+     100
+    ],
+    "cenario": {
+     "tipo": "placa3d",
+     "nome": "fazenda",
+     "hora": "dia"
+    },
+    "look": "entardecer"
+   }
+  ],
+  "props_do_dia": [
+   {
+    "desde": 5,
+    "angulo": "frente",
+    "prop": {
+     "tipo": "objeto3d",
+     "nome": "barril",
+     "vista": "frente",
+     "x": 860,
+     "y": 1700,
+     "largura": 260
+    }
+   }
+  ]
+ },
+ "shots": [
+  {
+   "id": "S1",
+   "inicio": 0,
+   "cenario": {
+    "do_dia": true,
+    "angulo": "frente"
+   },
+   "entrada": "snap",
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "corpo",
+     "zoom": 1.3
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.7
+    }
+   },
+   "atores": [
+    {
+     "personagem": "Zé Palito",
+     "ancora": "frente:0",
+     "expr": "assustado",
+     "pose": "mao_cabeca",
+     "fala": true
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "inicio": 4.39,
+   "cenario": {
+    "do_dia": true,
+    "angulo": "direita"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.8
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 2.4
+    }
+   },
+   "atores": [
+    {
+     "personagem": "Dona Neca",
+     "ancora": "direita:0",
+     "expr": "convencido",
+     "pose": "cruzado",
+     "fala": true,
+     "roupa": [
+      0,
+      200,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "inicio": 6.42,
+   "cenario": {
+    "do_dia": true,
+    "angulo": "frente"
+   },
+   "camera": {
+    "de": [
+     540,
+     960,
+     1.0
+    ],
+    "para": [
+     540,
+     980,
+     1.15
+    ]
+   },
+   "atores": [
+    {
+     "personagem": "Zé Palito",
+     "ancora": "frente:0",
+     "expr": "chocado",
+     "pose": "bracos_cima"
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "tremor",
+     "em": 0.3,
+     "forca": 16,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "inicio": 9.71,
+   "cenario": {
+    "do_dia": true,
+    "angulo": "esquerda"
+   },
+   "look": "tempestade",
+   "camera": {
+    "de": [
+     540,
+     900,
+     1.0
+    ],
+    "para": [
+     540,
+     900,
+     1.12
+    ]
+   },
+   "vfx": [
+    {
+     "tipo": "chuva"
+    }
+   ],
+   "atores": [
+    {
+     "personagem": "Zé Palito",
+     "ancora": "esquerda:0",
+     "expr": "assustado",
+     "pose": "maos_rosto"
+    },
+    {
+     "personagem": "Dona Neca",
+     "ancora": "esquerda:1",
+     "expr": "assustado",
+     "pose": "bracos_cima"
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "inicio": 13.42,
+   "cenario": {
+    "do_dia": true,
+    "angulo": "frente"
+   },
+   "look": "tempestade",
+   "vfx": [
+    {
+     "tipo": "chuva"
+    }
+   ],
+   "camera": {
+    "de": [
+     540,
+     960,
+     1.0
+    ],
+    "para": [
+     600,
+     960,
+     1.15
+    ]
+   },
+   "atores": [
+    {
+     "personagem": "Zé Palito",
+     "ancora": "frente:1",
+     "para_ancora": "frente:0",
+     "pose": "corre",
+     "expr": "bravo",
+     "dur_mov": 2
+    },
+    {
+     "personagem": "Dona Neca",
+     "ancora": "frente:2",
+     "pose": "corre",
+     "expr": "assustado"
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "inicio": 15.9,
+   "cenario": {
+    "do_dia": true,
+    "angulo": "frente"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 2.2
+    }
+   },
+   "atores": [
+    {
+     "personagem": "Zé Palito",
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "normal"
+    },
+    {
+     "personagem": "Dona Neca",
+     "ancora": "frente:1",
+     "expr": "triste",
+     "pose": "normal"
+    }
+   ]
+  }
+ ]
+}

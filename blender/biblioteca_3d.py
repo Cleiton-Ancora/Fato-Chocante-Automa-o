@@ -14,7 +14,9 @@ import bpy, bmesh, math, os, json, random
 from math import radians, sin, cos, sqrt, pi
 from mathutils import Vector
 
-WW, WH = 1620, 2880
+FORMATO = os.environ.get("PLACA_FORMATO", "9x16")   # 16x9: fundos horizontais 2880x1620 para o motor fc-v4-16x9 (04/12/2026)
+WW, WH = (2880, 1620) if FORMATO == "16x9" else (1620, 2880)
+SUF = "_16x9" if FORMATO == "16x9" else ""          # arquivo <nome>_<angulo>_<hora>_16x9.png + calibracao_16x9.json
 ESC = float(os.environ.get("PLACA_ESC", "1"))
 AMOSTRAS = int(os.environ.get("PLACA_AMOSTRAS", "8"))
 NOITE_MUL = (0.13, 0.16, 0.38)      # azul escuro da noite (multiplica a rampa)
@@ -640,7 +642,7 @@ def render_placas(nome, construir, angulos=None, pontos_cal=None, pasta="placas"
     cam = bpy.data.objects.new("placa", cd); link(cam); sc.camera = cam
     alvo = bpy.data.objects.new("placa_alvo", None); link(alvo)
     c = cam.constraints.new("TRACK_TO"); c.target = alvo; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
-    arq = os.path.join(saida, "calibracao.json")
+    arq = os.path.join(saida, f"calibracao{SUF}.json")
     calib = json.load(open(arq)) if os.path.exists(arq) else {}   # varias execucoes (1 angulo cada) somam no mesmo arquivo
     calib.update({"cenario": nome, "tamanho": [WW, WH], "altura_boneco_m": 1.92, "objetos": contar_objetos()})
     for ang in (so_angulos or angulos):
@@ -652,7 +654,7 @@ def render_placas(nome, construir, angulos=None, pontos_cal=None, pasta="placas"
             pts.append({"mundo": [x, y], "pe": [round(p0.x * WW, 1), round((1 - p0.y) * WH, 1)], "topo": [round(p1.x * WW, 1), round((1 - p1.y) * WH, 1)]})
         calib[ang] = pts
         for h in horas:
-            set_hora(h); sc.render.filepath = os.path.join(saida, f"{nome}_{ang}_{h}.png")
+            set_hora(h); sc.render.filepath = os.path.join(saida, f"{nome}_{ang}_{h}{SUF}.png")
             bpy.ops.render.render(write_still=True)
     json.dump(calib, open(arq, "w"), indent=1, ensure_ascii=False)
     print(f"PLACAS OK {nome} objetos={calib['objetos']}")
