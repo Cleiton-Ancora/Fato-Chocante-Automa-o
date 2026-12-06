@@ -109,7 +109,7 @@ D = [
                      "atores": [A(VCP, "frente:1", "chocado", "segura", expr_em=[[0, "neutro"], [1.2, "chocado"]])],
                      "overlays": [cel_saldo(0, 25200, x=1350, conta_dur=2.6, nome="Bom dia, Gui")]}),
     (1, "vinte e cinco mil", {"cenario": C("quarto", "frente", "dia"), "desfoque_fundo": 8, "transicao": "flash", "camera": push(1.15, 1.25),
-                              "overlays": [cont(25200, 25204, "Saldo às 7h", passo=1, casas=2, conta_dur=3.0)], "vfx": [{"tipo": "linhas", "modo": "impacto", "em": 0}]}),
+                              "overlays": [cont(25200, 25204, "Saldo às 7h", passo=1, casas=2, conta_dur=3.0)], "vfx": [{"tipo": "linhas", "estilo": "impacto", "em": 0, "x": 960, "y": 540}]}),
     (1, "A regra é simples", {"cenario": COR((30, 20, 70)), "camera": push(1.0, 1.06), "texto_tela": tt("R$ 1 A CADA SEGUNDO", 470, 110)}),
     (1, "Pra sempre", {"cenario": COR((60, 25, 110)), "camera": push(1.0, 1.08), "texto_tela": tt("PRA SEMPRE", 470, 130)}),
     (1, "Dormindo", {"cenario": C("quarto", "esquerda", "noite"), "camera": push(1.0, 1.12), "atores": [A(VCP, "esquerda:0", "dormindo")]}),
@@ -270,7 +270,7 @@ D = [
                                 "overlays": [cel_notif([dict(PIX, em=k * .15) for k in range(14)], pos="centro", hora="23:59")]}),
     (9, "Para qualquer", {"cenario": C("agencia", "esquerda", "dia"), "camera": push(1.05, 1.2), "atores": [A(GER, "esquerda:0", "desconfiado", "cruzado")]}),
     (9, "Parece lavagem", {"cenario": COR((110, 15, 20)), "camera": push(1.0, 1.15), "transicao": "flash", "texto_tela": tt("LAVAGEM DE DINHEIRO?", 470, 110),
-                           "vfx": [{"tipo": "linhas", "modo": "impacto", "em": 0}]}),
+                           "vfx": [{"tipo": "linhas", "estilo": "impacto", "em": 0, "x": 960, "y": 540}]}),
 
     # ===== BLOCO 10: VIRADA cap. 9 dia 90 =====
     (10, "Noventa dias", {"cenario": COR((20, 15, 50)), "camera": push(1.0, 1.1), "texto_tela": tt("DIA 90", 150, 90), "overlays": [cont(2592000, 7776000, "dia 90", conta_dur=2.0)]}),
