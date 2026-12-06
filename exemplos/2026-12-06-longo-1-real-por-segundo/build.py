@@ -1,9 +1,10 @@
 """Longo "E se voce ganhasse R$ 1 a cada SEGUNDO?" (lote-mxbhw00r-01) - planos da abertura (previa de 10 s, 06/12/2026).
 Voz da previa: bloco 1 ja gerado (ElevenLabs, so para a previa; no final a voz sai do Voice Studio do PC).
-python3 build.py  ->  FUNDOS_DIR=../../fundos python3 ../../motor/motor_16x9.py projeto.json previa.mp4 --ate 10"""
-import json
-pal = json.load(open("voz_palavras.json", encoding="utf-8"))
-T = lambda i: round(max(0, pal[i]["start"] - .08), 2)  # noqa: E731  inicio do plano = palavra i
+python3 build.py [vs]  ->  FUNDOS_DIR=../../fundos python3 ../../motor/motor_16x9.py projeto.json previa.mp4 --ate 10"""
+import json, sys
+VS = sys.argv[1:] == ["vs"]; SUF = "_vs" if VS else ""
+pal = json.load(open(f"voz{SUF}_palavras.json", encoding="utf-8"))
+T = lambda i: round(max(0, pal[i]["start"] - .08), 2) if i < len(pal) else 999  # noqa: E731  inicio do plano = palavra i (999 = voz curta nao chega)
 QN = {"tipo": "placa3d", "nome": "quarto", "hora": "noite"}
 PIX = {"app": "Meu Banco", "titulo": "Pix recebido", "texto": "Você recebeu R$ 1,00"}
 shots = [
@@ -34,7 +35,8 @@ shots = [
      "overlays": [{"tipo": "contador", "de": 3, "para": 6, "passo": 1, "prefixo": "R$ ", "casas": 2, "rotulo": "00:00:06", "fundo": True,
                    "em": .1, "conta_dur": 2.2}]},
 ]
-cfg = {"audio": "voz.wav", "palavras": "voz_palavras.json", "extras": "../../motor/extras_placas_3d.py", "volume_sfx": .25, "v4": True,
-       "duracao": round(pal[39]["end"] + .5, 2), "shots": shots}
-json.dump(cfg, open("projeto.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+shots = [s for s in shots if s["inicio"] < pal[-1]["start"]]   # voz curta (teste): so os planos que ela cobre
+cfg = {"audio": f"voz{SUF}.wav", "palavras": f"voz{SUF}_palavras.json", "extras": "../../motor/extras_placas_3d.py", "volume_sfx": .25, "v4": True,
+       "duracao": round(pal[min(39, len(pal) - 1)]["end"] + .5, 2), "shots": shots}
+json.dump(cfg, open(f"projeto{SUF}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("projeto.json", len(shots), "planos", [s["inicio"] for s in shots])
