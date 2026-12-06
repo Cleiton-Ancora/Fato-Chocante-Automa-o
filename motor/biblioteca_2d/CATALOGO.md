@@ -8,6 +8,27 @@ Os cenários e props 2D dos vídeos anteriores podem ser reaproveitados sem rees
 - Ao fim do dia, copie o `extras.py` novo para `motor/biblioteca_2d/<colecao>.py`, sem alterar o código, e acrescente as linhas da nova coleção aqui.
 - Mundo 1620×2880. A hora e o céu saem do parâmetro `ceu`/`luz`. Confira na folha de planos.
 
+## grisu (06/12/2026 – o mineiro que queimava o grisu de propósito, minas de carvão)
+Efeitos e objetos POR CIMA de fundos 3D (o lugar continua sendo o fundo 3D do catálogo; não é cenário 2D).
+| tipo | parâmetros | o que é |
+|---|---|---|
+| grisu.mina | nome (mina ou outro fundo), angulo, hora, gas h ou [[t, h]], gas_y, gas_x, vara [x0, y0, x1, y1], vara_mov, fogo {t, x, y, h, some}, puff {t, x ("vara" = ponta da vara), y, tam}, bolhas {x, y, taxa}, deitado {x, y, s, ator, expr_em, mov, ang, vara_ang, vara_len, vara} | fundo 3D + faixa de gás no teto, vara com vela acesa, estouro pequeno, rio de fogo correndo pelo teto, bolhas de gás e **boneco deitado de barriga** (boneco do motor girado ~86°, desenhado no dyn; registra a cabeça para a legenda desviar) |
+| grisu.quadro | nome (sala_aula), close_mesa, hora, modo rocha/sobe/teto/dia/noite, t0, rotulo, rotulo_t | lousinha de giz: veio de carvão soltando gás, galeria em corte com o gás subindo e grudando no teto, mineiros indo e vindo (dia), lua e faixa engrossando (noite) |
+| grisu.jarro | nome (laboratorio), close_mesa, hora, chama [[t, 0..1]], rotulo | redoma de vidro com etiqueta (GRISU), gás tremulando e chaminha na boca |
+| prop grisu.saco / grisu.vela | w, elev / elev | saco de estopa encharcado pingando / vela acesa (elev = espaço transparente embaixo, para ficar na altura das mãos) |
+
+Dica: boneco deitado no motor (`inclina_corpo` ~90) sai cortado (o giro não expande a imagem); use `deitado` do grisu.mina.
+
+## bessemer (05/12/2026 – conversor de Bessemer, ar frio no ferro derretido)
+Efeitos e objetos POR CIMA de fundos 3D (o lugar continua sendo o fundo 3D do catálogo; não é cenário 2D).
+| tipo | parâmetros | o que é |
+|---|---|---|
+| bessemer.fx | nome, angulo, hora, conv {x, y, h, esp}, taxa [[t, faíscas/s]], chama [[t, 0..1]], erupcao t0, jatos [{x, y, taxa, t0, vel, larg}], forno {x, y, h}, barra [x0, y0, x1, y1] | fundo 3D + conversor de chapa rebitada (cano de ar e volante), faíscas balísticas, chama branca, erupção com ferro em brasa e clarões; "jatos" = faíscas saindo de qualquer ponto (telhado, chaminé); forno de pudlagem com barra |
+| bessemer.lousa | nome (sala_aula), angulo close_mesa, hora, modo corte/esfria/carbono/queima/calor/vento, t0 | lousinha de giz em pé sobre a mesa do close: conversor em corte com bolhas de ar, metal esfriando, carbono queimando, termômetro subindo |
+| bessemer.casca | nome (fabrica), close_mesa, modo vento/casca, t0 | pedaços de ferro no caminho do vento; casca brilhante de aço |
+| bessemer.trilho | nome (estacao_trem), close_chao, racha [t0, t1] | trilho de ferro gasto rachando |
+| prop bessemer.forno / bessemer.barra | h / comp, ang | forno de pudlagem de tijolo com porta em brasa / barra de ferro |
+
 ## londres (04/12/2026 – Grande Incêndio de Londres, 1666)
 | tipo | parâmetros | o que é |
 |---|---|---|
