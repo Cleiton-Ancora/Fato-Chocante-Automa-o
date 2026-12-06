@@ -8,6 +8,7 @@ Nao altera o motor dos Shorts: importa motor_cinematico.py como modulo e troca, 
 Uso:
   python3 motor/motor_16x9.py projeto.json saida.mp4 [--partes N]
   python3 motor/motor_16x9.py projeto.json folha.jpg --folha [passo_s]   (folha de contato, sem video)
+  python3 motor/motor_16x9.py projeto.json previa.mp4 --ate 10            (previa: so os primeiros 10 s, com audio)
   --partes N (padrao: nucleos da maquina, max 4): divide o video em N faixas de quadros renderizadas em paralelo,
   junta sem recodificar e mixa o audio uma vez so (mesma mixagem/loudness do fc-v4, -14 LUFS com "v4": true).
 
@@ -253,10 +254,12 @@ def main():
     ap.add_argument("--partes", type=int, default=min(4, os.cpu_count() or 1))
     ap.add_argument("--faixa", help="interno: a:b (quadros) -> so o video desta faixa")
     ap.add_argument("--folha", type=float, nargs="?", const=0, help="so a folha de contato (saida .jpg); valor = passo em s")
+    ap.add_argument("--ate", type=float, help="previa: renderiza so de 0 ate N segundos (com audio), para aprovar antes do video inteiro")
     a = ap.parse_args(); saida = os.path.abspath(a.saida); proj = os.path.abspath(a.projeto)
     if a.folha is not None: return folha(proj, saida, a.folha or None)
     cfg, dur, leg, shots, eventos, audio, sem_audio = preparar(proj)
     n = int(dur * M.FPS) + 1
+    if a.ate: n = min(n, int(a.ate * M.FPS) + 1)
     if a.faixa:
         i, j = map(int, a.faixa.split(":")); render_faixa(cfg, dur, leg, shots, i, j, saida); return
     t0 = time.time(); partes = max(1, min(a.partes, n // (M.FPS * 5) or 1))
@@ -275,8 +278,8 @@ def main():
     for p in pedacos + [lista]: os.remove(p)
     if sem_audio: os.replace(video, saida)
     else: M.mixar(cfg, video, audio, eventos, saida); os.remove(video)
-    if cfg.get("capitulos"): escrever_capitulos(cfg["capitulos"], saida)
-    print(f"OK {saida} {dur:.1f}s de video em {time.time() - t0:.0f}s ({partes} partes)")
+    if cfg.get("capitulos") and not a.ate: escrever_capitulos(cfg["capitulos"], saida)
+    print(f"OK {saida} {(n - 1) / M.FPS:.1f}s de video em {time.time() - t0:.0f}s ({partes} partes)")
 
 
 if __name__ == "__main__":
