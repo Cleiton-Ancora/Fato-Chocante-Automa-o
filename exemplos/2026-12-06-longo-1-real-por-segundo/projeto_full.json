@@ -1,0 +1,10258 @@
+{
+ "audio": "voz.wav",
+ "palavras": "voz_palavras.json",
+ "extras": "../../motor/extras_placas_3d.py",
+ "volume_sfx": 0.22,
+ "v4": true,
+ "duracao": 619.71,
+ "capitulos": [
+  {
+   "t": 39.72,
+   "titulo": "O primeiro minuto"
+  },
+  {
+   "t": 97.3,
+   "titulo": "Dia 1"
+  },
+  {
+   "t": 176.87,
+   "titulo": "Dia 7"
+  },
+  {
+   "t": 264.07,
+   "titulo": "Dia 30"
+  },
+  {
+   "t": 320.54,
+   "titulo": "O fato real"
+  },
+  {
+   "t": 363.99,
+   "titulo": "Dia 90: a campainha"
+  },
+  {
+   "t": 447.27,
+   "titulo": "Dia 180"
+  },
+  {
+   "t": 537.37,
+   "titulo": "Dia 365"
+  },
+  {
+   "t": 570.88,
+   "titulo": "Desfecho"
+  }
+ ],
+ "shots": [
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "entrada": "snap",
+   "camera": {
+    "de": [
+     960,
+     560,
+     1.0
+    ],
+    "para": [
+     960,
+     600,
+     1.14
+    ]
+   },
+   "inicio": 0
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "cama",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     960,
+     560,
+     1.05
+    ],
+    "para": [
+     980,
+     620,
+     1.3
+    ]
+   },
+   "vfx": [
+    {
+     "tipo": "tremor",
+     "forca": 6,
+     "em": 0.5,
+     "dur": 0.6
+    }
+   ],
+   "inicio": 1.31
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "cama",
+    "hora": "noite"
+   },
+   "desfoque_fundo": 8,
+   "transicao": "flash",
+   "camera": {
+    "de": [
+     980,
+     620,
+     1.3
+    ],
+    "para": [
+     980,
+     620,
+     1.36
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "close",
+     "hora": "00:00",
+     "notificacoes": [
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.15
+      }
+     ],
+     "data": "domingo, 7 de dezembro"
+    }
+   ],
+   "inicio": 3.21
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "desfoque_fundo": 6,
+   "camera": {
+    "de": [
+     960,
+     560,
+     1.08
+    ],
+    "para": [
+     960,
+     560,
+     1.16
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "centro",
+     "hora": "00:00",
+     "notificacoes": [
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Remetente",
+       "texto": "*** desconhecido ***",
+       "em": 0.9
+      }
+     ],
+     "data": "domingo, 7 de dezembro"
+    }
+   ],
+   "inicio": 5.14
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "cama",
+    "hora": "noite"
+   },
+   "desfoque_fundo": 6,
+   "transicao": "flash",
+   "camera": {
+    "de": [
+     980,
+     600,
+     1.2
+    ],
+    "para": [
+     980,
+     620,
+     1.3
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "close",
+     "hora": "00:00",
+     "notificacoes": [
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.25
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 2.75
+      }
+     ],
+     "data": "domingo, 7 de dezembro"
+    }
+   ],
+   "inicio": 7.95
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "desfoque_fundo": 8,
+   "camera": {
+    "de": [
+     960,
+     560,
+     1.1
+    ],
+    "para": [
+     960,
+     560,
+     1.22
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 3,
+     "para": 6,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 2.2,
+     "rotulo": "00:00:06",
+     "passo": 1,
+     "casas": 2
+    }
+   ],
+   "inicio": 10.98
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "direita",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      120,
+      150,
+      200
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "dormindo",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 13.3
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "transicao": "viagem",
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      120,
+      150,
+      200
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "frente:1",
+     "expr": "chocado",
+     "pose": "segura",
+     "expr_em": [
+      [
+       0,
+       "neutro"
+      ],
+      [
+       1.2,
+       "chocado"
+      ]
+     ]
+    }
+   ],
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "saldo",
+     "pos": "mao",
+     "nome": "Bom dia, Gui",
+     "de": 0,
+     "para": 25200,
+     "em": 0.1,
+     "conta_em": 0.4,
+     "conta_dur": 2.6,
+     "x": 1350
+    }
+   ],
+   "inicio": 16.38
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "desfoque_fundo": 8,
+   "transicao": "flash",
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.15
+    ],
+    "para": [
+     960,
+     540,
+     1.25
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 25200,
+     "para": 25204,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 3.0,
+     "rotulo": "Saldo às 7h",
+     "passo": 1,
+     "casas": 2
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "estilo": "impacto",
+     "em": 0,
+     "x": 960,
+     "y": 540
+    }
+   ],
+   "inicio": 20.45
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     20,
+     70
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.06
+    ]
+   },
+   "texto_tela": {
+    "texto": "R$ 1 A CADA SEGUNDO",
+    "y": 470,
+    "tam": 110,
+    "em": 0
+   },
+   "inicio": 22.02
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     20,
+     70
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 24.74,
+   "texto_tela": {
+    "texto": "R$ 1 A CADA SEGUNDO",
+    "y": 470,
+    "tam": 110,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     60,
+     25,
+     110
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
+   },
+   "texto_tela": {
+    "texto": "PRA SEMPRE",
+    "y": 470,
+    "tam": 130,
+    "em": 0
+   },
+   "inicio": 26.97
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "esquerda",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      120,
+      150,
+      200
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "esquerda:0",
+     "expr": "dormindo",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 28.31
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "padaria",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "feliz",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 29.22
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     40,
+     120,
+     160
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "centro",
+     "hora": "07:41",
+     "notificacoes": [
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.5
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.0
+      }
+     ]
+    }
+   ],
+   "inicio": 30.11
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 86397,
+     "para": 86400,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 1.4,
+     "rotulo": "a cada 24 horas",
+     "passo": 1
+    }
+   ],
+   "inicio": 31.03
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      120,
+      150,
+      200
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "sorriso_largo",
+     "pose": "comemora"
+    }
+   ],
+   "inicio": 31.88
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "look": "noite",
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.05
+    ],
+    "para": [
+     960,
+     540,
+     1.2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "pensando",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 33.63
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     15,
+     10,
+     25
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "EM UM ANO…",
+    "y": 150,
+    "tam": 96,
+    "em": 0
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 0,
+     "para": 31536000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 2.4,
+     "rotulo": "em 1 ano",
+     "y": 330
+    }
+   ],
+   "inicio": 35.1
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "cama",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.2
+    ],
+    "para": [
+     960,
+     540,
+     1.4
+    ]
+   },
+   "vfx": [
+    {
+     "tipo": "tremor",
+     "forca": 4,
+     "em": 0,
+     "dur": 2
+    }
+   ],
+   "inicio": 37.62
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "desfoque_fundo": 8,
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.05
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "saldo",
+     "pos": "close",
+     "nome": "Olá, Gui",
+     "de": 0,
+     "para": 60,
+     "em": 0.1,
+     "conta_em": 0.4,
+     "conta_dur": 2.6,
+     "passo": 1
+    }
+   ],
+   "inicio": 39.72
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      120,
+      150,
+      200
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "chocado",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 42.2
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "desfoque_fundo": 8,
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1
+    ],
+    "para": [
+     960,
+     540,
+     1.2
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "saldo",
+     "pos": "close",
+     "nome": "Olá, Gui",
+     "de": 60,
+     "para": 62,
+     "em": 0.1,
+     "conta_em": 0.4,
+     "conta_dur": 2,
+     "passo": 1
+    }
+   ],
+   "inicio": 44.08
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      120,
+      150,
+      200
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "sorriso_largo",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 46.18
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     25,
+     20,
+     60
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 61,
+     "para": 62,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 1.2,
+     "passo": 1,
+     "casas": 2
+    }
+   ],
+   "inicio": 47.39
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      120,
+      150,
+      200
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "esquerda:0",
+     "expr": "pensando",
+     "pose": "explica"
+    }
+   ],
+   "inicio": 49.5
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     40,
+     90
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
+   },
+   "texto_tela": {
+    "texto": "1 HORA = 3.600 SEGUNDOS",
+    "y": 470,
+    "tam": 96,
+    "em": 0
+   },
+   "inicio": 50.92
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     60,
+     40
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 0,
+     "para": 3600,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 1.6,
+     "rotulo": "por hora"
+    }
+   ],
+   "inicio": 53.69
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      120,
+      150,
+      200
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "chocado",
+     "pose": "maos_rosto"
+    }
+   ],
+   "inicio": 56.34
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      120,
+      150,
+      200
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "chocado",
+     "pose": "maos_rosto"
+    }
+   ],
+   "inicio": 58.15
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.5
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 2.0
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      120,
+      150,
+      200
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "rindo",
+     "pose": "cintura"
+    }
+   ],
+   "inicio": 59.95
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "convencido",
+     "pose": "dedo_riste"
+    }
+   ],
+   "inicio": 61.99
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "padaria",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "transicao": "viagem",
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:2",
+     "expr": "feliz",
+     "pose": "normal",
+     "andando": true,
+     "para_ancora": "frente:0"
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      120,
+      60,
+      30
+     ],
+     "roupa": [
+      190,
+      50,
+      40
+     ],
+     "detalhe": "avental",
+     "seed": 41,
+     "ancora": "frente:3",
+     "expr": "feliz",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 64.49
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "padaria",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:2",
+     "expr": "feliz",
+     "pose": "normal"
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      120,
+      60,
+      30
+     ],
+     "roupa": [
+      190,
+      50,
+      40
+     ],
+     "detalhe": "avental",
+     "seed": 41,
+     "ancora": "direita:3",
+     "expr": "feliz",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 67.17
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "padaria",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.05
+    ],
+    "para": [
+     960,
+     540,
+     1.2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "sorriso_largo",
+     "pose": "aponta"
+    }
+   ],
+   "texto_tela": {
+    "texto": "PÃO NA CHAPA · SUCO · BOLO DE POTE",
+    "y": 150,
+    "tam": 64,
+    "em": 0
+   },
+   "inicio": 69.86
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "padaria",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 1,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 1,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "desconfiado",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      120,
+      60,
+      30
+     ],
+     "roupa": [
+      190,
+      50,
+      40
+     ],
+     "detalhe": "avental",
+     "seed": 41,
+     "ancora": "frente:1",
+     "expr": "neutro",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 74.11
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     120,
+     60
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "texto_tela": {
+    "texto": "APROVADO",
+    "y": 470,
+    "tam": 150,
+    "em": 0
+   },
+   "vfx": [
+    {
+     "tipo": "brilho",
+     "x": 960,
+     "y": 470,
+     "raio": 420,
+     "cor": [
+      120,
+      255,
+      160
+     ],
+     "forca": 140
+    }
+   ],
+   "inicio": 75.2
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "padaria",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "desfoque_fundo": 6,
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.05
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "esquerda:0",
+     "expr": "feliz",
+     "pose": "segura"
+    }
+   ],
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "saldo",
+     "pos": "mao",
+     "nome": "Olá, Gui",
+     "de": 25920,
+     "para": 25950,
+     "em": 0.1,
+     "conta_em": 0.4,
+     "conta_dur": 2.0,
+     "x": 1400
+    }
+   ],
+   "inicio": 75.98
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "padaria",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "rindo",
+     "pose": "cintura"
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      120,
+      60,
+      30
+     ],
+     "roupa": [
+      190,
+      50,
+      40
+     ],
+     "detalhe": "avental",
+     "seed": 41,
+     "ancora": "frente:1",
+     "expr": "desconfiado",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 80.05
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "padaria",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 1,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 1,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "rindo",
+     "pose": "cintura"
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      120,
+      60,
+      30
+     ],
+     "roupa": [
+      190,
+      50,
+      40
+     ],
+     "detalhe": "avental",
+     "seed": 41,
+     "ancora": "frente:1",
+     "expr": "desconfiado",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 81.34
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "padaria",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1
+    ],
+    "para": [
+     960,
+     540,
+     1.25
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "pensando",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 84.01
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     25,
+     70
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "centro",
+     "hora": "09:58",
+     "notificacoes": [
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.0
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.35
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.7
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.0499999999999998
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.4
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.75
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 2.0999999999999996
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 2.4499999999999997
+      }
+     ]
+    }
+   ],
+   "inicio": 86.7
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     60,
+     20,
+     30
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 0,
+     "para": 3600,
+     "prefixo": "",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 1.6,
+     "rotulo": "notificações por hora"
+    }
+   ],
+   "inicio": 88.86
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "padaria",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "desfoque_fundo": 8,
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.15
+    ],
+    "para": [
+     960,
+     540,
+     1.3
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "close",
+     "hora": "09:59",
+     "notificacoes": [
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.0
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.2
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.4
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.6000000000000001
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.8
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.0
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.2000000000000002
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.4000000000000001
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.6
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.8
+      }
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "tremor",
+     "forca": 8,
+     "em": 0,
+     "dur": 2.5
+    }
+   ],
+   "inicio": 92.01
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     10,
+     10,
+     12
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.05
+    ]
+   },
+   "texto_tela": {
+    "texto": "10:00 · TRAVOU",
+    "y": 470,
+    "tam": 110,
+    "em": 0
+   },
+   "transicao": "flash",
+   "inicio": 94.53
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "texto_tela": {
+    "texto": "DIA 1",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "chocado",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 97.3
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 0,
+     "para": 86400,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 2.2,
+     "rotulo": "dia 1"
+    }
+   ],
+   "inicio": 98.69
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     40,
+     90
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
+   },
+   "texto_tela": {
+    "texto": "1 DIA > 4 ANOS DE SALÁRIO MÍNIMO",
+    "y": 470,
+    "tam": 80,
+    "em": 0
+   },
+   "inicio": 102.19
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     40,
+     90
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 105.25,
+   "texto_tela": {
+    "texto": "1 DIA > 4 ANOS DE SALÁRIO MÍNIMO",
+    "y": 470,
+    "tam": 80,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "sala_mae",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     760,
+     540,
+     1.2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:1",
+     "expr": "assustado",
+     "pose": "normal"
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "tremor",
+     "forca": 3,
+     "em": 0.3,
+     "dur": 1.5
+    }
+   ],
+   "inicio": 107.76
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "sala_mae",
+    "angulo": "esquerda",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "esquerda:0",
+     "expr": "desconfiado",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 110.69
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "transicao": "viagem",
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      60,
+      45,
+      35
+     ],
+     "roupa": [
+      55,
+      55,
+      70
+     ],
+     "detalhe": "gravata",
+     "seed": 31,
+     "ancora": "esquerda:0",
+     "expr": "neutro",
+     "pose": "segura",
+     "fala": true
+    }
+   ],
+   "inicio": 113.17
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      60,
+      45,
+      35
+     ],
+     "roupa": [
+      55,
+      55,
+      70
+     ],
+     "detalhe": "gravata",
+     "seed": 31,
+     "ancora": "esquerda:0",
+     "expr": "desconfiado",
+     "pose": "explica",
+     "fala": true
+    }
+   ],
+   "inicio": 114.37
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     25,
+     70
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 0,
+     "para": 86400,
+     "prefixo": "",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 2.0,
+     "rotulo": "transferências de R$ 1"
+    }
+   ],
+   "inicio": 116.88
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     25,
+     70
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 119.8,
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 0,
+     "para": 86400,
+     "prefixo": "",
+     "fundo": true,
+     "em": -2.82,
+     "conta_dur": 2.0,
+     "rotulo": "transferências de R$ 1",
+     "som": false
+    }
+   ]
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      60,
+      45,
+      35
+     ],
+     "roupa": [
+      55,
+      55,
+      70
+     ],
+     "detalhe": "gravata",
+     "seed": 31,
+     "ancora": "frente:0",
+     "expr": "chocado",
+     "pose": "maos_rosto"
+    }
+   ],
+   "inicio": 122.18
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "sala_mae",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "segura",
+     "fala": true
+    }
+   ],
+   "inicio": 123.5
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "sala_mae",
+    "angulo": "direita",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "triste",
+     "pose": "segura",
+     "fala": true
+    }
+   ],
+   "inicio": 125.5
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.05
+    ],
+    "para": [
+     960,
+     540,
+     1.2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      60,
+      45,
+      35
+     ],
+     "roupa": [
+      55,
+      55,
+      70
+     ],
+     "detalhe": "gravata",
+     "seed": 31,
+     "ancora": "direita:0",
+     "expr": "pensando",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 127.5
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     15,
+     40,
+     30
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 86400,
+     "para": 86460,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 3.0,
+     "rotulo": "e continua caindo",
+     "passo": 1
+    }
+   ],
+   "inicio": 130.44
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "DIA 3",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 86400,
+     "para": 259200,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 2.0,
+     "rotulo": "dia 3"
+    }
+   ],
+   "inicio": 134.41
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 137.26,
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 86400,
+     "para": 259200,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": -2.75,
+     "conta_dur": 2.0,
+     "rotulo": "dia 3",
+     "som": false
+    }
+   ],
+   "texto_tela": {
+    "texto": "DIA 3",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "pensando",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 139.59
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "pensando",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 142.09
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "desfoque_fundo": 8,
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.05
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "centro",
+     "hora": "09:12",
+     "notificacoes": [
+      {
+       "app": "Meu Banco",
+       "titulo": "Fatura paga",
+       "texto": "Cartão de crédito: R$ 4.870,00",
+       "em": 0.3
+      }
+     ]
+    }
+   ],
+   "inicio": 144.6
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "desfoque_fundo": 8,
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1
+    ],
+    "para": [
+     960,
+     540,
+     1.2
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "centro",
+     "hora": "09:20",
+     "notificacoes": [
+      {
+       "app": "Meu Banco",
+       "titulo": "Cheque especial",
+       "texto": "Quitado: R$ 2.310,00",
+       "em": 0.2
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Empréstimo",
+       "texto": "Quitado: R$ 11.500,00",
+       "em": 1.4
+      }
+     ]
+    }
+   ],
+   "inicio": 147.72
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "desfoque_fundo": 8,
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 151.12,
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "centro",
+     "hora": "09:20",
+     "notificacoes": [
+      {
+       "app": "Meu Banco",
+       "titulo": "Cheque especial",
+       "texto": "Quitado: R$ 2.310,00",
+       "em": -3.2
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Empréstimo",
+       "texto": "Quitado: R$ 11.500,00",
+       "em": -2.0
+      }
+     ],
+     "som": false,
+     "em": -3.404500000000013
+    }
+   ]
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "sorriso_largo",
+     "pose": "comemora"
+    }
+   ],
+   "inicio": 153.91
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "esquerda:0",
+     "expr": "feliz",
+     "pose": "segura",
+     "fala": true
+    }
+   ],
+   "inicio": 155.97
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "sala_mae",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "transicao": "viagem",
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      150,
+      150,
+      155
+     ],
+     "roupa": [
+      170,
+      60,
+      110
+     ],
+     "detalhe": "avental",
+     "seed": 21,
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 157.69
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "sala_mae",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      150,
+      150,
+      155
+     ],
+     "roupa": [
+      170,
+      60,
+      110
+     ],
+     "detalhe": "avental",
+     "seed": 21,
+     "ancora": "direita:0",
+     "expr": "triste",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 159.55
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "sala_mae",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      150,
+      150,
+      155
+     ],
+     "roupa": [
+      170,
+      60,
+      110
+     ],
+     "detalhe": "avental",
+     "seed": 21,
+     "ancora": "direita:0",
+     "expr": "chocado",
+     "pose": "maos_rosto"
+    }
+   ],
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "canto",
+     "hora": "10:12",
+     "notificacoes": [
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix enviado",
+       "texto": "Aluguel 12 meses: R$ 14.400,00",
+       "em": 0.3
+      }
+     ]
+    }
+   ],
+   "inicio": 161.41
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "sala_mae",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      150,
+      150,
+      155
+     ],
+     "roupa": [
+      170,
+      60,
+      110
+     ],
+     "detalhe": "avental",
+     "seed": 21,
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "maos_rosto"
+    }
+   ],
+   "inicio": 163.97
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "sala_mae",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      150,
+      150,
+      155
+     ],
+     "roupa": [
+      170,
+      60,
+      110
+     ],
+     "detalhe": "avental",
+     "seed": 21,
+     "ancora": "esquerda:0",
+     "expr": "desconfiado",
+     "pose": "explica",
+     "fala": true
+    }
+   ],
+   "inicio": 165.41
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "convencido",
+     "pose": "segura",
+     "fala": true
+    }
+   ],
+   "inicio": 167.45
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     50,
+     15,
+     20
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "1ª MENTIRA",
+    "y": 470,
+    "tam": 120,
+    "em": 0
+   },
+   "inicio": 169.0
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.05
+    ],
+    "para": [
+     960,
+     540,
+     1.2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "pensando",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 171.78
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "direita",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "pensando",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 174.32
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "DIA 7",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 259200,
+     "para": 604800,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 2.0,
+     "rotulo": "dia 7"
+    }
+   ],
+   "inicio": 176.87
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 179.58,
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 259200,
+     "para": 604800,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": -2.61,
+     "conta_dur": 2.0,
+     "rotulo": "dia 7",
+     "som": false
+    }
+   ],
+   "texto_tela": {
+    "texto": "DIA 7",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     40,
+     40,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "chat",
+     "pos": "centro",
+     "contato": "Chefe",
+     "mensagens": [
+      {
+       "de": "eu",
+       "texto": "Peço demissão. Obrigado por tudo!",
+       "em": 0.4
+      },
+      {
+       "de": "outro",
+       "texto": "Como assim??",
+       "em": 1.8
+      }
+     ]
+    }
+   ],
+   "inicio": 181.8
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "concessionaria",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "transicao": "viagem",
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "feliz",
+     "pose": "aponta"
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      30,
+      30,
+      30
+     ],
+     "roupa": [
+      30,
+      30,
+      40
+     ],
+     "detalhe": "gravata",
+     "seed": 51,
+     "ancora": "frente:1",
+     "expr": "neutro",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 185.11
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "concessionaria",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "feliz",
+     "pose": "aponta"
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      30,
+      30,
+      30
+     ],
+     "roupa": [
+      30,
+      30,
+      40
+     ],
+     "detalhe": "gravata",
+     "seed": 51,
+     "ancora": "direita:1",
+     "expr": "neutro",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 187.07
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "concessionaria",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      30,
+      30,
+      30
+     ],
+     "roupa": [
+      30,
+      30,
+      40
+     ],
+     "detalhe": "gravata",
+     "seed": 51,
+     "ancora": "esquerda:0",
+     "expr": "pensando",
+     "pose": "segura"
+    }
+   ],
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "saldo",
+     "pos": "mao",
+     "nome": "Olá, Gui",
+     "de": 345600,
+     "para": 346020,
+     "em": 0.1,
+     "conta_em": 0.4,
+     "conta_dur": 2.0,
+     "x": 1450,
+     "passo": 1
+    }
+   ],
+   "inicio": 189.04
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "concessionaria",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "convencido",
+     "pose": "cintura"
+    }
+   ],
+   "inicio": 191.64
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "concessionaria",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "esquerda:0",
+     "expr": "convencido",
+     "pose": "cintura"
+    }
+   ],
+   "inicio": 193.6
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     30,
+     40
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "TÊNIS R$ 2.000 = 34 MIN",
+    "y": 470,
+    "tam": 96,
+    "em": 0
+   },
+   "inicio": 195.56
+  },
+  {
+   "cenario": {
+    "tipo": "mar"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "texto_tela": {
+    "texto": "NORONHA = 1 TARDE",
+    "y": 470,
+    "tam": 96,
+    "em": 0
+   },
+   "inicio": 198.87
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "pensando",
+     "pose": "explica"
+    }
+   ],
+   "inicio": 202.0
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "pensando",
+     "pose": "explica"
+    }
+   ],
+   "inicio": 203.88
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     20,
+     60
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "centro",
+     "hora": "08:00",
+     "notificacoes": [
+      {
+       "app": "WhatsApp",
+       "titulo": "Primo Juninho",
+       "texto": "Bom diaaa primão!! 🙏",
+       "em": 0.2
+      },
+      {
+       "app": "WhatsApp",
+       "titulo": "Tia Cida",
+       "texto": "Saudades, querido",
+       "em": 0.8
+      },
+      {
+       "app": "WhatsApp",
+       "titulo": "Desconhecido",
+       "texto": "Oi, lembra de mim?",
+       "em": 1.4
+      }
+     ]
+    }
+   ],
+   "inicio": 205.75
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "predio_rua",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "bone",
+     "cor_chapeu": [
+      40,
+      140,
+      60
+     ],
+     "roupa": [
+      80,
+      150,
+      80
+     ],
+     "seed": 81,
+     "ancora": "frente:0",
+     "expr": "sorriso_largo",
+     "pose": "acena"
+    }
+   ],
+   "inicio": 207.25
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "predio_rua",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "bone",
+     "cor_chapeu": [
+      40,
+      140,
+      60
+     ],
+     "roupa": [
+      80,
+      150,
+      80
+     ],
+     "seed": 81,
+     "ancora": "direita:0",
+     "expr": "sorriso_largo",
+     "pose": "acena"
+    }
+   ],
+   "inicio": 209.69
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "sala_mae",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "bone",
+     "roupa": [
+      230,
+      120,
+      40
+     ],
+     "seed": 12,
+     "ancora": "frente:0",
+     "expr": "feliz",
+     "pose": "acena"
+    }
+   ],
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "chat",
+     "pos": "canto",
+     "contato": "Bené",
+     "mensagens": [
+      {
+       "de": "outro",
+       "texto": "Mano, empresta 50?",
+       "em": 0.6
+      }
+     ]
+    }
+   ],
+   "inicio": 212.12
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     25,
+     20,
+     60
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "chat",
+     "pos": "centro",
+     "contato": "Bené",
+     "mensagens": [
+      {
+       "de": "outro",
+       "texto": "Mano, empresta 50?",
+       "em": 0
+      },
+      {
+       "de": "eu",
+       "texto": "Mandei 5 mil. Fica com Deus 🙏",
+       "em": 0.3
+      },
+      {
+       "de": "outro",
+       "texto": "CINCO MIL??",
+       "em": 1.4
+      }
+     ]
+    }
+   ],
+   "inicio": 215.88
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     15,
+     40,
+     30
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 0,
+     "para": 5000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 1.8,
+     "rotulo": "recupera em 1h23"
+    }
+   ],
+   "inicio": 217.51
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "DIA 15",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 604800,
+     "para": 1296000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 2.0,
+     "rotulo": "dia 15"
+    }
+   ],
+   "inicio": 220.4
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 223.0,
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 604800,
+     "para": 1296000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": -2.5,
+     "conta_dur": 2.0,
+     "rotulo": "dia 15",
+     "som": false
+    }
+   ],
+   "texto_tela": {
+    "texto": "DIA 15",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "sorriso_largo",
+     "pose": "bracos_cima"
+    }
+   ],
+   "inicio": 225.05
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "esquerda:0",
+     "expr": "convencido",
+     "pose": "explica"
+    }
+   ],
+   "inicio": 227.88
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "convencido",
+     "pose": "explica"
+    }
+   ],
+   "inicio": 230.16
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "texto_tela": {
+    "texto": "APÊ 2 QUARTOS = 4 DIAS",
+    "y": 150,
+    "tam": 80,
+    "em": 0
+   },
+   "inicio": 232.44
+  },
+  {
+   "cenario": {
+    "tipo": "mar"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "texto_tela": {
+    "texto": "CASA NA PRAIA = 2 SEMANAS",
+    "y": 150,
+    "tam": 80,
+    "em": 0
+   },
+   "inicio": 236.29
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "texto_tela": {
+    "texto": "1 ANO DE MÉDICO < 4 DIAS",
+    "y": 150,
+    "tam": 80,
+    "em": 0
+   },
+   "inicio": 238.96
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "concessionaria",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "transicao": "viagem",
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      230,
+      180,
+      60
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "frente:2",
+     "expr": "feliz",
+     "pose": "normal",
+     "andando": true,
+     "para_ancora": "frente:0"
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      30,
+      30,
+      30
+     ],
+     "roupa": [
+      30,
+      30,
+      40
+     ],
+     "detalhe": "gravata",
+     "seed": 51,
+     "ancora": "frente:1",
+     "expr": "desconfiado",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 243.16
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "concessionaria",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      30,
+      30,
+      30
+     ],
+     "roupa": [
+      30,
+      30,
+      40
+     ],
+     "detalhe": "gravata",
+     "seed": 51,
+     "ancora": "direita:0",
+     "expr": "convencido",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 246.0
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "concessionaria",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.05
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      230,
+      180,
+      60
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "convencido",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      30,
+      30,
+      30
+     ],
+     "roupa": [
+      30,
+      30,
+      40
+     ],
+     "detalhe": "gravata",
+     "seed": 51,
+     "ancora": "frente:1",
+     "expr": "chocado",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 248.71
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "concessionaria",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      30,
+      30,
+      30
+     ],
+     "roupa": [
+      30,
+      30,
+      40
+     ],
+     "detalhe": "gravata",
+     "seed": 51,
+     "ancora": "direita:0",
+     "expr": "sorriso_largo",
+     "pose": "bracos_cima"
+    }
+   ],
+   "inicio": 251.48
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "concessionaria",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      230,
+      180,
+      60
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "esquerda:0",
+     "expr": "pensando",
+     "pose": "cintura"
+    }
+   ],
+   "inicio": 252.28
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "concessionaria",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      230,
+      180,
+      60
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "pensando",
+     "pose": "cintura"
+    }
+   ],
+   "inicio": 254.18
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.05
+    ],
+    "para": [
+     960,
+     540,
+     1.2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "desconfiado",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 256.07
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "direita",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "desconfiado",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 258.17
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     10,
+     10,
+     15
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "texto_tela": {
+    "texto": "O QUE VÃO QUERER EM TROCA?",
+    "y": 470,
+    "tam": 90,
+    "em": 0
+   },
+   "inicio": 260.27
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "DIA 30",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 1296000,
+     "para": 2592000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 2.0,
+     "rotulo": "dia 30"
+    }
+   ],
+   "inicio": 264.07
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "rindo",
+     "pose": "comemora"
+    }
+   ],
+   "inicio": 268.21
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     40,
+     90
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.06
+    ]
+   },
+   "texto_tela": {
+    "texto": "1 MILHÃO DE SEGUNDOS = 11,5 DIAS",
+    "y": 470,
+    "tam": 84,
+    "em": 0
+   },
+   "inicio": 271.31
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     40,
+     90
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 274.1,
+   "texto_tela": {
+    "texto": "1 MILHÃO DE SEGUNDOS = 11,5 DIAS",
+    "y": 470,
+    "tam": 84,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     90,
+     30,
+     40
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "texto_tela": {
+    "texto": "1 BILHÃO = 31 ANOS E 8 MESES",
+    "y": 470,
+    "tam": 88,
+    "em": 0
+   },
+   "inicio": 276.39
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     25,
+     60,
+     40
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 0,
+     "para": 1000000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 2.2,
+     "rotulo": "1º milhão: menos de 2 semanas"
+    }
+   ],
+   "inicio": 279.91
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     25,
+     60,
+     40
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 282.86,
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 0,
+     "para": 1000000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": -2.85,
+     "conta_dur": 2.2,
+     "rotulo": "1º milhão: menos de 2 semanas",
+     "som": false
+    }
+   ]
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     60,
+     20,
+     30
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 0,
+     "para": 1000000000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 2.6,
+     "rotulo": "1º bilhão: 31 anos"
+    }
+   ],
+   "inicio": 285.28
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "esquerda:0",
+     "expr": "pensando",
+     "pose": "explica"
+    }
+   ],
+   "inicio": 289.73
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "transicao": "viagem",
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:2",
+     "expr": "sorriso_largo",
+     "pose": "normal",
+     "andando": true,
+     "para_ancora": "frente:0"
+    }
+   ],
+   "inicio": 292.58
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:2",
+     "expr": "sorriso_largo",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 294.49
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "texto_tela": {
+    "texto": "3 QUARTOS · VARANDA · VISTA PRO MAR",
+    "y": 150,
+    "tam": 64,
+    "em": 0
+   },
+   "inicio": 296.4
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      70,
+      40,
+      20
+     ],
+     "roupa": [
+      90,
+      120,
+      160
+     ],
+     "detalhe": "gravata",
+     "seed": 121,
+     "ancora": "direita:0",
+     "expr": "feliz",
+     "pose": "explica",
+     "fala": true
+    },
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:1",
+     "expr": "neutro",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 300.47
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "rindo",
+     "pose": "cintura"
+    }
+   ],
+   "inicio": 302.85
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "transicao": "viagem",
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      120,
+      150,
+      200
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "neutro",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 303.67
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "direita",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      120,
+      150,
+      200
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "neutro",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 305.92
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "esquerda",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1
+    ],
+    "para": [
+     960,
+     540,
+     1.3
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      120,
+      150,
+      200
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "esquerda:0",
+     "expr": "pensando",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 308.17
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     10,
+     10,
+     20
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.05
+    ]
+   },
+   "texto_tela": {
+    "texto": "BZZ. BZZ. BZZ.",
+    "y": 470,
+    "tam": 120,
+    "em": 0
+   },
+   "vfx": [
+    {
+     "tipo": "tremor",
+     "forca": 10,
+     "em": 0,
+     "dur": 2.5
+    }
+   ],
+   "inicio": 310.1
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      120,
+      150,
+      200
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "segura"
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "tremor",
+     "forca": 3,
+     "em": 0,
+     "dur": 3
+    }
+   ],
+   "inicio": 312.56
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "direita",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      120,
+      150,
+      200
+     ],
+     "detalhe": null,
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "triste",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 314.97
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     15,
+     25,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "texto_tela": {
+    "texto": "UM FATO REAL",
+    "y": 470,
+    "tam": 120,
+    "em": 0
+   },
+   "inicio": 317.37
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     40,
+     80
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.06
+    ]
+   },
+   "texto_tela": {
+    "texto": "JANEIRO DE 2025",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   },
+   "inicio": 320.54
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "texto_tela": {
+    "texto": "RECEITA FEDERAL",
+    "y": 150,
+    "tam": 84,
+    "em": 0
+   },
+   "inicio": 322.43
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 325.18,
+   "texto_tela": {
+    "texto": "RECEITA FEDERAL",
+    "y": 150,
+    "tam": 84,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     40,
+     80
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "PIX ACIMA DE R$ 5 MIL/MÊS",
+    "y": 470,
+    "tam": 96,
+    "em": 0
+   },
+   "inicio": 327.43
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     30,
+     40
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
+   },
+   "texto_tela": {
+    "texto": "NÃO ERA IMPOSTO NOVO",
+    "y": 470,
+    "tam": 96,
+    "em": 0
+   },
+   "inicio": 331.12
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.05
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      60,
+      45,
+      35
+     ],
+     "roupa": [
+      55,
+      55,
+      70
+     ],
+     "detalhe": "gravata",
+     "seed": 31,
+     "ancora": "direita:0",
+     "expr": "desconfiado",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 332.85
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     40,
+     40,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "centro",
+     "hora": "15/01",
+     "notificacoes": [
+      {
+       "app": "Notícias",
+       "titulo": "URGENTE",
+       "texto": "Governo vai taxar o Pix?",
+       "em": 0.2
+      },
+      {
+       "app": "Grupo da Família",
+       "titulo": "Tio Zé",
+       "texto": "VÃO TAXAR O PIX!!! compartilhem",
+       "em": 0.9
+      },
+      {
+       "app": "Notícias",
+       "titulo": "Agora",
+       "texto": "Receita revoga a norma",
+       "em": 2.2
+      }
+     ]
+    }
+   ],
+   "inicio": 336.32
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     40,
+     40,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 340.19,
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "centro",
+     "hora": "15/01",
+     "notificacoes": [
+      {
+       "app": "Notícias",
+       "titulo": "URGENTE",
+       "texto": "Governo vai taxar o Pix?",
+       "em": -3.67
+      },
+      {
+       "app": "Grupo da Família",
+       "titulo": "Tio Zé",
+       "texto": "VÃO TAXAR O PIX!!! compartilhem",
+       "em": -2.97
+      },
+      {
+       "app": "Notícias",
+       "titulo": "Agora",
+       "texto": "Receita revoga a norma",
+       "em": -1.67
+      }
+     ],
+     "som": false,
+     "em": -3.872000000000014
+    }
+   ]
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "pensando",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 343.36
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     90,
+     70,
+     10
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "ALERTA: R$ 5.000/MÊS",
+    "y": 470,
+    "tam": 100,
+    "em": 0
+   },
+   "inicio": 344.53
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     60,
+     40
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 0,
+     "para": 5000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 1.6,
+     "rotulo": "a cada 1h23min"
+    }
+   ],
+   "inicio": 347.51
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     25,
+     70
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "centro",
+     "hora": "23:59",
+     "notificacoes": [
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.0
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.15
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.3
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.44999999999999996
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.6
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.75
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.8999999999999999
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.05
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.2
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.3499999999999999
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.5
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.65
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.7999999999999998
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.95
+      }
+     ]
+    }
+   ],
+   "inicio": 352.04
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     25,
+     70
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 355.63,
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "centro",
+     "hora": "23:59",
+     "notificacoes": [
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": -3.59
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": -3.44
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": -3.29
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": -3.14
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": -2.99
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": -2.84
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": -2.69
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": -2.54
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": -2.39
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": -2.24
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": -2.09
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": -1.94
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": -1.79
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": -1.64
+      }
+     ],
+     "som": false,
+     "em": -3.5914999999999964
+    }
+   ]
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.05
+    ],
+    "para": [
+     960,
+     540,
+     1.2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      60,
+      45,
+      35
+     ],
+     "roupa": [
+      55,
+      55,
+      70
+     ],
+     "detalhe": "gravata",
+     "seed": 31,
+     "ancora": "esquerda:0",
+     "expr": "desconfiado",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 358.57
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     110,
+     15,
+     20
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "transicao": "flash",
+   "texto_tela": {
+    "texto": "LAVAGEM DE DINHEIRO?",
+    "y": 470,
+    "tam": 110,
+    "em": 0
+   },
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "estilo": "impacto",
+     "em": 0,
+     "x": 960,
+     "y": 540
+    }
+   ],
+   "inicio": 361.85
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "DIA 90",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 2592000,
+     "para": 7776000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 2.0,
+     "rotulo": "dia 90"
+    }
+   ],
+   "inicio": 363.99
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 366.82,
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 2592000,
+     "para": 7776000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": -2.73,
+     "conta_dur": 2.0,
+     "rotulo": "dia 90",
+     "som": false
+    }
+   ],
+   "texto_tela": {
+    "texto": "DIA 90",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     1160,
+     540,
+     1.15
+    ]
+   },
+   "texto_tela": {
+    "texto": "SEGUNDA · 8:00",
+    "y": 150,
+    "tam": 72,
+    "em": 0
+   },
+   "inicio": 369.13
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "predio_rua",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "transicao": "viagem",
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "coco",
+     "roupa": [
+      30,
+      32,
+      40
+     ],
+     "detalhe": "gravata",
+     "seed": 61,
+     "ancora": "frente:0",
+     "expr": "bravo",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      30,
+      32,
+      40
+     ],
+     "detalhe": "gravata",
+     "seed": 62,
+     "cor_chapeu": [
+      30,
+      30,
+      30
+     ],
+     "ancora": "frente:1",
+     "expr": "neutro",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 372.91
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "predio_rua",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "coco",
+     "roupa": [
+      30,
+      32,
+      40
+     ],
+     "detalhe": "gravata",
+     "seed": 61,
+     "ancora": "direita:0",
+     "expr": "bravo",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      30,
+      32,
+      40
+     ],
+     "detalhe": "gravata",
+     "seed": 62,
+     "cor_chapeu": [
+      30,
+      30,
+      30
+     ],
+     "ancora": "direita:1",
+     "expr": "neutro",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 375.03
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "predio_rua",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "coco",
+     "roupa": [
+      30,
+      32,
+      40
+     ],
+     "detalhe": "gravata",
+     "seed": 61,
+     "ancora": "esquerda:0",
+     "expr": "bravo",
+     "pose": "dedo_riste",
+     "fala": true
+    }
+   ],
+   "inicio": 377.15
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     60,
+     10,
+     15
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "texto_tela": {
+    "texto": "DE ONDE VEM ESSE DINHEIRO?",
+    "y": 470,
+    "tam": 96,
+    "em": 0
+   },
+   "inicio": 378.73
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "assustado",
+     "pose": "maos_rosto"
+    }
+   ],
+   "inicio": 380.31
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     30,
+     40
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
+   },
+   "texto_tela": {
+    "texto": "SEM EMPRESA · SEM HERANÇA · SEM PRÊMIO",
+    "y": 470,
+    "tam": 70,
+    "em": 0
+   },
+   "inicio": 381.92
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "desfoque_fundo": 8,
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1
+    ],
+    "para": [
+     960,
+     540,
+     1.22
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "close",
+     "hora": "08:03",
+     "notificacoes": [
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.0
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.3
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.6
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.8999999999999999
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.2
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.5
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.7999999999999998
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 2.1
+      }
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "tremor",
+     "forca": 6,
+     "em": 0,
+     "dur": 2.5
+    }
+   ],
+   "inicio": 385.48
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     80,
+     10,
+     15
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "transicao": "flash",
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "centro",
+     "hora": "17:40",
+     "notificacoes": [
+      {
+       "app": "Meu Banco",
+       "titulo": "CONTA BLOQUEADA",
+       "texto": "Movimentação suspensa por análise",
+       "em": 0.3
+      }
+     ],
+     "cor": [
+      140,
+      30,
+      40
+     ]
+    }
+   ],
+   "inicio": 388.45
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "esquerda",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.05
+    ],
+    "para": [
+     960,
+     540,
+     1.2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "esquerda:0",
+     "expr": "triste",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 391.08
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 393.37
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     25,
+     20,
+     40
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "saldo",
+     "pos": "centro",
+     "nome": "Olá, Gui",
+     "de": 7776000,
+     "para": 7776040,
+     "em": 0.1,
+     "conta_em": 0.4,
+     "conta_dur": 3,
+     "passo": 1,
+     "rotulo": "Saldo bloqueado"
+    }
+   ],
+   "inicio": 395.66
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "padaria",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      120,
+      60,
+      30
+     ],
+     "roupa": [
+      190,
+      50,
+      40
+     ],
+     "detalhe": "avental",
+     "seed": 41,
+     "ancora": "frente:1",
+     "expr": "desconfiado",
+     "pose": "cruzado"
+    }
+   ],
+   "texto_tela": {
+    "texto": "CARTÃO RECUSADO",
+    "y": 150,
+    "tam": 80,
+    "em": 0
+   },
+   "inicio": 399.51
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "padaria",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "triste",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      120,
+      60,
+      30
+     ],
+     "roupa": [
+      190,
+      50,
+      40
+     ],
+     "detalhe": "avental",
+     "seed": 41,
+     "ancora": "direita:1",
+     "expr": "desconfiado",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 402.27,
+   "texto_tela": {
+    "texto": "CARTÃO RECUSADO",
+    "y": 150,
+    "tam": 80,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "DIA 120",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 7776000,
+     "para": 10368000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 2.0,
+     "rotulo": "dia 120"
+    }
+   ],
+   "inicio": 404.52
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 407.12,
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 7776000,
+     "para": 10368000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": -2.5,
+     "conta_dur": 2.0,
+     "rotulo": "dia 120",
+     "som": false
+    }
+   ],
+   "texto_tela": {
+    "texto": "DIA 120",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.05
+    ],
+    "para": [
+     960,
+     540,
+     1.2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      60,
+      45,
+      35
+     ],
+     "roupa": [
+      55,
+      55,
+      70
+     ],
+     "detalhe": "gravata",
+     "seed": 31,
+     "ancora": "direita:0",
+     "expr": "convencido",
+     "pose": "explica",
+     "fala": true
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      120,
+      60,
+      30
+     ],
+     "roupa": [
+      190,
+      50,
+      40
+     ],
+     "detalhe": "avental",
+     "seed": 44,
+     "ancora": "direita:1",
+     "expr": "chocado",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 409.14
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      60,
+      45,
+      35
+     ],
+     "roupa": [
+      55,
+      55,
+      70
+     ],
+     "detalhe": "gravata",
+     "seed": 31,
+     "ancora": "esquerda:0",
+     "expr": "convencido",
+     "pose": "explica",
+     "fala": true
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      120,
+      60,
+      30
+     ],
+     "roupa": [
+      190,
+      50,
+      40
+     ],
+     "detalhe": "avental",
+     "seed": 44,
+     "ancora": "esquerda:1",
+     "expr": "chocado",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 411.31
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "predio_rua",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "transicao": "viagem",
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      200,
+      160,
+      60
+     ],
+     "roupa": [
+      200,
+      40,
+      60
+     ],
+     "seed": 71,
+     "ancora": "frente:0",
+     "expr": "feliz",
+     "pose": "segura",
+     "fala": true
+    }
+   ],
+   "texto_tela": {
+    "texto": "AO VIVO",
+    "y": 120,
+    "tam": 60,
+    "em": 0
+   },
+   "inicio": 413.49
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "predio_rua",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      200,
+      160,
+      60
+     ],
+     "roupa": [
+      200,
+      40,
+      60
+     ],
+     "seed": 71,
+     "ancora": "esquerda:0",
+     "expr": "convencido",
+     "pose": "aponta",
+     "fala": true
+    }
+   ],
+   "texto_tela": {
+    "texto": "O HOMEM DO R$ 1 POR SEGUNDO",
+    "y": 150,
+    "tam": 64,
+    "em": 0
+   },
+   "inicio": 417.48
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     30,
+     40
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "centro",
+     "hora": "10:12",
+     "notificacoes": [
+      {
+       "app": "X",
+       "titulo": "Em alta",
+       "texto": "#1RealPorSegundo",
+       "em": 0.2
+      },
+      {
+       "app": "Notícias",
+       "titulo": "Brasil",
+       "texto": "Quem é o homem do Pix infinito?",
+       "em": 0.9
+      }
+     ]
+    }
+   ],
+   "inicio": 419.52
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "predio_rua",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "bone",
+     "roupa": [
+      120,
+      80,
+      160
+     ],
+     "seed": 140,
+     "ancora": "direita:0",
+     "expr": "bravo",
+     "pose": "aponta"
+    },
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      200,
+      160,
+      60
+     ],
+     "seed": 141,
+     "ancora": "direita:1",
+     "expr": "desconfiado",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 422.27
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "predio_rua",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1
+    ],
+    "para": [
+     960,
+     540,
+     1.2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "coco",
+     "roupa": [
+      90,
+      90,
+      90
+     ],
+     "seed": 142,
+     "ancora": "direita:0",
+     "expr": "sorriso_largo",
+     "pose": "bracos_cima"
+    }
+   ],
+   "inicio": 425.12
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     240,
+     200,
+     60
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      240,
+      200,
+      60
+     ],
+     "roupa": [
+      240,
+      240,
+      240
+     ],
+     "detalhe": "gravata",
+     "seed": 131,
+     "x": 960,
+     "y": 900,
+     "escala": 1.0,
+     "expr": "sorriso_largo",
+     "pose": "explica",
+     "fala": true
+    }
+   ],
+   "texto_tela": {
+    "texto": "CURSO: DINHEIRO QUE CAI SOZINHO",
+    "y": 150,
+    "tam": 64,
+    "em": 0
+   },
+   "inicio": 426.9
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     240,
+     200,
+     60
+    ]
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.15
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.3
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      240,
+      200,
+      60
+     ],
+     "roupa": [
+      240,
+      240,
+      240
+     ],
+     "detalhe": "gravata",
+     "seed": 131,
+     "x": 960,
+     "y": 900,
+     "escala": 1.0,
+     "expr": "sorriso_largo",
+     "pose": "explica",
+     "fala": true
+    }
+   ],
+   "inicio": 429.5,
+   "texto_tela": {
+    "texto": "CURSO: DINHEIRO QUE CAI SOZINHO",
+    "y": 150,
+    "tam": 64,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "predio_rua",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "bone",
+     "roupa": [
+      120,
+      80,
+      160
+     ],
+     "seed": 140,
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      200,
+      160,
+      60
+     ],
+     "seed": 141,
+     "ancora": "frente:1",
+     "expr": "triste",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "coco",
+     "roupa": [
+      90,
+      90,
+      90
+     ],
+     "seed": 142,
+     "ancora": "frente:2",
+     "expr": "triste",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      60,
+      140,
+      160
+     ],
+     "seed": 143,
+     "ancora": "frente:3",
+     "expr": "triste",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 431.5
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "predio_rua",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "bone",
+     "roupa": [
+      120,
+      80,
+      160
+     ],
+     "seed": 140,
+     "ancora": "direita:0",
+     "expr": "triste",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      200,
+      160,
+      60
+     ],
+     "seed": 141,
+     "ancora": "direita:1",
+     "expr": "triste",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "coco",
+     "roupa": [
+      90,
+      90,
+      90
+     ],
+     "seed": 142,
+     "ancora": "direita:2",
+     "expr": "triste",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      60,
+      140,
+      160
+     ],
+     "seed": 143,
+     "ancora": "direita:3",
+     "expr": "triste",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 433.74
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     60,
+     50,
+     70
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "REMÉDIO · CIRURGIA · DÍVIDA · FACULDADE",
+    "y": 470,
+    "tam": 70,
+    "em": 0
+   },
+   "inicio": 435.97
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "mao_cabeca"
+    }
+   ],
+   "inicio": 439.2
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "triste",
+     "pose": "mao_cabeca"
+    }
+   ],
+   "inicio": 440.97
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.5
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 2.0
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 442.73
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "direita",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "triste",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 445.0
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "DIA 180",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 10368000,
+     "para": 15552000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 2.0,
+     "rotulo": "congelados",
+     "cor_final": [
+      120,
+      200,
+      255
+     ]
+    }
+   ],
+   "inicio": 447.27
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      90,
+      90,
+      95
+     ],
+     "roupa": [
+      50,
+      50,
+      80
+     ],
+     "detalhe": "gravata",
+     "seed": 91,
+     "ancora": "esquerda:0",
+     "expr": "convencido",
+     "pose": "explica",
+     "fala": true
+    }
+   ],
+   "inicio": 451.82
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      90,
+      90,
+      95
+     ],
+     "roupa": [
+      50,
+      50,
+      80
+     ],
+     "detalhe": "gravata",
+     "seed": 91,
+     "ancora": "frente:0",
+     "expr": "convencido",
+     "pose": "explica",
+     "fala": true
+    }
+   ],
+   "inicio": 453.75
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     60,
+     15,
+     20
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "ATÉ 27,5% + MULTA",
+    "y": 470,
+    "tam": 110,
+    "em": 0
+   },
+   "inicio": 455.68
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     60,
+     15,
+     20
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 460.07,
+   "texto_tela": {
+    "texto": "ATÉ 27,5% + MULTA",
+    "y": 470,
+    "tam": 110,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "predio_rua",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "texto_tela": {
+    "texto": "APREENDIDO",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   },
+   "inicio": 463.67
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 465.76
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     30,
+     40
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.06
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "chat",
+     "pos": "centro",
+     "contato": "Primo Juninho",
+     "mensagens": [
+      {
+       "de": "eu",
+       "texto": "Bom dia, primo",
+       "em": 0.3
+      }
+     ]
+    }
+   ],
+   "inicio": 468.84
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "sala_mae",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      150,
+      150,
+      155
+     ],
+     "roupa": [
+      170,
+      60,
+      110
+     ],
+     "detalhe": "avental",
+     "seed": 21,
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "maos_rosto"
+    }
+   ],
+   "inicio": 471.31
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "sala_mae",
+    "angulo": "direita",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      150,
+      150,
+      155
+     ],
+     "roupa": [
+      170,
+      60,
+      110
+     ],
+     "detalhe": "avental",
+     "seed": 21,
+     "ancora": "direita:0",
+     "expr": "triste",
+     "pose": "maos_rosto"
+    }
+   ],
+   "inicio": 473.81
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "transicao": "viagem",
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "bone",
+     "roupa": [
+      230,
+      120,
+      40
+     ],
+     "seed": 12,
+     "ancora": "direita:0",
+     "expr": "feliz",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 476.32
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     200,
+     120,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "ARROZ · FEIJÃO · OVO · BANANA",
+    "y": 470,
+    "tam": 80,
+    "em": 0
+   },
+   "inicio": 478.93
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.05
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "bone",
+     "roupa": [
+      230,
+      120,
+      40
+     ],
+     "seed": 12,
+     "ancora": "frente:0",
+     "expr": "sorriso_largo",
+     "pose": "explica",
+     "fala": true
+    },
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:1",
+     "expr": "feliz",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 482.23
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 1,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 1,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "bone",
+     "roupa": [
+      230,
+      120,
+      40
+     ],
+     "seed": 12,
+     "ancora": "frente:0",
+     "expr": "feliz",
+     "pose": "normal"
+    },
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:1",
+     "expr": "triste",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 485.66
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "esquerda",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "bone",
+     "roupa": [
+      230,
+      120,
+      40
+     ],
+     "seed": 12,
+     "ancora": "esquerda:0",
+     "expr": "rindo",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "esquerda:1",
+     "expr": "rindo",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 488.69
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "bone",
+     "roupa": [
+      230,
+      120,
+      40
+     ],
+     "seed": 12,
+     "ancora": "frente:0",
+     "expr": "rindo",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:1",
+     "expr": "rindo",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 491.36
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "esquerda",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.55
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.8
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "bone",
+     "roupa": [
+      230,
+      120,
+      40
+     ],
+     "seed": 12,
+     "ancora": "esquerda:0",
+     "expr": "rindo",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "esquerda:1",
+     "expr": "rindo",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 494.02
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "DIA 270",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 15552000,
+     "para": 23328000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 2.0,
+     "rotulo": "dia 270"
+    }
+   ],
+   "inicio": 496.69
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 499.52,
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 15552000,
+     "para": 23328000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": -2.73,
+     "conta_dur": 2.0,
+     "rotulo": "dia 270",
+     "som": false
+    }
+   ],
+   "texto_tela": {
+    "texto": "DIA 270",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "tribunal",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "inicio": 501.83
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      90,
+      90,
+      95
+     ],
+     "roupa": [
+      50,
+      50,
+      80
+     ],
+     "detalhe": "gravata",
+     "seed": 91,
+     "ancora": "esquerda:0",
+     "expr": "convencido",
+     "pose": "dedo_riste",
+     "fala": true
+    }
+   ],
+   "inicio": 504.18
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      90,
+      90,
+      95
+     ],
+     "roupa": [
+      50,
+      50,
+      80
+     ],
+     "detalhe": "gravata",
+     "seed": 91,
+     "ancora": "frente:0",
+     "expr": "convencido",
+     "pose": "dedo_riste",
+     "fala": true
+    }
+   ],
+   "inicio": 506.72
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "transicao": "viagem",
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      40,
+      40,
+      40
+     ],
+     "roupa": [
+      235,
+      235,
+      235
+     ],
+     "detalhe": "botoes",
+     "seed": 101,
+     "ancora": "frente:0",
+     "expr": "neutro",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:1",
+     "expr": "neutro",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 509.25
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      40,
+      40,
+      40
+     ],
+     "roupa": [
+      235,
+      235,
+      235
+     ],
+     "detalhe": "botoes",
+     "seed": 101,
+     "ancora": "direita:0",
+     "expr": "pensando",
+     "pose": "segura"
+    }
+   ],
+   "texto_tela": {
+    "texto": "8 HORAS",
+    "y": 150,
+    "tam": 80,
+    "em": 0
+   },
+   "inicio": 511.05
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      40,
+      40,
+      40
+     ],
+     "roupa": [
+      235,
+      235,
+      235
+     ],
+     "detalhe": "botoes",
+     "seed": 101,
+     "ancora": "esquerda:0",
+     "expr": "pensando",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 513.77,
+   "texto_tela": {
+    "texto": "8 HORAS",
+    "y": 150,
+    "tam": 80,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     25,
+     20,
+     60
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 0,
+     "para": 28800,
+     "prefixo": "",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 2.2,
+     "rotulo": "Pix em 8 horas"
+    }
+   ],
+   "inicio": 515.99
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     25,
+     20,
+     60
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 519.15,
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 0,
+     "para": 28800,
+     "prefixo": "",
+     "fundo": true,
+     "em": -3.06,
+     "conta_dur": 2.2,
+     "rotulo": "Pix em 8 horas",
+     "som": false
+    }
+   ]
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      40,
+      40,
+      40
+     ],
+     "roupa": [
+      235,
+      235,
+      235
+     ],
+     "detalhe": "botoes",
+     "seed": 101,
+     "ancora": "direita:0",
+     "expr": "chocado",
+     "pose": "explica",
+     "fala": true
+    }
+   ],
+   "inicio": 521.74
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "esquerda",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      40,
+      40,
+      40
+     ],
+     "roupa": [
+      235,
+      235,
+      235
+     ],
+     "detalhe": "botoes",
+     "seed": 101,
+     "ancora": "esquerda:0",
+     "expr": "chocado",
+     "pose": "explica",
+     "fala": true
+    }
+   ],
+   "inicio": 523.75
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "agencia",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.55
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.8
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      40,
+      40,
+      40
+     ],
+     "roupa": [
+      235,
+      235,
+      235
+     ],
+     "detalhe": "botoes",
+     "seed": 101,
+     "ancora": "direita:0",
+     "expr": "chocado",
+     "pose": "explica",
+     "fala": true
+    }
+   ],
+   "inicio": 525.77
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     60,
+     40
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
+   },
+   "texto_tela": {
+    "texto": "FORA DA LISTA DE SUSPEITOS",
+    "y": 470,
+    "tam": 90,
+    "em": 0
+   },
+   "inicio": 527.78
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "tribunal",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      200,
+      200,
+      200
+     ],
+     "roupa": [
+      20,
+      20,
+      25
+     ],
+     "seed": 111,
+     "ancora": "frente:0",
+     "expr": "neutro",
+     "pose": "segura",
+     "fala": true
+    }
+   ],
+   "inicio": 531.85
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "tribunal",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      200,
+      200,
+      200
+     ],
+     "roupa": [
+      20,
+      20,
+      25
+     ],
+     "seed": 111,
+     "ancora": "direita:0",
+     "expr": "neutro",
+     "pose": "segura",
+     "fala": true
+    }
+   ],
+   "inicio": 533.69
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "tribunal",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.55
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.8
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      200,
+      200,
+      200
+     ],
+     "roupa": [
+      20,
+      20,
+      25
+     ],
+     "seed": 111,
+     "ancora": "frente:0",
+     "expr": "neutro",
+     "pose": "segura",
+     "fala": true
+    }
+   ],
+   "inicio": 535.53
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "DIA 365",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   },
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 23328000,
+     "para": 31536000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": 0.1,
+     "conta_dur": 2.2,
+     "rotulo": "1 ano"
+    }
+   ],
+   "inicio": 537.37
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     15,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 540.19,
+   "overlays": [
+    {
+     "tipo": "contador",
+     "de": 23328000,
+     "para": 31536000,
+     "prefixo": "R$ ",
+     "fundo": true,
+     "em": -2.72,
+     "conta_dur": 2.2,
+     "rotulo": "1 ano",
+     "som": false
+    }
+   ],
+   "texto_tela": {
+    "texto": "DIA 365",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     40,
+     40,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
+   },
+   "texto_tela": {
+    "texto": "IMPOSTOS · MULTAS · HONORÁRIOS",
+    "y": 470,
+    "tam": 80,
+    "em": 0
+   },
+   "inicio": 542.49
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     40,
+     40,
+     50
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 546.9,
+   "texto_tela": {
+    "texto": "IMPOSTOS · MULTAS · HONORÁRIOS",
+    "y": 470,
+    "tam": 80,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "neutro",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 550.5
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "neutro",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 552.33
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "desfoque_fundo": 8,
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1
+    ],
+    "para": [
+     960,
+     540,
+     1.25
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "close",
+     "hora": "03:00",
+     "notificacoes": [
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.0
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.4
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.8
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.2000000000000002
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.6
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 2.0
+      }
+     ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "tremor",
+     "forca": 5,
+     "em": 0,
+     "dur": 2
+    }
+   ],
+   "inicio": 554.16
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     25,
+     25,
+     30
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "NO VELÓRIO",
+    "y": 470,
+    "tam": 100,
+    "em": 0
+   },
+   "vfx": [
+    {
+     "tipo": "tremor",
+     "forca": 4,
+     "em": 0.3,
+     "dur": 1
+    }
+   ],
+   "inicio": 557.46
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     235,
+     225,
+     215
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "NO CASAMENTO",
+    "y": 470,
+    "tam": 100,
+    "em": 0
+   },
+   "vfx": [
+    {
+     "tipo": "tremor",
+     "forca": 4,
+     "em": 0.3,
+     "dur": 1
+    }
+   ],
+   "inicio": 559.08
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     10,
+     10,
+     15
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "overlays": [
+    {
+     "tipo": "celular",
+     "tela": "notificacao",
+     "pos": "centro",
+     "hora": "23:59",
+     "notificacoes": [
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.0
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 0.5
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.0
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 1.5
+      },
+      {
+       "app": "Meu Banco",
+       "titulo": "Pix recebido",
+       "texto": "Você recebeu R$ 1,00",
+       "em": 2.0
+      }
+     ]
+    }
+   ],
+   "inicio": 560.57
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "esquerda",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.6
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.95
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "esquerda:0",
+     "expr": "triste",
+     "pose": "mao_cabeca"
+    }
+   ],
+   "inicio": 563.0
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 564.98
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "direita",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "triste",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 566.95
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.55
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.8
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "cruzado"
+    }
+   ],
+   "inicio": 568.91
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "sala_mae",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      150,
+      150,
+      155
+     ],
+     "roupa": [
+      170,
+      60,
+      110
+     ],
+     "detalhe": "avental",
+     "seed": 21,
+     "ancora": "frente:0",
+     "expr": "feliz",
+     "pose": "normal"
+    },
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:1",
+     "expr": "feliz",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 570.88
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "sala_mae",
+    "angulo": "direita",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      150,
+      150,
+      155
+     ],
+     "roupa": [
+      170,
+      60,
+      110
+     ],
+     "detalhe": "avental",
+     "seed": 21,
+     "ancora": "direita:0",
+     "expr": "feliz",
+     "pose": "normal"
+    },
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:1",
+     "expr": "feliz",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 573.01
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "padaria",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "feliz",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      120,
+      60,
+      30
+     ],
+     "roupa": [
+      190,
+      50,
+      40
+     ],
+     "detalhe": "avental",
+     "seed": 41,
+     "ancora": "frente:1",
+     "expr": "feliz",
+     "pose": "acena"
+    }
+   ],
+   "inicio": 575.15
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "direita",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.05
+    ],
+    "para": [
+     1160,
+     540,
+     1.2
+    ]
+   },
+   "texto_tela": {
+    "texto": "DE ONDE VEM?",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   },
+   "inicio": 577.56
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "direita",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 580.35,
+   "texto_tela": {
+    "texto": "DE ONDE VEM?",
+    "y": 150,
+    "tam": 90,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.4
+    },
+    "para": {
+     "ator": 0,
+     "parte": "rosto",
+     "zoom": 1.9
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "triste",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 582.63
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "direita",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "triste",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 585.22
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "esquerda",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "bone",
+     "roupa": [
+      230,
+      120,
+      40
+     ],
+     "seed": 12,
+     "ancora": "esquerda:0",
+     "expr": "feliz",
+     "pose": "normal"
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      150,
+      150,
+      155
+     ],
+     "roupa": [
+      170,
+      60,
+      110
+     ],
+     "detalhe": "avental",
+     "seed": 21,
+     "ancora": "esquerda:1",
+     "expr": "feliz",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 587.81
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "bone",
+     "roupa": [
+      230,
+      120,
+      40
+     ],
+     "seed": 12,
+     "ancora": "frente:0",
+     "expr": "feliz",
+     "pose": "normal"
+    },
+    {
+     "chapeu": "cabelo",
+     "cor_chapeu": [
+      150,
+      150,
+      155
+     ],
+     "roupa": [
+      170,
+      60,
+      110
+     ],
+     "detalhe": "avental",
+     "seed": 21,
+     "ancora": "frente:1",
+     "expr": "feliz",
+     "pose": "normal"
+    }
+   ],
+   "inicio": 590.37
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     20,
+     30
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
+   },
+   "texto_tela": {
+    "texto": "DINHEIRO DEMAIS, RÁPIDO DEMAIS",
+    "y": 470,
+    "tam": 84,
+    "em": 0
+   },
+   "inicio": 592.92
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     20,
+     30
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 595.79,
+   "texto_tela": {
+    "texto": "DINHEIRO DEMAIS, RÁPIDO DEMAIS",
+    "y": 470,
+    "tam": 84,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "apto_novo",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.15
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "bone",
+     "roupa": [
+      230,
+      120,
+      40
+     ],
+     "seed": 12,
+     "ancora": "frente:0",
+     "expr": "rindo",
+     "pose": "segura"
+    },
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:1",
+     "expr": "rindo",
+     "pose": "segura"
+    }
+   ],
+   "inicio": 598.13
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.25
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.45
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "convencido",
+     "pose": "aponta",
+     "fala": true
+    }
+   ],
+   "inicio": 600.18
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     30,
+     20,
+     70
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
+   },
+   "texto_tela": {
+    "texto": "R$ 1 POR SEGUNDO, PRA SEMPRE?",
+    "y": 470,
+    "tam": 90,
+    "em": 0
+   },
+   "inicio": 602.31
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     70,
+     40
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.08
+    ]
+   },
+   "texto_tela": {
+    "texto": "OU R$ 10 MILHÕES AGORA?",
+    "y": 470,
+    "tam": 96,
+    "em": 0
+   },
+   "inicio": 606.63
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     20,
+     70,
+     40
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.1800000000000002
+    ],
+    "para": [
+     1080,
+     540,
+     1.2800000000000002
+    ]
+   },
+   "inicio": 609.72,
+   "texto_tela": {
+    "texto": "OU R$ 10 MILHÕES AGORA?",
+    "y": 470,
+    "tam": 96,
+    "em": 0
+   }
+  },
+  {
+   "cenario": {
+    "tipo": "cor",
+    "cor": [
+     15,
+     15,
+     25
+    ]
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.1
+    ]
+   },
+   "texto_tela": {
+    "texto": "SEGUNDO  ou  DEZ MILHÕES",
+    "y": 470,
+    "tam": 100,
+    "em": 0
+   },
+   "inicio": 612.24
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "frente",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": [
+     960,
+     540,
+     1.0
+    ],
+    "para": [
+     960,
+     540,
+     1.12
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "frente:0",
+     "expr": "sorriso_largo",
+     "pose": "acena"
+    }
+   ],
+   "inicio": 614.33
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "quarto",
+    "angulo": "direita",
+    "hora": "noite"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.2
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.35
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      40,
+      110,
+      200
+     ],
+     "detalhe": "botoes",
+     "seed": 5,
+     "ancora": "direita:0",
+     "expr": "sorriso_largo",
+     "pose": "acena"
+    }
+   ],
+   "inicio": 617.02
+  }
+ ]
+}
