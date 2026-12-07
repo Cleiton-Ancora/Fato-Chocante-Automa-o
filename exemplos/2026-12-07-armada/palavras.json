@@ -1,0 +1,927 @@
+[
+{
+"w": "O",
+"start": 0.0,
+"end": 0.08
+},
+{
+"w": "pirata",
+"start": 0.16,
+"end": 0.48
+},
+{
+"w": "da",
+"start": 0.52,
+"end": 0.56
+},
+{
+"w": "rainha",
+"start": 0.64,
+"end": 0.96
+},
+{
+"w": "botou",
+"start": 1.04,
+"end": 1.36
+},
+{
+"w": "fogo",
+"start": 1.44,
+"end": 1.68
+},
+{
+"w": "no",
+"start": 1.8,
+"end": 1.92
+},
+{
+"w": "próprio",
+"start": 1.96,
+"end": 2.24
+},
+{
+"w": "navio.",
+"start": 2.36,
+"end": 2.96
+},
+{
+"w": "E",
+"start": 2.987,
+"end": 3.013
+},
+{
+"w": "mandou",
+"start": 3.04,
+"end": 3.28
+},
+{
+"w": "ele",
+"start": 3.36,
+"end": 3.6
+},
+{
+"w": "contra",
+"start": 3.72,
+"end": 3.84
+},
+{
+"w": "a",
+"start": 3.867,
+"end": 3.893
+},
+{
+"w": "maior",
+"start": 3.92,
+"end": 4.24
+},
+{
+"w": "frota",
+"start": 4.4,
+"end": 4.64
+},
+{
+"w": "do",
+"start": 4.72,
+"end": 4.8
+},
+{
+"w": "mundo.",
+"start": 4.88,
+"end": 5.52
+},
+{
+"w": "Os",
+"start": 5.56,
+"end": 5.6
+},
+{
+"w": "marinheiros",
+"start": 5.68,
+"end": 6.08
+},
+{
+"w": "dele",
+"start": 6.16,
+"end": 6.32
+},
+{
+"w": "travaram:",
+"start": 6.36,
+"end": 7.12
+},
+{
+"w": "Capitão,",
+"start": 7.173,
+"end": 7.76
+},
+{
+"w": "esse",
+"start": 7.84,
+"end": 7.92
+},
+{
+"w": "navio",
+"start": 8.04,
+"end": 8.24
+},
+{
+"w": "é",
+"start": 8.32,
+"end": 8.4
+},
+{
+"w": "seu!",
+"start": 8.48,
+"end": 8.96
+},
+{
+"w": "Ele",
+"start": 9.04,
+"end": 9.12
+},
+{
+"w": "só",
+"start": 9.16,
+"end": 9.28
+},
+{
+"w": "respondeu:",
+"start": 9.36,
+"end": 10.08
+},
+{
+"w": "Era.",
+"start": 10.16,
+"end": 10.72
+},
+{
+"w": "1588.",
+"start": 10.78,
+"end": 12.54
+},
+{
+"w": "O",
+"start": 12.567,
+"end": 12.593
+},
+{
+"w": "rei",
+"start": 12.62,
+"end": 12.7
+},
+{
+"w": "da",
+"start": 12.78,
+"end": 12.82
+},
+{
+"w": "Espanha",
+"start": 12.86,
+"end": 13.26
+},
+{
+"w": "mandou",
+"start": 13.34,
+"end": 13.54
+},
+{
+"w": "a",
+"start": 13.58,
+"end": 13.62
+},
+{
+"w": "Invencível",
+"start": 13.66,
+"end": 14.22
+},
+{
+"w": "Armada",
+"start": 14.3,
+"end": 14.7
+},
+{
+"w": "invadir",
+"start": 14.82,
+"end": 15.18
+},
+{
+"w": "a",
+"start": 15.22,
+"end": 15.26
+},
+{
+"w": "Inglaterra.",
+"start": 15.3,
+"end": 16.06
+},
+{
+"w": "Os",
+"start": 16.1,
+"end": 16.14
+},
+{
+"w": "navios",
+"start": 16.22,
+"end": 16.54
+},
+{
+"w": "andavam",
+"start": 16.62,
+"end": 16.94
+},
+{
+"w": "colados,",
+"start": 17.02,
+"end": 17.553
+},
+{
+"w": "numa",
+"start": 17.607,
+"end": 17.74
+},
+{
+"w": "meia-lua",
+"start": 17.78,
+"end": 18.14
+},
+{
+"w": "gigante.",
+"start": 18.22,
+"end": 19.02
+},
+{
+"w": "Quatro",
+"start": 19.06,
+"end": 19.26
+},
+{
+"w": "batalhas,",
+"start": 19.34,
+"end": 19.98
+},
+{
+"w": "e",
+"start": 20.02,
+"end": 20.06
+},
+{
+"w": "os",
+"start": 20.1,
+"end": 20.14
+},
+{
+"w": "ingleses",
+"start": 20.3,
+"end": 20.62
+},
+{
+"w": "não",
+"start": 20.7,
+"end": 20.86
+},
+{
+"w": "conseguiram",
+"start": 20.94,
+"end": 21.42
+},
+{
+"w": "quebrar",
+"start": 21.5,
+"end": 21.74
+},
+{
+"w": "a",
+"start": 21.767,
+"end": 21.793
+},
+{
+"w": "formação.",
+"start": 21.82,
+"end": 22.54
+},
+{
+"w": "Até",
+"start": 22.66,
+"end": 22.82
+},
+{
+"w": "que",
+"start": 22.86,
+"end": 22.9
+},
+{
+"w": "a",
+"start": 22.94,
+"end": 23.02
+},
+{
+"w": "Armada",
+"start": 23.1,
+"end": 23.34
+},
+{
+"w": "ancorou",
+"start": 23.46,
+"end": 23.74
+},
+{
+"w": "em",
+"start": 23.82,
+"end": 23.9
+},
+{
+"w": "Calais.",
+"start": 24.02,
+"end": 24.46
+},
+{
+"w": "À",
+"start": 24.5,
+"end": 24.54
+},
+{
+"w": "meia-noite,",
+"start": 24.62,
+"end": 25.34
+},
+{
+"w": "oito",
+"start": 25.42,
+"end": 25.58
+},
+{
+"w": "navios",
+"start": 25.66,
+"end": 26.06
+},
+{
+"w": "velhos,",
+"start": 26.14,
+"end": 26.62
+},
+{
+"w": "cheios",
+"start": 26.7,
+"end": 26.94
+},
+{
+"w": "de",
+"start": 27.02,
+"end": 27.18
+},
+{
+"w": "piche",
+"start": 27.22,
+"end": 27.5
+},
+{
+"w": "e",
+"start": 27.54,
+"end": 27.58
+},
+{
+"w": "com",
+"start": 27.66,
+"end": 27.74
+},
+{
+"w": "os",
+"start": 27.78,
+"end": 27.82
+},
+{
+"w": "canhões",
+"start": 27.9,
+"end": 28.22
+},
+{
+"w": "carregados,",
+"start": 28.3,
+"end": 29.1
+},
+{
+"w": "desceram",
+"start": 29.26,
+"end": 29.58
+},
+{
+"w": "com",
+"start": 29.66,
+"end": 29.74
+},
+{
+"w": "o",
+"start": 29.767,
+"end": 29.793
+},
+{
+"w": "vento",
+"start": 29.82,
+"end": 30.14
+},
+{
+"w": "direto",
+"start": 30.3,
+"end": 30.62
+},
+{
+"w": "pra",
+"start": 30.7,
+"end": 30.78
+},
+{
+"w": "ela.",
+"start": 30.9,
+"end": 31.26
+},
+{
+"w": "Os",
+"start": 31.34,
+"end": 31.42
+},
+{
+"w": "barcos",
+"start": 31.5,
+"end": 31.74
+},
+{
+"w": "espanhóis",
+"start": 31.82,
+"end": 32.22
+},
+{
+"w": "puxaram",
+"start": 32.26,
+"end": 32.7
+},
+{
+"w": "dois",
+"start": 32.78,
+"end": 32.94
+},
+{
+"w": "pra",
+"start": 33.02,
+"end": 33.1
+},
+{
+"w": "longe.",
+"start": 33.18,
+"end": 33.74
+},
+{
+"w": "Mesmo",
+"start": 33.82,
+"end": 33.98
+},
+{
+"w": "assim,",
+"start": 34.06,
+"end": 34.38
+},
+{
+"w": "a",
+"start": 34.42,
+"end": 34.46
+},
+{
+"w": "frota",
+"start": 34.54,
+"end": 34.86
+},
+{
+"w": "inteira",
+"start": 35.02,
+"end": 35.26
+},
+{
+"w": "entrou",
+"start": 35.34,
+"end": 35.5
+},
+{
+"w": "em",
+"start": 35.58,
+"end": 35.66
+},
+{
+"w": "pânico.",
+"start": 35.7,
+"end": 36.22
+},
+{
+"w": "Cortaram",
+"start": 36.3,
+"end": 36.62
+},
+{
+"w": "as",
+"start": 36.7,
+"end": 36.78
+},
+{
+"w": "cordas",
+"start": 36.9,
+"end": 37.1
+},
+{
+"w": "das",
+"start": 37.22,
+"end": 37.34
+},
+{
+"w": "âncoras",
+"start": 37.42,
+"end": 37.74
+},
+{
+"w": "e",
+"start": 37.82,
+"end": 37.9
+},
+{
+"w": "fugiram",
+"start": 37.94,
+"end": 38.3
+},
+{
+"w": "no",
+"start": 38.34,
+"end": 38.38
+},
+{
+"w": "escuro.",
+"start": 38.46,
+"end": 39.1
+},
+{
+"w": "Nenhum",
+"start": 39.153,
+"end": 39.42
+},
+{
+"w": "navio",
+"start": 39.5,
+"end": 39.82
+},
+{
+"w": "espanhol",
+"start": 39.86,
+"end": 40.22
+},
+{
+"w": "pegou",
+"start": 40.3,
+"end": 40.46
+},
+{
+"w": "fogo.",
+"start": 40.54,
+"end": 41.1
+},
+{
+"w": "Sabe",
+"start": 41.153,
+"end": 41.26
+},
+{
+"w": "por",
+"start": 41.34,
+"end": 41.5
+},
+{
+"w": "quê?",
+"start": 41.54,
+"end": 41.9
+},
+{
+"w": "Três",
+"start": 41.98,
+"end": 42.14
+},
+{
+"w": "anos",
+"start": 42.22,
+"end": 42.46
+},
+{
+"w": "antes,",
+"start": 42.54,
+"end": 42.86
+},
+{
+"w": "em",
+"start": 42.94,
+"end": 43.02
+},
+{
+"w": "Antuérpia,",
+"start": 43.1,
+"end": 43.74
+},
+{
+"w": "um",
+"start": 43.78,
+"end": 43.82
+},
+{
+"w": "engenheiro",
+"start": 43.9,
+"end": 44.22
+},
+{
+"w": "italiano",
+"start": 44.34,
+"end": 44.7
+},
+{
+"w": "soltou",
+"start": 44.78,
+"end": 45.02
+},
+{
+"w": "navios",
+"start": 45.1,
+"end": 45.5
+},
+{
+"w": "recheados",
+"start": 45.58,
+"end": 46.14
+},
+{
+"w": "de",
+"start": 46.18,
+"end": 46.22
+},
+{
+"w": "pólvora",
+"start": 46.38,
+"end": 46.78
+},
+{
+"w": "contra",
+"start": 46.9,
+"end": 47.02
+},
+{
+"w": "os",
+"start": 47.06,
+"end": 47.1
+},
+{
+"w": "espanhóis.",
+"start": 47.18,
+"end": 47.9
+},
+{
+"w": "Um",
+"start": 47.98,
+"end": 48.06
+},
+{
+"w": "deles",
+"start": 48.14,
+"end": 48.38
+},
+{
+"w": "explodiu",
+"start": 48.5,
+"end": 49.02
+},
+{
+"w": "e",
+"start": 49.06,
+"end": 49.1
+},
+{
+"w": "matou",
+"start": 49.22,
+"end": 49.42
+},
+{
+"w": "800",
+"start": 49.5,
+"end": 50.14
+},
+{
+"w": "soldados.",
+"start": 50.26,
+"end": 50.94
+},
+{
+"w": "Ficou",
+"start": 50.98,
+"end": 51.18
+},
+{
+"w": "conhecido",
+"start": 51.26,
+"end": 51.66
+},
+{
+"w": "como",
+"start": 51.74,
+"end": 51.9
+},
+{
+"w": "queimador",
+"start": 51.98,
+"end": 52.54
+},
+{
+"w": "do",
+"start": 52.58,
+"end": 52.62
+},
+{
+"w": "inferno.",
+"start": 52.7,
+"end": 53.42
+},
+{
+"w": "E",
+"start": 53.46,
+"end": 53.5
+},
+{
+"w": "esse",
+"start": 53.58,
+"end": 53.66
+},
+{
+"w": "engenheiro",
+"start": 53.74,
+"end": 54.22
+},
+{
+"w": "agora",
+"start": 54.3,
+"end": 54.7
+},
+{
+"w": "trabalhava",
+"start": 54.78,
+"end": 55.26
+},
+{
+"w": "pra",
+"start": 55.34,
+"end": 55.42
+},
+{
+"w": "rainha.",
+"start": 55.58,
+"end": 56.06
+},
+{
+"w": "A",
+"start": 56.087,
+"end": 56.113
+},
+{
+"w": "meia-lua",
+"start": 56.14,
+"end": 56.54
+},
+{
+"w": "virou",
+"start": 56.62,
+"end": 56.78
+},
+{
+"w": "bagunça,",
+"start": 56.94,
+"end": 57.46
+},
+{
+"w": "e",
+"start": 57.5,
+"end": 57.527
+},
+{
+"w": "os",
+"start": 57.553,
+"end": 57.58
+},
+{
+"w": "ingleses",
+"start": 57.66,
+"end": 58.14
+},
+{
+"w": "caíram",
+"start": 58.22,
+"end": 58.46
+},
+{
+"w": "em",
+"start": 58.54,
+"end": 58.62
+},
+{
+"w": "cima.",
+"start": 58.7,
+"end": 59.18
+},
+{
+"w": "Só",
+"start": 59.22,
+"end": 59.3
+},
+{
+"w": "que",
+"start": 59.34,
+"end": 59.38
+},
+{
+"w": "o",
+"start": 59.42,
+"end": 59.46
+},
+{
+"w": "pior",
+"start": 59.5,
+"end": 59.82
+},
+{
+"w": "veio",
+"start": 59.9,
+"end": 60.06
+},
+{
+"w": "depois.",
+"start": 60.14,
+"end": 60.86
+},
+{
+"w": "Sem",
+"start": 60.94,
+"end": 61.02
+},
+{
+"w": "âncoras",
+"start": 61.1,
+"end": 61.42
+},
+{
+"w": "pra",
+"start": 61.5,
+"end": 61.58
+},
+{
+"w": "se",
+"start": 61.66,
+"end": 61.74
+},
+{
+"w": "segurar,",
+"start": 61.82,
+"end": 62.3
+},
+{
+"w": "a",
+"start": 62.327,
+"end": 62.353
+},
+{
+"w": "tempestade",
+"start": 62.38,
+"end": 62.94
+},
+{
+"w": "jogou",
+"start": 62.993,
+"end": 63.26
+},
+{
+"w": "dezenas",
+"start": 63.38,
+"end": 63.82
+},
+{
+"w": "de",
+"start": 63.86,
+"end": 63.9
+},
+{
+"w": "navios",
+"start": 64.02,
+"end": 64.3
+},
+{
+"w": "contra",
+"start": 64.38,
+"end": 64.54
+},
+{
+"w": "as",
+"start": 64.62,
+"end": 64.7
+},
+{
+"w": "pedras.",
+"start": 64.78,
+"end": 65.42
+}
+]

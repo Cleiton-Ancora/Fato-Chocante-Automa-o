@@ -8,6 +8,17 @@ Os cenários e props 2D dos vídeos anteriores podem ser reaproveitados sem rees
 - Ao fim do dia, copie o `extras.py` novo para `motor/biblioteca_2d/<colecao>.py`, sem alterar o código, e acrescente as linhas da nova coleção aqui.
 - Mundo 1620×2880. A hora e o céu saem do parâmetro `ceu`/`luz`. Confira na folha de planos.
 
+## armada (07/12/2026 – brulotes ingleses contra a Invencível Armada em Calais, 1588)
+Efeitos e objetos POR CIMA de fundos 3D (o lugar continua sendo o fundo 3D do catálogo; não é cenário 2D).
+| tipo | parâmetros | o que é |
+|---|---|---|
+| armada.frota | nome (navio), angulo (direita), hora, navios [{x, y, esc, tipo esp/ing/fogo, vx, vy, vesc, t0, gira, esp}], meialua {cx, y, n, larg, esc, dispersa}, pedras t0, corte_y, escuro | fundo 3D do convés + galeões no horizonte (atrás da amurada: some tudo abaixo de corte_y); "fogo" = brulote em chamas; meia-lua espanhola que se espalha em "dispersa"; rochedos com espuma |
+| armada.mapa | nome (tribunal), close_mesa, hora, modo meialua/batalha/ancora/brulotes/bagunca/ataque/deriva, t0, rotulo | pergaminho sobre a mesa: Inglaterra, França, CALAIS, meia-lua de galeões; tiros, âncoras, brulotes chegando, frota espalhando, deriva até a costa com X vermelho e chuva |
+| armada.corda | nome (navio), close_chao, hora, corte t | cabo grosso da âncora e machado que corta em t (lascas, pontas chicoteando) |
+| prop armada.canhao / armada.barril_piche | esc | canhão de bronze na carreta / barril de piche |
+
+Depende da coleção `londres` (`_fogo`; importa a irmã quando carregada pela biblioteca).
+
 ## grisu (06/12/2026 – o mineiro que queimava o grisu de propósito, minas de carvão)
 Efeitos e objetos POR CIMA de fundos 3D (o lugar continua sendo o fundo 3D do catálogo; não é cenário 2D).
 | tipo | parâmetros | o que é |
