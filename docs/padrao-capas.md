@@ -1,0 +1,38 @@
+# Padrão de capas de alto CTR (vídeo longo 16:9; vale para qualquer formato)
+
+Origem: o longo "E se você ganhasse R$ 1 a cada SEGUNDO?" teve capa fraca (quase nenhum clique). Comparação com as capas que mais rendem no nicho "E se…" (referências do usuário, 12/2026: "E se sua velocidade DOBRASSE todo dia?", "reflexos SOBRE-HUMANOS", "E se o seu pulo DOBRASSE…", "IA EM 2004" etc.).
+
+## Por que a nossa falhou
+| Nossa capa | Referências que funcionam |
+|---|---|
+| Fundo azul chapado e escuro | Cenas saturadas, contraste frio × quente, brilho atrás do rosto |
+| Personagem pequeno (~25% da altura), no canto | **Rosto enorme em close** (50–70% do quadro), expressão forte e legível em miniatura |
+| Celular com app como protagonista (parece print) | Nenhuma UI como protagonista; o personagem é o centro |
+| 2 textos concorrendo (título + selo) em tamanhos diferentes | **1 a 3 palavras por painel**, fonte condensada gigante, branco com contorno preto, o **número em amarelo** |
+| Um único momento, sem história | **2 ou 3 painéis do mesmo personagem** (antes → depois, "1x → 1.000.000x", "DIA 1 → DIA 7", "25 CM → 16 M → ESPAÇO"): a capa conta a escalada sozinha |
+| Texto no meio da imagem | Texto no **topo**, ocupando ~20% da altura, acima da cabeça |
+
+## Regras (checklist antes de aprovar a capa)
+1. **2 ou 3 painéis** com o mesmo protagonista (mesma roupa), mostrando a escala da regra (início × fim, ou início × meio × absurdo).
+2. **Rosto em close**, expressão diferente em cada painel (neutro/cansado → chocado/eufórico). Olhos grandes legíveis a 160 px de largura.
+3. **Texto:** no máximo 3 palavras por painel, topo, fonte condensada (Anton), branco com contorno preto grosso; só **um** elemento em amarelo (o número ou a palavra-chave do painel final).
+4. **Número concreto** em pelo menos um painel ("R$ 1", "31 MI", "1.000.000x", "DIA 7", "MACH 3").
+5. **Cor:** painéis com temperaturas opostas (azul/roxo frio → laranja/dourado quente), saturação alta, brilho atrás do rosto do painel "final". Nada de fundo escuro chapado.
+6. **Sem UI, sem selo extra, sem 2º título.** O título do vídeo faz o resto (a capa não repete o título).
+7. **Teste de miniatura:** reduzir para ~320×180 e conferir que o número e a expressão ainda leem. Se não leem, aumentar.
+8. Sem IA de imagem (regra do projeto): o impacto vem de close, contraste e brilho, feitos por código.
+
+## Ferramenta
+`motor/capa_ctr.py` monta a capa por código (motor 16x9 + Pillow): `montar(paineis, saida)`. Cada painel = `fundo` (cor ou placa 3D), `ator` (expressão/pose/roupa), `rotulo`, `destaque`, `brilho`. Exemplo mínimo:
+
+```python
+import sys; sys.path.insert(0, "motor"); import capa_ctr as C
+VC = {"chapeu": "cabelo", "roupa": [40,165,90], "detalhe": "botoes", "seed": 5}
+C.montar([{"rotulo": "R$ 1", "fundo": [25,60,150], "ator": dict(VC, expr="neutro", pose="maos_rosto"), "brilho": [90,150,255]},
+          {"rotulo": "R$ 31 MI", "destaque": True, "fundo": [200,80,20], "ator": dict(VC, expr="chocado", pose="maos_rosto"), "brilho": [255,200,60]}],
+         "capa_youtube.jpg")   # rodar com FUNDOS_DIR=fundos
+```
+Limite atual: o boneco do motor é simples; o ganho vem da composição (close, painéis, cor, texto). Fundos `placa3d` (biblioteca 3D) com desfoque dão mais profundidade que cor chapada.
+
+## Medir
+Depois de publicar, comparar o CTR de capa (YouTube Studio → Alcance) com o do vídeo anterior em 48 h e registrar no painel; capa com CTR baixo em 48 h pode ser trocada (a troca de miniatura pede confirmação do usuário).
