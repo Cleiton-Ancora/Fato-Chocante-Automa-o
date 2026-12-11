@@ -969,6 +969,33 @@ def camera(sh, lt):
         cy = min(max(cy, hy), bh / S - hy) if bh / S >= 2 * hy else bh / S / 2
     return cx, cy, max(.6, z), rot
 
+def _foco_em(sh, lt):
+    """Rack focus: sh["foco"]=[{"em":s,"ator":i|"fundo","dur":.4}, ...] -> posicao de foco (indice fracionario do ator; -1 = fundo). None = desligado."""
+    fl = sh.get("foco")
+    if not fl: return None
+    pos = lambda f: -1.0 if f.get("ator") == "fundo" else float(f.get("ator", 0))
+    f_atual = pos(fl[0])
+    for f in sorted(fl[1:], key=lambda x: x.get("em", 0)):
+        q = (lt - f.get("em", 0)) / max(.05, f.get("dur", .4))
+        if q <= 0: break
+        f_atual = lerp(f_atual, pos(f), ease(min(1, q), "inout")) if q < 1 else pos(f)
+    return f_atual
+
+def _paralaxe(fr, sh, lt, dur, c):
+    """Travelling 2.5D: o primeiro plano desliza mais que o fundo (camera 'atravessando' o cenario).
+    camera.travelling={"dx":90,"forca":1.0,"mapa":"arquivo_prof.png"}; sem mapa usa gradiente (embaixo=perto, topo=longe)."""
+    import numpy as np
+    tv = c["travelling"]; k = ease(lt / dur, c.get("ease", "inout")) - .5; amp = tv.get("dx", 90) * k * tv.get("forca", 1.0) * (W / 1080)
+    key = (tv.get("mapa"), W, H)
+    if key not in _PROF:
+        if tv.get("mapa") and os.path.exists(tv["mapa"]): m = np.asarray(Image.open(tv["mapa"]).convert("L").resize((W, H)), dtype=np.float32) / 255
+        else: m = np.repeat((np.linspace(0, 1, H, dtype=np.float32) ** 1.6)[:, None], W, axis=1)
+        _PROF[key] = m
+    m = _PROF[key]; a = np.asarray(fr.convert("RGB")); xs = np.arange(W)[None, :] - (m * amp).astype(np.int32)
+    out = np.take_along_axis(a, np.clip(xs, 0, W - 1)[:, :, None].repeat(3, axis=2), axis=1)
+    return Image.fromarray(out).convert("RGBA")
+_PROF = {}
+
 def montar_quadro(sh, lt, t):
     CABECAS.clear()
     cx, cy, z, rot = camera(sh, lt)
@@ -976,6 +1003,11 @@ def montar_quadro(sh, lt, t):
     bg = sh["_bg"]
     fr = bg.crop((int(x0), int(y0), int(x0 + vw), int(y0 + vh))).resize((W, H), Image.BILINEAR)
     fator = W / vw
+    if sh.get("camera", {}).get("travelling"): fr = _paralaxe(fr, sh, lt, max(.1, sh["fim"] - sh["inicio"]), sh["camera"])  # opt-in
+    foco = _foco_em(sh, lt); raio_foco = sh.get("foco_raio", 5)
+    if foco is not None:  # fundo desfocado quando o foco esta num ator; nitido quando o foco e o fundo
+        _fb = max(0.0, min(1.0, foco + 1))
+        if _fb > .05: fr = fr.filter(ImageFilter.GaussianBlur(raio_foco * _fb))
     dof = sh.get("dof", V4CFG.get("dof"))  # opt-in: desfoque de fundo em planos fechados (so o cenario; atores ficam nitidos)
     if dof:
         dz = dof if isinstance(dof, dict) else {}
@@ -1012,6 +1044,9 @@ def montar_quadro(sh, lt, t):
             if o.get("gira_em"): oo["gira"] = _anim(o["gira_em"], lt, o.get("gira", 0))
             if oo.get("fala") and PALAVRAS and BOCA_SYNC and o.get("boca_sync", True): oo["_visema"] = visema(t)  # V3
             img, (ax, ay) = desenhar_boneco(oo, t, e)
+            if foco is not None:  # rack focus: ator fora de foco fica desfocado (so quem esta no foco fica nitido)
+                _i = next((j for j, a_ in enumerate(sh["atores"]) if a_ is o), 0); _d = 1.0 if foco < 0 else min(1.0, abs(_i - foco))
+                if _d > .05: img = img.filter(ImageFilter.GaussianBlur(raio_foco * _d * .6))
             sx, sy = p2s(x, y); es = e * o.get("escala", 1)
             if V4: img, ax, ay = _v4_ator(img, ax, ay, o, oo, lt, t, sh, fr, sx, sy, es)
             if o.get("sombra", True): sombra_chao(fr, sx, sy, int(150 * es), int(30 * es), 90)

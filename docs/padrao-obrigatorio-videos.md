@@ -292,6 +292,8 @@ Incorporado em dez/2026 a partir da comparação com a skill `cartoon-audio-shor
 | `"efeito": "grua"` | Varredura vertical mantendo o zoom. |
 | `"caminho": [[cx,cy,zoom,rot], ...]` | Caminho curvo próprio (Catmull-Rom), pontos igualmente espaçados no plano. |
 | `"chutes": [{"em":s,"forca":.12,"dur":.3}]` | Tranco de zoom em impacto. |
+| `"travelling": {"dx":90,"forca":1,"mapa":"prof.png"}` | Câmera "atravessando" o cenário: paralaxe 2,5D, o primeiro plano desliza mais que o fundo. Sem `mapa`, usa gradiente (embaixo = perto). `mapa` = PNG em tons de cinza (claro = perto), ex. passe de profundidade do Blender. Não é 3D real: o cenário continua sendo a imagem pré-renderizada. |
+| `"foco": [{"em":0,"ator":0},{"em":1.2,"ator":1,"dur":.4},{"em":2.5,"ator":"fundo"}]` (no **plano**, não na câmera) | Rack focus: só o ator em foco fica nítido, os outros e o fundo desfocam; `"ator":"fundo"` deixa o cenário nítido. `foco_raio` (padrão 5) no plano. |
 | `tremor` / `vfx tremor` | Tremida já existente (impactos). |
 
 Sem essas chaves, a câmera segue `de`→`para` como antes. Regra: plano sem movimento por 4+ quadros não existe; ritmo = recuo/grua/drone nos planos de revelação, push-in na virada, chute nos impactos.
