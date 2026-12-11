@@ -43,3 +43,11 @@ Depois de publicar, comparar o CTR de capa (YouTube Studio → Alcance) com o do
 3. Eu monto: recorte/enquadramento, divisórias, texto no topo e número amarelo por código, teste de miniatura 320x180, e mostro ao usuário antes de qualquer envio ao YouTube.
 Regras: o personagem tem de ser o mesmo boneco do vídeo (cabeça redonda branca, contorno preto, mesma roupa); sem pessoa real, marca ou logo; sem texto gerado pela IA na imagem final (cobrir/refazer por código); guardar o prompt usado ao lado da capa.
 
+## Meta de CTR e teste A/B
+- **Meta do usuário (11/12/2026): CTR de capa ≥ 10%.** É uma meta, não uma garantia: o CTR depende também do título, do público e da origem do tráfego (Sugeridos e Início costumam dar CTR menor que a Busca). Medir sempre em Studio → Alcance → "CTR de impressões", nas primeiras 48 h e depois em 7 dias.
+- **Sempre 3 variantes por vídeo**, mudando uma coisa de cada vez: (A) 2 painéis antes→depois; (B) 3 painéis em escada (X → Y → absurdo); (C) 1 rosto gigante + 1 número gigante. Todas seguem o checklist acima.
+- **Usar "Testar e comparar" do YouTube Studio** (teste de miniaturas): subir as 3 e deixar o YouTube dividir o tráfego; ficar com a vencedora por tempo de exibição. Se o canal não tiver o recurso, trocar a capa após 48 h e comparar o CTR da janela (`publicacao/trocar_capa.py`).
+- **Capa e título juntos:** título "E se você [regra]?" com 1 palavra em CAIXA ALTA que NÃO repete o texto da capa; a capa mostra o número/escala, o título faz a pergunta.
+- **Registrar** no painel (`producao/<id>`): variante vencedora, CTR 48 h e 7 dias, e o que mudou. Se ficar abaixo de 6% em 48 h, trocar por outra variante antes de investir em novo vídeo parecido.
+- **Referência de nicho (prints do usuário):** vídeos com capa em painéis + número tiveram 150 mil a 1,9 mi de visualizações; usar como padrão visual, nunca copiar personagem, arte ou texto de outro canal.
+
