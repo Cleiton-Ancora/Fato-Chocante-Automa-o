@@ -911,12 +911,45 @@ def trans_deslize(a, b, k, d=1):
     return whip(out, k, d)
 
 # ---------------- camera + render ----------------
+def _catmull(pts, k):
+    """pts = [[cx,cy,zoom,rot], ...] igualmente espacados em k (0..1); spline Catmull-Rom (movimento curvo, tipo drone/grua)."""
+    n = len(pts)
+    if n == 1: return tuple(pts[0])
+    f = min(max(k, 0), 1) * (n - 1); i = min(int(f), n - 2); u = f - i
+    P = lambda j: [float(v) for v in list(pts[min(max(j, 0), n - 1)]) + [0] * (4 - len(pts[min(max(j, 0), n - 1)]))]
+    p0, p1, p2, p3 = P(i - 1), P(i), P(i + 1), P(i + 2)
+    return tuple(.5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (-a + 3 * b - 3 * c + d) * u ** 3) for a, b, c, d in zip(p0, p1, p2, p3))
+
+def _ef_drone(de, para):  # arco lateral + sobe + abre (afasta) com leve giro: "drone" revelando o cenario
+    (x0, y0, z0, r0), (x1, y1, z1, r1) = de, para; dx = 90
+    return [[x0, y0, z0, r0], [x0 + dx, (y0 + y1) / 2 - 60, (z0 + z1) / 2 * .97, r0 + 1.5], [x1 + dx * .4, y1 - 20, z1, r1 + 2.0], [x1, y1, z1, r1]]
+
+def _ef_empurrao(de, para):  # push-in com giro (virada): chega girando ate 4 graus
+    (x0, y0, z0, r0), (x1, y1, z1, r1) = de, para
+    return [[x0, y0, z0, r0], [(x0 + x1) / 2, (y0 + y1) / 2, z0 + (z1 - z0) * .35, r0 + 1], [x1, y1, z1 * 1.04, r1 + 4]]
+
+def _ef_recuo(de, para):  # afastamento: comeca fechado, abre e revela (zoom out suave com leve queda)
+    (x0, y0, z0, r0), (x1, y1, z1, r1) = de, para
+    return [[x0, y0, max(z0, z1), r0], [(x0 + x1) / 2, (y0 + y1) / 2 + 15, (max(z0, z1) + min(z0, z1)) / 2, r0 - .6], [x1, y1, min(z0, z1), r1]]
+
+def _ef_grua(de, para):  # grua: varre na vertical mantendo o zoom, com sobe-e-desce curto
+    (x0, y0, z0, r0), (x1, y1, z1, r1) = de, para
+    return [[x0, y0, z0, r0], [x0, y0 + (y1 - y0) * .5 - 40, z0 * 1.02, r0], [x1, y1, z1, r1]]
+
+_EFEITOS_CAM = {"drone": _ef_drone, "empurrao": _ef_empurrao, "recuo": _ef_recuo, "grua": _ef_grua}
+
 def camera(sh, lt):
     c = sh.get("camera", {}); dur = max(.1, sh["fim"] - sh["inicio"])
     de = c.get("de", [540, 960, 1.0, 0]); para = c.get("para", [de[0], de[1], de[2] * 1.08, de[3] if len(de) > 3 else 0])
     de = list(de) + [0] * (4 - len(de)); para = list(para) + [0] * (4 - len(para))
     k = ease(lt / dur, c.get("ease", "inout"))
     cx, cy, z, rot = (lerp(a, b, k) for a, b in zip(de, para))
+    pts = c.get("caminho") or _EFEITOS_CAM.get(c.get("efeito"), lambda d, p: None)(de, para)  # opt-in: caminho curvo / efeitos de camera
+    if pts:
+        cx, cy, z, rot = _catmull(pts, ease(lt / dur, c.get("ease", "inout")) if not c.get("caminho") else clamp(lt / dur))
+    for ch in c.get("chutes", []):  # opt-in: "tranco" de zoom em impacto/virada: {"em": seg, "forca": .12, "dur": .3}
+        q = (lt - ch.get("em", 0)) / ch.get("dur", .3)
+        if 0 <= q < 1: z *= 1 + ch.get("forca", .12) * (1 - ease(q, "out"))
     tre = c.get("tremor", 0)
     for v in sh.get("vfx", []):
         if v["tipo"] == "tremor" and v.get("em", 0) <= lt <= v.get("em", 0) + v.get("dur", 1.2): tre = max(tre, v.get("forca", 18))

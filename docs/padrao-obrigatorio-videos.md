@@ -282,6 +282,20 @@ Incorporado em dez/2026 a partir da comparação com a skill `cartoon-audio-shor
 | `v4_cfg.vida: true` (ou `vida` no ator) | Personagem **nunca congela**: balanço sutil contínuo + cabecada nas palavras listadas em `enfase: [t,...]` (segundos locais do plano). |
 | `v4_cfg.dof` (ou `dof` no plano) | Desfoque de fundo em planos fechados (zoom ≥ `z_min`, padrão 1,25; `raio` padrão 4). Atores ficam nítidos. Ex.: `"dof": {"z_min":1.3,"raio":5}`. |
 
+**Câmera (dentro de `camera` do plano; opt-in, mesmas coordenadas do motor em 9:16 e 16:9):**
+
+| Chave | Efeito |
+|---|---|
+| `"efeito": "drone"` | Arco lateral + sobe + abre com leve giro (revelação). Usa `de`/`para` como início e fim. |
+| `"efeito": "empurrao"` | Push-in que chega girando ~4° (frase da virada, junto do `sting`). |
+| `"efeito": "recuo"` | Afastamento: começa fechado e abre revelando o cenário. |
+| `"efeito": "grua"` | Varredura vertical mantendo o zoom. |
+| `"caminho": [[cx,cy,zoom,rot], ...]` | Caminho curvo próprio (Catmull-Rom), pontos igualmente espaçados no plano. |
+| `"chutes": [{"em":s,"forca":.12,"dur":.3}]` | Tranco de zoom em impacto. |
+| `tremor` / `vfx tremor` | Tremida já existente (impactos). |
+
+Sem essas chaves, a câmera segue `de`→`para` como antes. Regra: plano sem movimento por 4+ quadros não existe; ritmo = recuo/grua/drone nos planos de revelação, push-in na virada, chute nos impactos.
+
 **Regras de roteiro/cena (valem para os dois formatos):**
 - Fato real: **checar na web antes** de oferecer; lenda vira "diz a lenda". Nenhuma pessoa real viva como alvo de piada.
 - Texto dentro da cena em PT-BR com acentuação correta e **nunca espelhado**.
