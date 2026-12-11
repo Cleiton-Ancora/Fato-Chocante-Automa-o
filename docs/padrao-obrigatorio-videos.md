@@ -73,7 +73,7 @@ Legenda do post (fora do vídeo): 1 frase de curiosidade + pergunta curta para c
 
 **Último plano:** o clímax (1–3 s) e corte seco na última palavra.
 
-**Som:** voz normalizada (-15 LUFS); música ambiente opcional bem baixa (≤10%); SFX: whoosh nos whips, impacto/rumble no clímax, pop nas linhas de impacto, impacto no flash (o motor gera sozinho).
+**Som:** voz normalizada (-15 LUFS); música ambiente opcional bem baixa (≤10%) — *padrão antigo; o padrão NOVO para vídeos novos é a seção "Padrão de áudio e vida (vertical e horizontal)" abaixo*; SFX: whoosh nos whips, impacto/rumble no clímax, pop nas linhas de impacto, impacto no flash (o motor gera sozinho).
 
 **Formato técnico:** 1080×1920, 30 fps, **60–70 s** (definido pelo usuário em 28/11/2026).
 
@@ -266,3 +266,27 @@ Reabertos os 5 exemplos (Downloads/Exemplo 1–5.mp4) e comparados com o vídeo 
 - Ator: poses `martela` (martelo na mão), `serra` (serrote), `ergue`, `empurra_forte`, `corre` (anda sozinho, braços bombeando); `"inclina_corpo": graus`; `"atua": false` / `"integra": false` desligam no ator.
 - Ferramentas: `motor/apertar_pausas.py`, `motor/auditoria_v4.py`. Regressão: projeto sem `"v4"` renderiza idêntico ao V3.1 (pagode inteiro, 2.016 quadros, 0 diferentes).
 - Render: ~0,3 s por quadro (≈ 10 min para 65 s na nuvem, 2 CPUs).
+
+---
+
+## Padrão de áudio e vida (vertical **e** horizontal)
+
+Incorporado em dez/2026 a partir da comparação com a skill `cartoon-audio-short`. Vale para **9:16 e 16:9** (nada depende do formato). Tudo é **opt-in** por chave do projeto: projetos antigos continuam com os mesmos quadros e o mesmo áudio (validado por `motor/teste_regressao.py`). **Vídeos novos devem ligar tudo.**
+
+| Chave do projeto | O que faz |
+|---|---|
+| `"mix_relativo": true` | Mixa por nível **relativo à voz**: trilha = 50% do RMS (com gate) da voz (−6 dB); SFX ≤ 50% e pico ≤ 0,7× o pico da voz; sem ducking nem compressão; depois só ganho linear até −14 LUFS + limitador de pico −1 dBFS. Imprime os níveis medidos (`mix_relativo: {...}`): conferir música ≈ −6 dB. (`motor/mix_relativo.py`) |
+| `"trilha": {"bpm":100,"clima":"misterio","virada":SEG,"seed":7}` | Trilha **gerada por código** (`motor/trilha.py`, só numpy). Climas: misterio, tenso, leve, epico. Na `virada` a música **para**, entra um golpe grave (sting) e um drone baixo até o fim. Qualquer duração. `"musica": "arquivo"` continua valendo e tem prioridade. |
+| `eventos` com `sting` | SFX de golpe grave extra (usar na frase da virada, junto do push-in). |
+| `"antecipa_reacao_quadros": 2` | Reações (`expr_em`/`pose_em`) caem 0–3 quadros **antes** da palavra. |
+| `v4_cfg.vida: true` (ou `vida` no ator) | Personagem **nunca congela**: balanço sutil contínuo + cabecada nas palavras listadas em `enfase: [t,...]` (segundos locais do plano). |
+| `v4_cfg.dof` (ou `dof` no plano) | Desfoque de fundo em planos fechados (zoom ≥ `z_min`, padrão 1,25; `raio` padrão 4). Atores ficam nítidos. Ex.: `"dof": {"z_min":1.3,"raio":5}`. |
+
+**Regras de roteiro/cena (valem para os dois formatos):**
+- Fato real: **checar na web antes** de oferecer; lenda vira "diz a lenda". Nenhuma pessoa real viva como alvo de piada.
+- Texto dentro da cena em PT-BR com acentuação correta e **nunca espelhado**.
+- A luz marca o momento (dia = normal, dourada = declínio/drama, azul-noite = explicação). **Salto de tempo/lugar = flash branco** (transição `flash`).
+- Frase da **virada**: música para + sting + push-in (com leve rotação). O desfecho físico cai na palavra final.
+- Nada parado por 4+ quadros: câmera viva, ator com `vida`, movimento secundário.
+- **Antes de renderizar vídeo longo:** rodar `python3 motor/lint_projeto.py projeto.json` (erros: parede vazia com personagem, texto espelhado; avisos: plano longo/curto, nada se mexendo, mix/trilha/vida desligados) **e** gerar a folha de contato (`motor/folha_planos.py`) para olhar quadro estreito, ângulo vazio, personagem escondido e contraste. Só então renderizar.
+

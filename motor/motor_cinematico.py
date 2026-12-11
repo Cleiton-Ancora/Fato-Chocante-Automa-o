@@ -774,9 +774,13 @@ SFX = {"whoosh": "anoisesrc=d=0.35:c=pink:a=0.6,bandpass=f=1200:w=900,afade=t=in
        "fogo": "anoisesrc=d=2.5:c=pink:a=0.8,bandpass=f=700:w=600,tremolo=f=13:d=0.7,afade=t=in:d=0.3,afade=t=out:st=1.6:d=0.9,volume=1.6",  # V3
        "onda": "anoisesrc=d=2.8:c=pink:a=1,lowpass=f=650,afade=t=in:d=1.1,afade=t=out:st=1.8:d=1,volume=2.2",
        "desabamento": "anoisesrc=d=2.4:c=brown:a=1,lowpass=f=260,tremolo=f=7:d=0.6,afade=t=out:st=0.6:d=1.8,volume=2.6",
+       "sting": "sine=f=60:d=1.4,afade=t=out:st=0.05:d=1.3,volume=2.5",  # virada (golpe grave)
        "ding": "sine=f=1320:d=0.28,afade=t=out:st=0.02:d=0.26,volume=0.8"}  # overlays (celular)
 
 def mixar(cfg, video, audio, eventos, saida):
+    if cfg.get("mix_relativo"):  # opt-in: musica/SFX em nivel relativo a voz (docs/padrao-obrigatorio-videos.md)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import mix_relativo, trilha
+        return mix_relativo.mixar_relativo(cfg, video, audio, eventos, saida, SFX, duracao, trilha)
     ins = ["-i", video, "-i", audio]; fil = [f"[1:a]loudnorm=I={cfg.get('lufs', -15)}:TP=-1.5:LRA=11,apad[v0]"]; mix = ["[v0]"]; n = 2
     if cfg.get("musica") and os.path.exists(cfg["musica"]):
         ins += ["-stream_loop", "-1", "-i", cfg["musica"]]; fil.append(f"[{n}:a]volume={cfg.get('volume_musica', 0.10)}[mu]"); mix.append("[mu]"); n += 1
@@ -807,6 +811,7 @@ def mixar(cfg, video, audio, eventos, saida):
 
 # ---------------- V4: cor e luz, atuacao, integracao do boneco, transicoes ----------------
 V4, V4CFG = False, {}
+ANTECIPA = 0  # reacoes (expr_em/pose_em) adiantadas N quadros; ligado por cfg['antecipa_reacao_quadros']
 LOOKS = {  # tom das sombras/luzes, saturacao, contraste, bloom, raios de luz (cor, alfa), brilho do boneco, cor da luz de recorte
     "dia":        dict(sombra=(25, 55, 115), luz=(255, 238, 205), sat=1.30, con=1.10, bloom=.22, raios=None, bon=1.00, rim=(255, 246, 225)),
     "entardecer": dict(sombra=(70, 35, 110), luz=(255, 165, 85), sat=1.34, con=1.10, bloom=.38, raios=((255, 190, 120), 80), bon=.96, rim=(255, 185, 115)),
@@ -857,6 +862,11 @@ def _v4_ator(img, ax, ay, o, oo, lt, t, sh, fr, sx, sy, es):
     lk = LOOKS.get(sh.get("_look"), LOOKS["dia"]); ang, kz, dy = 0.0, 1.0, 0.0; sd = o.get("seed", 0)
     if o.get("atua", V4CFG.get("atuacao", True)):
         ang += math.sin(t * 1.3 + sd) * 1.3
+        if o.get("vida", V4CFG.get("vida")):  # opt-in: nunca congela (balanco sutil + cabecada nas palavras enfatizadas)
+            ang += math.sin(t * .85 + sd * 1.7) * .9; dy -= (math.sin(t * 1.9 + sd) * .5 + .5) * 4 * es
+            for te in o.get("enfase", []):
+                q = (lt - te) / .22
+                if 0 <= q < 1: dy += math.sin(q * math.pi) * 10 * es; ang += math.sin(q * math.pi) * 1.6
         if oo.get("fala"): dy -= abs(math.sin(t * 9 + sd)) * 9 * es; ang += math.sin(t * 4.6 + sd) * 2.2
         trocas = [tt for ch in ("expr_em", "pose_em") for tt, _ in o.get(ch, []) if 0 < tt <= lt]
         if trocas:
@@ -933,6 +943,10 @@ def montar_quadro(sh, lt, t):
     bg = sh["_bg"]
     fr = bg.crop((int(x0), int(y0), int(x0 + vw), int(y0 + vh))).resize((W, H), Image.BILINEAR)
     fator = W / vw
+    dof = sh.get("dof", V4CFG.get("dof"))  # opt-in: desfoque de fundo em planos fechados (so o cenario; atores ficam nitidos)
+    if dof:
+        dz = dof if isinstance(dof, dict) else {}
+        if z >= dz.get("z_min", 1.25): fr = fr.filter(ImageFilter.GaussianBlur(dz.get("raio", 4) * min(1.0, (z - dz.get("z_min", 1.25)) / .25 + .4)))
     def w2s(x, y): return ((x - x0) * fator, (y - y0) * fator)
     def p2s(x, y): return w2s(x * S, y * S)  # coordenadas do projeto (1080x1920)
     if sh.get("_dyn"): sh["_dyn"](fr, t, w2s, fator, lt)
@@ -959,7 +973,7 @@ def montar_quadro(sh, lt, t):
             if V4: oo["_v4"] = True
             for chave in ("expr", "pose"):  # V2: [[t, valor], ...] troca expressao/pose no meio do plano (reacao na palavra)
                 for t_, v_ in sorted(o.get(chave + "_em", [])):
-                    if lt >= t_: oo[chave] = v_
+                    if lt >= t_ - ANTECIPA / FPS: oo[chave] = v_  # ANTECIPA=0 (padrao): comportamento antigo
             if o.get("olhar_em"):  # V3: virar a cabeca animado
                 oo["_vira"] = _anim(o["olhar_em"], lt, _conv_olhar(o.get("vira", o.get("olhar", 0)) or 0), _conv_olhar)
             if o.get("gira_em"): oo["gira"] = _anim(o["gira_em"], lt, o.get("gira", 0))
@@ -1104,8 +1118,8 @@ def y_legenda_livre(y, h, w=500):
 
 def ativar_v4(cfg):
     """V4: liga pelo projeto.json ("v4": true, opcoes em "v4_cfg"); define transicoes automaticas e loudness -14."""
-    global V4, V4CFG
-    V4 = bool(cfg.get("v4")); V4CFG = dict(cfg.get("v4_cfg", {}))
+    global V4, V4CFG, ANTECIPA
+    V4 = bool(cfg.get("v4")); V4CFG = dict(cfg.get("v4_cfg", {})); ANTECIPA = int(cfg.get("antecipa_reacao_quadros", 0))
     if not V4: return
     cfg.setdefault("lufs", -14)
     if "arco" in cfg: V4CFG.setdefault("arco", cfg["arco"])
