@@ -273,6 +273,8 @@ Reabertos os 5 exemplos (Downloads/Exemplo 1–5.mp4) e comparados com o vídeo 
 
 Incorporado em dez/2026 a partir da comparação com a skill `cartoon-audio-short`. Vale para **9:16 e 16:9** (nada depende do formato). Tudo é **opt-in** por chave do projeto: projetos antigos continuam com os mesmos quadros e o mesmo áudio (validado por `motor/teste_regressao.py`). **Vídeos novos devem ligar tudo.**
 
+**Atalho: `"padrao": "v5"` no projeto liga tudo de uma vez** (`v4`, `mix_relativo`, `antecipa_reacao_quadros: 2`, `v4_cfg.vida`, `v4_cfg.dof` e trilha gerada `misterio` 100 BPM). Para a música parar na virada, informe `"virada": SEG` (segundo da frase da virada). Qualquer chave escrita à mão no projeto vence o atalho. Câmera (`efeito`, `foco`, `travelling`, `chutes`) e `enfase` continuam por plano. Projetos sem `"padrao"` ficam exatamente como antes.
+
 | Chave do projeto | O que faz |
 |---|---|
 | `"mix_relativo": true` | Mixa por nível **relativo à voz**: trilha = 50% do RMS (com gate) da voz (−6 dB); SFX ≤ 50% e pico ≤ 0,7× o pico da voz; sem ducking nem compressão; depois só ganho linear até −14 LUFS + limitador de pico −1 dBFS. Imprime os níveis medidos (`mix_relativo: {...}`): conferir música ≈ −6 dB. (`motor/mix_relativo.py`) |

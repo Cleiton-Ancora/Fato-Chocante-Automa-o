@@ -1187,6 +1187,12 @@ def y_legenda_livre(y, h, w=500):
 def ativar_v4(cfg):
     """V4: liga pelo projeto.json ("v4": true, opcoes em "v4_cfg"); define transicoes automaticas e loudness -14."""
     global V4, V4CFG, ANTECIPA
+    if cfg.get("padrao") == "v5":  # PADRAO NOVO: liga de uma vez as chaves de audio/vida (docs/padrao-obrigatorio-videos.md); projetos sem "padrao" ficam como antes
+        cfg["v4"] = True; cfg["mix_relativo"] = cfg.get("mix_relativo", True); cfg.setdefault("antecipa_reacao_quadros", 2)
+        vc = cfg.setdefault("v4_cfg", {}); vc.setdefault("vida", True); vc.setdefault("dof", {"z_min": 1.25, "raio": 4})
+        if not cfg.get("musica"):
+            cfg.setdefault("trilha", {"bpm": 100, "clima": "misterio"})
+            if cfg.get("virada") is not None: cfg["trilha"].setdefault("virada", cfg["virada"])
     V4 = bool(cfg.get("v4")); V4CFG = dict(cfg.get("v4_cfg", {})); ANTECIPA = int(cfg.get("antecipa_reacao_quadros", 0))
     if not V4: return
     cfg.setdefault("lufs", -14)

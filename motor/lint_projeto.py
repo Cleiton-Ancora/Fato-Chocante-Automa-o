@@ -8,6 +8,9 @@ FRACOS = {"quarto": ("direita", "esquerda"), "concessionaria": ("direita", "esqu
           "apto_novo": ("direita", "esquerda"), "sala_mae": ("direita",)}  # paredes vazias: usar 'frente' quando houver personagem
 
 def checar(c, dur_total=None):
+    if c.get("padrao") == "v5":  # expande como o motor faz
+        c = dict(c, mix_relativo=c.get("mix_relativo", True), v4=True, v4_cfg=dict({"vida": True}, **c.get("v4_cfg", {})))
+        if not c.get("musica"): c["trilha"] = c.get("trilha") or {"virada": c.get("virada")}
     er, av = [], []; sh = c.get("shots", [])
     for i, s in enumerate(sh):
         ini = s.get("inicio", 0); fim = s.get("fim") or (sh[i + 1].get("inicio") if i + 1 < len(sh) else dur_total)
