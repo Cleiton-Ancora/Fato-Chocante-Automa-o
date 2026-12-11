@@ -20,7 +20,7 @@ Origem: o longo "E se você ganhasse R$ 1 a cada SEGUNDO?" teve capa fraca (quas
 5. **Cor:** painéis com temperaturas opostas (azul/roxo frio → laranja/dourado quente), saturação alta, brilho atrás do rosto do painel "final". Nada de fundo escuro chapado.
 6. **Sem UI, sem selo extra, sem 2º título.** O título do vídeo faz o resto (a capa não repete o título).
 7. **Teste de miniatura:** reduzir para ~320×180 e conferir que o número e a expressão ainda leem. Se não leem, aumentar.
-8. Sem IA de imagem (regra do projeto): o impacto vem de close, contraste e brilho, feitos por código.
+8. **Exceção autorizada pelo usuário (11/12/2026): a CAPA pode usar IA de imagem** para o fundo/arte dos painéis. A animação do vídeo continua só por código (sem IA de imagem ou vídeo). Texto, números e layout final continuam por código (`capa_ctr.py`), porque a IA erra letra.
 
 ## Ferramenta
 `motor/capa_ctr.py` monta a capa por código (motor 16x9 + Pillow): `montar(paineis, saida)`. Cada painel = `fundo` (cor ou placa 3D), `ator` (expressão/pose/roupa), `rotulo`, `destaque`, `brilho`. Exemplo mínimo:
@@ -36,3 +36,10 @@ Limite atual: o boneco do motor é simples; o ganho vem da composição (close, 
 
 ## Medir
 Depois de publicar, comparar o CTR de capa (YouTube Studio → Alcance) com o do vídeo anterior em 48 h e registrar no painel; capa com CTR baixo em 48 h pode ser trocada (a troca de miniatura pede confirmação do usuário).
+
+## Fluxo com IA (somente capa)
+1. Eu entrego o **brief**: 2 ou 3 painéis (cena, expressão, cores frio × quente) e a imagem de referência do boneco (print do motor, mesma roupa do vídeo).
+2. O usuário gera as imagens no PC (Gemini/ImageFX com referência, Ideogram, Bing, Flux local) e envia os arquivos. Esta sessão não alcança esses sites.
+3. Eu monto: recorte/enquadramento, divisórias, texto no topo e número amarelo por código, teste de miniatura 320x180, e mostro ao usuário antes de qualquer envio ao YouTube.
+Regras: o personagem tem de ser o mesmo boneco do vídeo (cabeça redonda branca, contorno preto, mesma roupa); sem pessoa real, marca ou logo; sem texto gerado pela IA na imagem final (cobrir/refazer por código); guardar o prompt usado ao lado da capa.
+
