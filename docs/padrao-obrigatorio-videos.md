@@ -67,13 +67,16 @@ Legenda do post (fora do vídeo): 1 frase de curiosidade + pergunta curta para c
 
 **Explicação visual:** o bloco 5 ganha plano próprio com diagrama simples desenhado (corte do objeto, setas, rótulo de 1 palavra tipo "HIPNAGOGIA", "DILATAÇÃO"). É o único texto além da legenda, junto com rótulos diegéticos (jornal, placa).
 
-**Legenda:** 1–2 palavras por vez, branca, Poppins Bold ~66 px (medido na referência: letra com ~48 px de altura em 1920), contorno preto fino + sombra leve, centralizada em y≈1350 (faixa 69–72% da altura). Sem cor de destaque, sem karaokê, sem cards, sem enquete.
+**Legenda (padrão do FC; a skill cartoon-audio-short NÃO usa legenda a menos que o usuário peça, aqui ela é sempre obrigatória):** 1–2 palavras por vez, branca, Poppins Bold ~66 px (medido na referência: letra com ~48 px de altura em 1920), contorno preto fino + sombra leve, centralizada em y≈1350 (faixa 69–72% da altura). Sem cor de destaque, sem karaokê, sem cards, sem enquete.
+
+**Sincronia (skill cartoon-audio-short):** a reação visual (olhar, susto, impacto) pode cair **0 a 3 quadros (até 0,1 s) antes** da palavra que a motiva. Ao decupar, marque o `inicio` do plano de reação até 0,1 s antes do `start` da palavra; nunca depois. Opcional; sem isso vale o início exato na palavra.
 
 **1º quadro:** já na ação — protagonista em plano médio/close segurando ou fazendo a coisa absurda, com a legenda já visível. Nada de logo, título ou tela vazia.
 
 **Último plano:** o clímax (1–3 s) e corte seco na última palavra.
 
-**Som:** voz normalizada (-15 LUFS); música ambiente opcional bem baixa (≤10%); SFX: whoosh nos whips, impacto/rumble no clímax, pop nas linhas de impacto, impacto no flash (o motor gera sozinho).
+**Som:** voz normalizada em **-14 LUFS** com pico ≤ -1 dBTP (padrão do V4; o `-15` só vale no motor legado sem `v4`); SFX: whoosh nos whips, impacto/rumble no clímax, pop nas linhas de impacto, impacto no flash (o motor gera sozinho; `volume_sfx` padrão 0,35).
+**Música (decisão 12/12/2026, alinhada à skill cartoon-audio-short):** opcional. Quando houver, `"musica"` + `"volume_musica"`. O padrão do motor continua 0,10 (ambiente, quase inaudível); a skill usa a trilha a **50% da voz (−6 dB RMS)** e SFX a 50% ou menos, com pico dos SFX ≤ 0,7× o pico da voz. Para vídeo com trilha marcante use `"volume_musica": 0.5` e confira a medição (QA abaixo). A trilha para na frase da virada; sem ducking nem compressão que alterem a proporção.
 
 **Formato técnico:** 1080×1920, 30 fps, **60–70 s** (definido pelo usuário em 28/11/2026).
 
@@ -86,6 +89,7 @@ Legenda do post (fora do vídeo): 1 frase de curiosidade + pergunta curta para c
 5. Decupagem: tabela plano | tempo (início pelo `start` da palavra) | frase | enquadramento | câmera | transição | atores/expressão. Plano novo a cada 1–3 s.
 6. `projeto.json` (com `"v4": true` e `"arco"`) + `extras.py` (cenário/props específicos da história) → **V4: `python3 motor/auditoria_v4.py projeto.json` até sair OK (gancho ≥ 90, demais ≥ 80)** → `python3 motor_cinematico.py projeto.json saida.mp4`. Com fundos 3D: `"extras": "extras_placas_3d.py"` e o `extras.py` da história como `EXTRAS_BASE` (seção 10).
 7. Revisão em loop (máx. 3): folha com 3 quadros por plano antes do render (enquadramento) e folha com 1 quadro por plano/segundo depois; conferir: nenhum plano > 3,5 s, nenhum plano sem movimento, closes nítidos, legenda legível sem cobrir o rosto principal, 1º quadro com ação + legenda, fim seco no clímax, duração 60–70 s, e o checklist V2 (seção 9).
+7b. **QA automática do MP4 (obrigatória antes de entregar):** `python3 motor/qa_video.py saida.mp4` (congelamento ≥ 0,4 s, quadro preto, loudness -14 ±1,5 LUFS, pico ≤ -1 dBTP). Sai com código 1 se falhar; corrigir e renderizar de novo. Antes de render longo (ponte 3D leva ~1 h) enviar ao usuário a folha de contato (`motor/folha_planos.py`) e manter a lista de tarefas atualizada.
 8. Entrega/agendamento pelo GitHub (claude/metodo-imagens-codigo.md).
 
 ## 6. projeto.json (motor_cinematico.py)
