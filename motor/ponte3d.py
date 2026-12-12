@@ -57,6 +57,25 @@ def janelas(shots, dur, cfg, fps):
 def pasta_pontes(proj_dir): return os.path.join(proj_dir, "_ponte3d")
 
 
+def _recorte(render, sh, lt, t):
+    """bonecos do plano em lt como PNG RGBA do quadro inteiro (transparente onde so ha cenario): diferenca entre o quadro com e sem atores."""
+    from PIL import ImageChops
+    com = render(sh, lt, t).convert("RGB"); sem = render(dict(sh, atores=[]), lt, t).convert("RGB")
+    al = ImageChops.difference(com, sem).convert("L").point(lambda v: min(255, v * 6)); out = com.convert("RGBA"); out.putalpha(al); return out
+
+
+def _cartoes(base, k, j, a, b, render, camera, N, fps):
+    """cartoes dos bonecos de A e de B em cada quadro da ponte (A viva ate o corte e congelada depois; B congelada no 1o quadro antes do corte)."""
+    pasta = os.path.join(base, f"cartoes{k}")
+    if os.path.exists(os.path.join(pasta, f"B{N - 1:05d}.png")) and os.path.exists(os.path.join(pasta, "cams.json")): return json.load(open(os.path.join(pasta, "cams.json")))
+    os.makedirs(pasta, exist_ok=True); ca, cb = [], []
+    for q in range(N):
+        t = j["t0"] + q / fps; lta = (t - a["inicio"]) if t < j["cut"] else (j["cut"] - a["inicio"] - 1 / fps); ltb = (t - b["inicio"]) if t >= j["cut"] else 0.0
+        _recorte(render, a, lta, t).save(os.path.join(pasta, f"A{q:05d}.png"), compress_level=1); _recorte(render, b, ltb, t).save(os.path.join(pasta, f"B{q:05d}.png"), compress_level=1)
+        if camera: ca.append(list(camera(a, lta)[:3])); cb.append(list(camera(b, ltb)[:3]))
+    cams = {"dir": pasta, "de": ca, "para": cb}; json.dump(cams, open(os.path.join(pasta, "cams.json"), "w")); return cams
+
+
 def renderizar(cfg, shots, jans, render, proj_dir, w, h, fps, camera=None):
     """Voo 3D de cada janela (Blender, mapa unico). camera(sh, lt) -> (cx, cy, zoom, rot) do motor: o voo parte e chega no mesmo enquadramento das cenas."""
     if not jans: return
@@ -70,8 +89,9 @@ def renderizar(cfg, shots, jans, render, proj_dir, w, h, fps, camera=None):
     for k, j in enumerate(jans):
         a, b = shots[j["idx"] - 1], shots[j["idx"]]; N = int(round((j["t1"] - j["t0"]) * fps))
         fa = list(camera(a, j["t0"] - a["inicio"])[:3]) if camera else [w / 2, h / 2, 1.0]; fb = list(camera(b, j["t1"] - b["inicio"])[:3]) if camera else [w / 2, h / 2, 1.0]
+        cards = _cartoes(base, k, j, a, b, render, camera, N, fps) if render else None            # bonecos 2D como cartoes dentro do mapa 3D
         pontes.append({"de": a["cenario"]["nome"], "para": b["cenario"]["nome"], "ang_de": a["cenario"].get("angulo", "frente"), "ang_para": b["cenario"].get("angulo", "frente"),
-                       "hora_de": a["cenario"].get("hora", "dia"), "hora_para": b["cenario"].get("hora", "dia"), "n": N, "dir": 1 if k % 2 == 0 else -1, "fit_de": fa, "fit_para": fb})
+                       "hora_de": a["cenario"].get("hora", "dia"), "hora_para": b["cenario"].get("hora", "dia"), "n": N, "dir": 1 if k % 2 == 0 else -1, "fit_de": fa, "fit_para": fb, "cards": cards})
     rw, rh = cfg.get("ponte3d_res") or [int(w * 2 / 3) // 2 * 2, int(h * 2 / 3) // 2 * 2]
     spec = {"formato": "9x16" if h > w else "16x9", "res": [rw, rh], "amostras": cfg.get("ponte3d_amostras", 8), "dist": 90, "cenarios": nomes, "pontes": pontes}
     arq = os.path.join(base, "voo.json"); json.dump(spec, open(arq, "w"))
