@@ -139,8 +139,6 @@ def preparar(cfg_path):
         tr = sh.get("transicao", "corte")
         if i > 0 and tr == "whip": eventos.append((sh["inicio"] - .12, "whoosh"))
         if i > 0 and tr in ("viagem", "deslize"): eventos.append((sh["inicio"] - .05, "whoosh"))
-        if i > 0 and tr == "tela":
-            d_ = M.V4CFG.get("dur_transicao", .26); eventos += [(sh["inicio"] - .05, "whoosh"), (sh["inicio"] + d_, "whoosh"), (sh["inicio"] + 2 * d_, "pop")]
         if i > 0 and tr == "flash": eventos.append((sh["inicio"], "impacto"))
         for v in sh.get("vfx", []):
             if v["tipo"] == "linhas": eventos.append((sh["inicio"] + v.get("em", 0), "pop"))
@@ -150,6 +148,10 @@ def preparar(cfg_path):
             if v["tipo"] in ("fogo", "onda", "desabamento") and v.get("som", True): eventos.append((sh["inicio"] + v.get("em", 0), v["tipo"]))
         for s_ in sh.get("sfx", []): eventos.append((sh["inicio"] + s_.get("em", 0), s_["nome"]))
         if sh.get("overlays"): eventos += M.overlays().eventos(sh)
+    cfg["_pontes"] = []
+    if cfg.get("ponte_telas") and M._ponte3d_ok(cfg):    # V5: janelas da ponte 3D (iguais em todos os processos)
+        sys.path.insert(0, AQUI); import ponte3d
+        cfg["_pontes"] = ponte3d.janelas(shots, dur, cfg, M.FPS); eventos += ponte3d.eventos(cfg["_pontes"]); cfg["_proj_dir"] = os.getcwd()
     return cfg, dur, leg, shots, eventos, audio, sem_audio
 
 
@@ -191,14 +193,17 @@ def quadro(cfg, leg, shots, t):
     _VIVO = precisa
     fr = M.montar_quadro(sh, lt, t)
     tr = sh.get("transicao", "corte")
-    if idx > 0:
+    pf = None
+    if cfg.get("_pontes"):
+        import ponte3d
+        try: pf = ponte3d.quadro(cfg["_pontes"], cfg["_proj_dir"], t, M.FPS)
+        except FileNotFoundError: pf = None
+    if pf is not None: fr = pf   # V5: dentro da ponte 3D o quadro vem do render 3D (drone entre as telas)
+    if idx > 0 and pf is None:
         if tr in ("viagem", "deslize") and lt < M.V4CFG.get("dur_transicao", .26):
             prev = shots[idx - 1]; cab = list(M.CABECAS); a_ = M.montar_quadro(prev, t - prev["inicio"], t); M.CABECAS[:] = cab
             k_ = lt / M.V4CFG.get("dur_transicao", .26)
             fr = M.trans_viagem(a_, fr, k_) if tr == "viagem" else M.trans_deslize(a_, fr, k_, sh.get("dir_whip", 1))
-        if tr == "tela" and lt < 3 * M.V4CFG.get("dur_transicao", .26):   # V5: ponte por telas (opt-in)
-            prev = shots[idx - 1]; cab = list(M.CABECAS); a_ = M.montar_quadro(prev, t - prev["inicio"], t); M.CABECAS[:] = cab
-            fr = M.trans_tela(a_, fr, lt, M.V4CFG.get("dur_transicao", .26), sh.get("dir_whip", 1), idx)
         if tr == "dissolve" and lt < .35:
             prev = shots[idx - 1]; cab = list(M.CABECAS); fr = Image.blend(M.montar_quadro(prev, t - prev["inicio"], t), fr, M.ease(lt / .35)); M.CABECAS[:] = cab
         elif tr == "whip" and lt < .12:
@@ -263,6 +268,11 @@ def main():
     a = ap.parse_args(); saida = os.path.abspath(a.saida); proj = os.path.abspath(a.projeto)
     if a.folha is not None: return folha(proj, saida, a.folha or None)
     cfg, dur, leg, shots, eventos, audio, sem_audio = preparar(proj)
+    if cfg.get("_pontes") and not a.faixa:    # V5: pre-render das pontes 3D antes de dividir em faixas
+        import ponte3d
+        def _render(sh_, lt_, t_): garantir(sh_); return M.montar_quadro(sh_, lt_, t_)
+        ponte3d.renderizar(cfg, shots, cfg["_pontes"], _render, cfg["_proj_dir"], W, H, M.FPS)
+        for sh_ in shots: soltar(sh_)
     n = int(dur * M.FPS) + 1
     if a.ate: n = min(n, int(a.ate * M.FPS) + 1)
     if a.faixa:

@@ -1167,6 +1167,15 @@ def y_legenda_livre(y, h, w=500):
         if 260 < yc < H - 180 and not bate(yc): return yc
     return y
 
+def _ponte3d_ok(cfg):
+    """V5: a ponte por telas e 3D real (motor/ponte3d.py + motor/cena3d). Sem node/three/Playwright cai para a viagem (com aviso)."""
+    if "_ponte3d" not in cfg:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import ponte3d
+        cfg["_ponte3d"] = bool(ponte3d.disponivel())
+        if not cfg["_ponte3d"]: print("AVISO: ponte_telas pede cena 3D (node + Playwright + 'npm install' em motor/cena3d); usando viagem")
+    return cfg["_ponte3d"]
+
 def ativar_v4(cfg):
     """V4: liga pelo projeto.json ("v4": true, opcoes em "v4_cfg"); define transicoes automaticas e loudness -14."""
     global V4, V4CFG
@@ -1181,7 +1190,7 @@ def ativar_v4(cfg):
         if i > 0 and (tr is None or (tr == "corte" and V4CFG.get("sem_corte_seco", True) and not sh.get("corte_seco"))):
             a_, b_ = shots[i - 1].get("cenario", {}), sh.get("cenario", {})
             mesmo = a_.get("tipo") == b_.get("tipo") and a_.get("nome") == b_.get("nome")
-            sh["transicao"] = "deslize" if mesmo else ("tela" if cfg.get("ponte_telas") else "viagem")
+            sh["transicao"] = "deslize" if mesmo else ("tela" if (cfg.get("ponte_telas") and _ponte3d_ok(cfg)) else "viagem")
             if sh["transicao"] == "deslize": sh.setdefault("dir_whip", 1 if i % 2 else -1)
 
 def main(cfg_path, saida):
@@ -1217,8 +1226,7 @@ def main(cfg_path, saida):
         tr = sh.get("transicao", "corte")
         if i > 0 and tr == "whip": eventos.append((sh["inicio"] - .12, "whoosh"))
         if i > 0 and tr in ("viagem", "deslize"): eventos.append((sh["inicio"] - .05, "whoosh"))  # V4
-        if i > 0 and tr == "tela":  # V5: ponte por telas = whoosh na saida, whoosh no pan e pop ao entrar no telao
-            d_ = V4CFG.get("dur_transicao", .26); eventos += [(sh["inicio"] - .05, "whoosh"), (sh["inicio"] + d_, "whoosh"), (sh["inicio"] + 2 * d_, "pop")]
+
         if i > 0 and tr == "flash": eventos.append((sh["inicio"], "impacto"))  # V2
         for v in sh.get("vfx", []):
             if v["tipo"] == "linhas": eventos.append((sh["inicio"] + v.get("em", 0), "pop"))  # V2
@@ -1228,6 +1236,11 @@ def main(cfg_path, saida):
             if v["tipo"] in ("fogo", "onda", "desabamento") and v.get("som", True): eventos.append((sh["inicio"] + v.get("em", 0), v["tipo"]))  # V3
         for s_ in sh.get("sfx", []): eventos.append((sh["inicio"] + s_.get("em", 0), s_["nome"]))
         if sh.get("overlays"): eventos += overlays().eventos(sh)  # celular/contador (opcional nos Shorts)
+    JANS = []
+    if cfg.get("ponte_telas") and _ponte3d_ok(cfg):      # V5: ponte 3D por telas (pre-render das janelas com camera de drone)
+        import ponte3d
+        JANS = ponte3d.janelas(shots, dur, cfg, FPS); eventos += ponte3d.eventos(JANS)
+        ponte3d.renderizar(cfg, shots, JANS, lambda sh_, lt_, t_: montar_quadro(sh_, lt_, t_), os.getcwd(), W, H, FPS)
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "_video.mp4"], stdin=subprocess.PIPE)
     n = int(dur * FPS) + 1
@@ -1236,14 +1249,13 @@ def main(cfg_path, saida):
         idx = max([i for i, s in enumerate(shots) if s["inicio"] <= t] or [0]); sh = shots[idx]; lt = t - sh["inicio"]
         fr = montar_quadro(sh, lt, t)
         tr = sh.get("transicao", "corte")
-        if idx > 0:
+        pf = ponte3d.quadro(JANS, os.getcwd(), t, FPS) if JANS else None
+        if pf is not None: fr = pf   # V5: dentro da ponte 3D o quadro vem do render 3D (drone entre as telas)
+        if idx > 0 and pf is None:
             if tr in ("viagem", "deslize") and lt < V4CFG.get("dur_transicao", .26):  # V4
                 prev = shots[idx - 1]; cab = list(CABECAS); a_ = montar_quadro(prev, t - prev["inicio"], t); CABECAS[:] = cab
                 k_ = lt / V4CFG.get("dur_transicao", .26)
                 fr = trans_viagem(a_, fr, k_) if tr == "viagem" else trans_deslize(a_, fr, k_, sh.get("dir_whip", 1))
-            if tr == "tela" and lt < 3 * V4CFG.get("dur_transicao", .26):   # V5: ponte por telas (opt-in)
-                prev = shots[idx - 1]; cab = list(CABECAS); a_ = montar_quadro(prev, t - prev["inicio"], t); CABECAS[:] = cab
-                fr = trans_tela(a_, fr, lt, V4CFG.get("dur_transicao", .26), sh.get("dir_whip", 1), idx)
             if tr == "dissolve" and lt < .35:
                 prev = shots[idx - 1]; cab = list(CABECAS); fr = Image.blend(montar_quadro(prev, t - prev["inicio"], t), fr, ease(lt / .35)); CABECAS[:] = cab
             elif tr == "whip" and lt < .12:

@@ -1,0 +1,7 @@
+{
+  "name": "ul-cena3d",
+  "private": true,
+  "type": "module",
+  "description": "Cena 3D real (three.js) da cabine do Lance: camera navegando, profundidade, drone. Render headless por Playwright/Chromium (WebGL por software).",
+  "dependencies": { "three": "0.160.0" }
+}
