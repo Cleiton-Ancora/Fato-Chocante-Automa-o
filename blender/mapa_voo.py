@@ -100,16 +100,43 @@ def mundo_cidade(xs, extras=True):
                 y += R.choice((7.5, 8.5))
     for i in range(14):                                                        # skyline ao fundo
         L3.predio(f"sk{i}", (x0 + 12 + i * (x1 - x0 - 24) / 13, 52 + R.random() * 16, 0), 0, 8, 7, R.choice((30, 38, 46, 54)), R.choice(cores), acesas=.4, vidro=(i % 2 == 0), terreo=False)
-    # arvores nas calcadas, postes e carros
+    # arvores nas calcadas, postes e carros (nunca no corredor de chegada dos lugares: a camera passa por ali)
+    cor_ = lambda x: any(abs(x - xp) < 14 for xp in xs)
     for x in range(int(x0), int(x1), 11):
+        if cor_(x): continue
         for sd in (-1, 1):
             if livre(x, YA + sd * 6.2) or (sd > 0 and not any(abs(x - xp) < 20 and -9 < YA + 6.2 < 20 for xp in xs)):
                 if R.random() < .6: L3.arvore(f"arv{x}{sd}", (x, YA + sd * 6.9, .1), R.choice((2.6, 3.0, 3.4)), R.choice((1.0, 1.2, 1.4)), R.choice(((60, 130, 70), (80, 150, 60), (50, 120, 80))))
         if x % 22 == 0: L3.poste_mod(f"po{x}", (x, YA + 5.9, .16), 90)
     for k in range(16):
-        L3.carro(f"car{k}", (x0 + R.random() * (x1 - x0), YA + (-2.1 if k % 2 else 2.1), 0), 0 if k % 2 else 180, R.choice(((40, 90, 200), (230, 230, 225), (220, 180, 40), (60, 60, 65), (200, 40, 40), (40, 150, 90))))
+        cx_ = x0 + R.random() * (x1 - x0)
+        if cor_(cx_): continue
+        L3.carro(f"car{k}", (cx_, YA + (-2.1 if k % 2 else 2.1), 0), 0 if k % 2 else 180, R.choice(((40, 90, 200), (230, 230, 225), (220, 180, 40), (60, 60, 65), (200, 40, 40), (40, 150, 90))))
     for k, xt in enumerate(trans[:-2]):
         for j in range(3): L3.carro(f"carT{k}{j}", (xt + (-2.1 if j % 2 else 2.1), -60 + R.random() * 40 + j * 38, 0), 90 if j % 2 else -90, R.choice(((40, 90, 200), (230, 230, 225), (200, 40, 40), (220, 180, 40))))
+
+
+def vivos(lista):
+    out = []
+    for o in lista:
+        try: o.name; out.append(o)
+        except ReferenceError: pass
+    return out
+
+
+def integrar_lugar(novos, off, interior):
+    """encaixa o lugar na cidade: base de concreto, caminho ate a calcada da avenida, arvores e predios vizinhos (so interiores, que tem piso e paredes)."""
+    import cenarios_lote3 as L3
+    pisos = [o for o in novos if o.name.startswith("piso") and not o.hide_render]
+    if not interior or not pisos: return
+    pw = pisos[0].matrix_world; xs_ = [(pw @ Vector(c)).x for c in pisos[0].bound_box]; ys_ = [(pw @ Vector(c)).y for c in pisos[0].bound_box]
+    x0, x1, y0, y1 = min(xs_) - 1.2, max(xs_) + 1.2, min(ys_) - 1.2, max(ys_) + 1.2; YA = -16.0; cx = (x0 + x1) / 2
+    conc = L3.M((150, 150, 145), "concreto_mundo"); cal = L3.M((172, 170, 164), "calcada_mundo")
+    B.caixa("base_" + str(int(off[0])), (x1 - x0, y1 - y0, .12), conc, loc=(cx, (y0 + y1) / 2, -.06), esp=.01)
+    ya = YA + 4.9; B.caixa("caminho_" + str(int(off[0])), (4.2, y0 - ya, .1), cal, loc=(cx, (y0 + ya) / 2, -.05), esp=.01)
+    for sx in (-1, 1):
+        L3.arvore(f"arvl{sx}_{int(off[0])}", (cx + sx * (x1 - x0) / 2 + sx * 1.8, y0 - 1.5, .0), 3.0, 1.2, (70, 140, 60))
+        L3.predio(f"viz{sx}_{int(off[0])}", (cx + sx * ((x1 - x0) / 2 + 7.5), y0 + 1.0, .0), 0, 9, 9, 14 + (int(off[0]) // 75 * 5 + (3 if sx > 0 else 0)) % 9, (170, 160, 150) if sx > 0 else (150, 160, 175), acesas=.4, vidro=(sx > 0))
 
 
 def construir_mapa(nomes, dist, extras=True):
@@ -132,16 +159,21 @@ def construir_mapa(nomes, dist, extras=True):
             if interior and o.name.startswith(("teto", "arco", "viga")): o.hide_render = True
             if i > 0 and o.type == "LIGHT" and o.data.type == "SUN": bpy.data.objects.remove(o)
         if i == 0: mundo0 = (sc.world, B.HORA.get("mundo"))
-        juntar(novos)
+        novos = vivos(novos); integrar_lugar(novos, off, interior); juntar(novos + [o for o in bpy.data.objects if o not in antes and o not in novos])
     sc.world, B.HORA["mundo"] = mundo0
     antes_c = set(bpy.data.objects); mundo_cidade([pos[n].x for n in nomes])
     juntar([o for o in bpy.data.objects if o not in antes_c])
     if not extras: return pos
     # chao e ceu unicos
     g = B.chao("grama", -600, 600, -600, 600); g.location.z = -.13
-    c0, c1 = ((250, 215, 170), (95, 160, 230)), ((45, 55, 110), (8, 12, 38))
+    c0, c1 = ((215, 230, 245), (70, 140, 225)), ((45, 55, 110), (8, 12, 38))
     M = B.gradiente(c0[0], c0[1], -20, 380, 1.0, "ceu_mapa", c1)
     B.esfera("ceu_mapa", 900, M, None, (0, 0, 0), esp=0, seg=24)
+    import random as _r2; R2 = _r2.Random(5); NU = B.toon((245, 247, 252), "nuvem", sombra=(.8, .84, .92)); xs_ = [pos[n].x for n in nomes]
+    for i in range(22):
+        cx, cy, cz = R2.uniform(min(xs_) - 150, max(xs_) + 150), R2.uniform(-150, 260), R2.uniform(75, 140)
+        for j in range(R2.randint(3, 5)):
+            B.esfera(f"nuvem{i}_{j}", 1.0, NU, None, (cx + j * R2.uniform(6, 11), cy + R2.uniform(-4, 4), cz + R2.uniform(-1.5, 1.5)), (R2.uniform(8, 14), R2.uniform(6, 9), R2.uniform(3, 5)), esp=0, seg=12)
     return pos
 
 
@@ -169,16 +201,39 @@ def criar_cartao(nome, retrato):
     return ob, tx
 
 
-def pos_cartao(ob, p, t, fit, retrato, Dc=6.0):
-    """posiciona o cartao como se a camera da placa (p, t, lente 24) o visse no enquadramento fit=(cx, cy, zoom) do motor: identico de la, cartao em pe visto de fora."""
+def pos_cartao(ob, p, t, fit, retrato, cam_p=None, Dc=6.0):
+    """posiciona o cartao como se a camera da placa (p, t, lente 24) o visse no enquadramento fit=(cx, cy, zoom) do motor: identico de la. Longe da placa o cartao
+    gira (so em torno do eixo vertical) para ficar de frente para a camera do voo: os bonecos nao somem de perfil."""
     from mathutils import Matrix
-    Wm, Hm = (1080, 1920) if retrato else (1920, 1080); cx, cy, z = fit
-    f = (t - p).normalized(); r = f.cross(Vector((0, 0, 1))).normalized(); u = r.cross(f).normalized()
+    Wm, Hm = (1080, 1920) if retrato else (1920, 1080); cx, cy, z = fit; Z = Vector((0, 0, 1))
+    f = (t - p).normalized(); r = f.cross(Z).normalized(); u = r.cross(f).normalized()
     if retrato: Hp = 1.5 * Dc; Wp = Hp * Wm / Hm
     else: Wp = 1.5 * Dc; Hp = Wp * Hm / Wm
     c = p + f * Dc + r * ((cx / Wm - .5) * Wp) + u * (-(cy / Hm - .5) * Hp)
-    rot = Matrix(((r.x, u.x, -f.x, 0), (r.y, u.y, -f.y, 0), (r.z, u.z, -f.z, 0), (0, 0, 0, 1)))
+    n = -f
+    if cam_p is not None:
+        d = (cam_p - p).length; k = max(0.0, min(1.0, (d - 2.0) / 8.0)); k = k * k * (3 - 2 * k)
+        nb = cam_p - c; nb.z = 0
+        if k > 0 and nb.length > 1e-4:
+            nb.normalize(); n = (n * (1 - k) + nb * k).normalized(); r = Z.cross(n).normalized(); u = n.cross(r).normalized()
+    rot = Matrix(((r.x, u.x, n.x, 0), (r.y, u.y, n.y, 0), (r.z, u.z, n.z, 0), (0, 0, 0, 1)))
     ob.matrix_world = Matrix.Translation(c) @ rot @ Matrix.Diagonal((Wp / z, Hp / z, 1, 1))
+
+
+def hora_mix(w):
+    """dia (w=0) -> noite (w=1) de forma gradual (a troca seca de B.set_hora vira transicao suave durante o voo)."""
+    n = w > .5; L = lambda a, b: tuple(x + (y - x) * w for x, y in zip(a, b))
+    for v in B.HORA["noite"]: v.default_value = w
+    for em, d, nn in B.HORA["emis"]:
+        em.inputs[0].default_value = L(d[0], nn[0]); em.inputs[1].default_value = d[1] + (nn[1] - d[1]) * w
+    for rp, d, nn in B.HORA.get("grad", []):
+        rp.elements[0].color = L(d[0], nn[0]); rp.elements[1].color = L(d[1], nn[1])
+    for l, d, nn in B.HORA["luzes"]:
+        l.energy = d[0] + (nn[0] - d[0]) * w; l.color = L(d[1], nn[1])
+    for ob, md, mn in B.HORA["mats"]: ob.data.materials[0] = mn if n else md
+    for o, hh in B.HORA["vis"]: o.hide_render = (hh != ("noite" if n else "dia"))
+    if "mundo" in B.HORA:
+        bg, d, nn = B.HORA["mundo"]; bg.inputs[0].default_value = L(d[0], nn[0]); bg.inputs[1].default_value = d[1] + (nn[1] - d[1]) * w
 
 
 def trajetoria(pt, pos, retrato):
@@ -239,16 +294,20 @@ def main():
             cA, txA = criar_cartao("cartaoA", retrato); cB, txB = criar_cartao("cartaoB", retrato)
             pa_, ta_ = pose_placa(A, pos[A], pt.get("ang_de", "frente")); pb_, tb_ = pose_placa(Bn, pos[Bn], pt.get("ang_para", "frente"))
         for i, f in enumerate(trajetoria(pt, pos, retrato)):
+            if os.environ.get("VOO_PASSO") and i % int(os.environ["VOO_PASSO"]): continue
+            if os.environ.get("VOO_FRAMES") and not (int(os.environ["VOO_FRAMES"].split(":")[0]) <= i < int(os.environ["VOO_FRAMES"].split(":")[1])): continue
             cam.location = f["p"]; alvo.location = f["t"]; cd.lens, cd.shift_x, cd.shift_y = lente((f["cx"], f["cy"], f["z"]), f["lens"])
             m = f["m"]; cd.dof.focus_distance = f["foco"]; cd.dof.aperture_fstop = 64 if m < .05 else max(3.5, 18 - 14 * m)
-            if f["hora"] != hora_atual: B.set_hora(f["hora"]); hora_atual = f["hora"]
+            wa = 0.0 if pt.get("hora_de", "dia") == "dia" else 1.0; wb = 0.0 if pt.get("hora_para", "dia") == "dia" else 1.0
+            uu = max(0.0, min(1.0, (i / max(1, int(pt["n"]) - 1) - .3) / .4)); w_ = round(wa + (wb - wa) * uu * uu * (3 - 2 * uu), 3)
+            if w_ != hora_atual: hora_mix(w_); hora_atual = w_
             if cards:
                 for ob, tx, nm, (pp, tt) in ((cA, txA, "A", (pa_, ta_)), (cB, txB, "B", (pb_, tb_))):
                     img = tx.image
                     arq = os.path.join(cards["dir"], f"{nm}{i:05d}.png")
                     if img is None: img = tx.image = bpy.data.images.load(arq)
                     else: img.filepath = arq; img.reload()
-                    pos_cartao(ob, pp, tt, cards["de" if nm == "A" else "para"][i], retrato)
+                    pos_cartao(ob, pp, tt, cards["de" if nm == "A" else "para"][i], retrato, Vector(f["p"]))
             bpy.context.view_layer.update(); sc.render.filepath = os.path.join(out, f"f{i:06d}.jpg"); bpy.ops.render.render(write_still=True)
         if cards:
             for o_ in (cA, cB): bpy.data.objects.remove(o_)
