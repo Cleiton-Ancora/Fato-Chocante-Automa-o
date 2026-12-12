@@ -196,7 +196,7 @@ def quadro(cfg, leg, shots, t):
     pf = None
     if cfg.get("_pontes"):
         import ponte3d
-        try: pf = ponte3d.quadro(cfg["_pontes"], cfg["_proj_dir"], t, M.FPS)
+        try: pf = ponte3d.quadro(cfg["_pontes"], cfg["_proj_dir"], t, M.FPS, fr)
         except FileNotFoundError: pf = None
     if pf is not None: fr = pf   # V5: dentro da ponte 3D o quadro vem do render 3D (drone entre as telas)
     if idx > 0 and pf is None:
@@ -271,7 +271,7 @@ def main():
     if cfg.get("_pontes") and not a.faixa:    # V5: pre-render das pontes 3D antes de dividir em faixas
         import ponte3d
         def _render(sh_, lt_, t_): garantir(sh_); return M.montar_quadro(sh_, lt_, t_)
-        ponte3d.renderizar(cfg, shots, cfg["_pontes"], _render, cfg["_proj_dir"], W, H, M.FPS)
+        ponte3d.renderizar(cfg, shots, cfg["_pontes"], _render, cfg["_proj_dir"], W, H, M.FPS, camera=lambda sh_, lt_: (garantir(sh_), M.camera(sh_, lt_))[1])
         for sh_ in shots: soltar(sh_)
     n = int(dur * M.FPS) + 1
     if a.ate: n = min(n, int(a.ate * M.FPS) + 1)

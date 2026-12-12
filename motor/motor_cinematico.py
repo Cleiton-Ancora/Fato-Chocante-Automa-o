@@ -1173,7 +1173,7 @@ def _ponte3d_ok(cfg):
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import ponte3d
         cfg["_ponte3d"] = bool(ponte3d.disponivel())
-        if not cfg["_ponte3d"]: print("AVISO: ponte_telas pede cena 3D (node + Playwright + 'npm install' em motor/cena3d); usando viagem")
+        if not cfg["_ponte3d"]: print("AVISO: ponte_telas pede o Blender (variavel BLENDER ou BPY_PYTHON); usando viagem")
     return cfg["_ponte3d"]
 
 def ativar_v4(cfg):
@@ -1240,7 +1240,7 @@ def main(cfg_path, saida):
     if cfg.get("ponte_telas") and _ponte3d_ok(cfg):      # V5: ponte 3D por telas (pre-render das janelas com camera de drone)
         import ponte3d
         JANS = ponte3d.janelas(shots, dur, cfg, FPS); eventos += ponte3d.eventos(JANS)
-        ponte3d.renderizar(cfg, shots, JANS, lambda sh_, lt_, t_: montar_quadro(sh_, lt_, t_), os.getcwd(), W, H, FPS)
+        ponte3d.renderizar(cfg, shots, JANS, lambda sh_, lt_, t_: montar_quadro(sh_, lt_, t_), os.getcwd(), W, H, FPS, camera=camera)
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", "_video.mp4"], stdin=subprocess.PIPE)
     n = int(dur * FPS) + 1
@@ -1249,7 +1249,7 @@ def main(cfg_path, saida):
         idx = max([i for i, s in enumerate(shots) if s["inicio"] <= t] or [0]); sh = shots[idx]; lt = t - sh["inicio"]
         fr = montar_quadro(sh, lt, t)
         tr = sh.get("transicao", "corte")
-        pf = ponte3d.quadro(JANS, os.getcwd(), t, FPS) if JANS else None
+        pf = ponte3d.quadro(JANS, os.getcwd(), t, FPS, fr) if JANS else None
         if pf is not None: fr = pf   # V5: dentro da ponte 3D o quadro vem do render 3D (drone entre as telas)
         if idx > 0 and pf is None:
             if tr in ("viagem", "deslize") and lt < V4CFG.get("dur_transicao", .26):  # V4
