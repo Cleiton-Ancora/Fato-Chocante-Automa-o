@@ -26,10 +26,11 @@ def _catmull(pts, u):
 
 def camera_ponte(n, d=1):
     """n quadros [{cam, dof}] do voo entre as cenas: fit na A > recuo > varredura em arco > aproximacao > fit na B. d = +1/-1 (lado do arco)."""
-    D = (PAINEL_H / 2) / math.tan(math.radians(20)); yaw = -d * 0.55; bc = (d * 13, 0.8, -9)
+    D = (PAINEL_H / 2) / math.tan(math.radians(20)); yaw = -d * 0.55; bc = (d * 13, 0, -9)
     fitB = tuple(bc[i] + (math.sin(yaw), 0, math.cos(yaw))[i] * D for i in range(3))
-    ks = [((0, 0, D), (0, 0, 0), 40, 0), ((-d * 1.5, 1.2, 12), (d * 3, 0, -3), 44, 1.5), ((d * 5, 2.6, 5), (d * 13, .5, -9), 52, -2),
-          ((bc[0] + math.sin(yaw) * 11, 1.0, bc[2] + math.cos(yaw) * 11), bc, 46, 1), (fitB, bc, 40, 0)]
+    # voo de drone (mundo continuo): sobe e recua de A > alto em arco sobre os dois cenarios > desce em curva > mergulha ate B encher o quadro
+    ks = [((0, 0, D), (0, 0, 0), 40, 0), ((-d * 2, 3.5, 13), (d * 3, 0, -3), 44, 1.5), ((-d * 3, 11, 10), (d * 6, -2, -6), 52, -2),
+          ((d * 9, 8, 2), (d * 13, -1, -9), 52, 2), ((bc[0] + math.sin(yaw) * 12, 2.2, bc[2] + math.cos(yaw) * 12), bc, 46, 1), (fitB, bc, 40, 0)]
     pos, alvo, fov, rol = [k[0] for k in ks], [k[1] for k in ks], [(k[2],) for k in ks], [(k[3],) for k in ks]
     out = []
     for i in range(n):
