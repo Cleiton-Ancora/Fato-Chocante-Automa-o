@@ -32,7 +32,7 @@ def catmull(pts, u):
     return tuple(0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t ** 3) for a, b, c, d in zip(p0, p1, p2, p3))
 
 
-def construir_mapa(nomes, dist):
+def construir_mapa(nomes, dist, extras=True):
     B.nova_cena(); sc = B.sc
     pos, mundo0 = {}, None
     n = len(nomes)
@@ -53,6 +53,7 @@ def construir_mapa(nomes, dist):
             if i > 0 and o.type == "LIGHT" and o.data.type == "SUN": bpy.data.objects.remove(o)
         if i == 0: mundo0 = (sc.world, B.HORA.get("mundo"))
     sc.world, B.HORA["mundo"] = mundo0
+    if not extras: return pos
     # chao e ceu unicos
     g = B.chao("grama", -600, 600, -600, 600); g.location.z = -.13
     c0, c1 = ((250, 215, 170), (95, 160, 230)), ((45, 55, 110), (8, 12, 38))
@@ -64,6 +65,28 @@ def construir_mapa(nomes, dist):
 def pose_placa(nome, off, ang="frente"):
     ang_d = CAT[nome][1] or B.ANG_PADRAO
     p, t = ang_d[ang]; return Vector(p) + off, Vector(t) + off
+
+
+def trajetoria(pt, pos, retrato):
+    """quadros do voo de uma ponte: [{p, t, lens, cx, cy, z, foco, m, hora}] em coordenadas do Blender (z para cima). Compartilhado com exportar_mapa.py (three.js)."""
+    N = int(pt["n"]); A, Bn = pt["de"], pt["para"]; Wm, Hm = (1080, 1920) if retrato else (1920, 1080)
+    pa, ta = pose_placa(A, pos[A], pt.get("ang_de", "frente")); pb, tb = pose_placa(Bn, pos[Bn], pt.get("ang_para", "frente")); d = pt.get("dir", 1)
+    fa = pt.get("fit_de", [Wm / 2, Hm / 2, 1.0]); fb = pt.get("fit_para", [Wm / 2, Hm / 2, 1.0]); ce = (Wm / 2, Hm / 2, 1.0)
+    D = (pb - pa).length; H = max(30.0, D * .55)
+    ha = (ta - pa); ha.z = 0; ha.normalize(); hb = (tb - pb); hb.z = 0; hb.normalize()
+    lado = Vector((-ha.y, ha.x, 0)) * d
+    mid = (pa + pb) / 2 + lado * D * .25; mid.z = H
+    ks = [(pa, ta, 24, *fa),
+          (pa - ha * 9 + Vector((0, 0, 8)) + lado * 1.5, ta + lado * 2, 24, *ce),                # recua pela frente aberta e sobe (drone)
+          (mid, (pa + pb) / 2, 21, *ce),                                                         # alto, em arco, olhando o mapa
+          (pb - hb * 22 - lado * 8 + Vector((0, 0, 10)), tb, 24, *ce),                           # desce em curva ate a frente do cenario B
+          (pb, tb, 24, *fb)]                                                                     # mergulha ate o enquadramento da placa B
+    P = [tuple(x[0]) for x in ks]; T = [tuple(x[1]) for x in ks]; L = [tuple(x[2:]) for x in ks]; out = []
+    for i in range(N):
+        u = ease(i / max(1, N - 1)); p = Vector(catmull(P, u)); t = Vector(catmull(T, u)); ln = catmull(L, u)
+        out.append({"p": list(p), "t": list(t), "lens": ln[0], "cx": ln[1], "cy": ln[2], "z": ln[3], "foco": max(.5, (p - t).length),
+                    "m": math.sin(math.pi * u) ** 1.2, "hora": pt.get("hora_de", "dia") if u < .5 else pt.get("hora_para", "dia")})
+    return out
 
 
 def main():
@@ -82,35 +105,21 @@ def main():
     cd.dof.use_dof = True
     retrato = WH > WW; mx = WH if retrato else WW
 
-    def lente(fit):                                    # camera 2D do motor (cx, cy, zoom no mundo W x H) -> lente + shift do Blender
-        cx, cy, z = fit; Wm, Hm = (1080, 1920) if retrato else (1920, 1080)
-        return 24.0 * z, z * (cx / Wm - .5) * (Wm / (Hm if retrato else Wm)), -z * (cy / Hm - .5) * (Hm / (Hm if retrato else Wm))
+    def lente(fit, base=24.0):                         # camera 2D do motor (cx, cy, zoom no mundo W x H) -> lente + shift do Blender
+        cx, cy, z = fit; Wm, Hm = (1080, 1920) if retrato else (1920, 1080); mxd = Hm if retrato else Wm
+        return base * z, z * (cx / Wm - .5) * (Wm / mxd), -z * (cy / Hm - .5) * (Hm / mxd)
 
     for k, pt in enumerate(spec["pontes"]):
         out = os.path.join(sd, f"p{k}"); N = int(pt["n"])
         if os.path.exists(os.path.join(out, f"f{N - 1:06d}.jpg")): continue
-        os.makedirs(out, exist_ok=True)
-        A, Bn = pt["de"], pt["para"]; pa, ta = pose_placa(A, pos[A], pt.get("ang_de", "frente")); pb, tb = pose_placa(Bn, pos[Bn], pt.get("ang_para", "frente")); d = pt.get("dir", 1)
-        fa, fb = lente(pt.get("fit_de", [540 if retrato else 960, 960 if retrato else 540, 1.0])), lente(pt.get("fit_para", [540 if retrato else 960, 960 if retrato else 540, 1.0]))
-        D = (pb - pa).length; H = max(30.0, D * .55)
-        ha = (ta - pa); ha.z = 0; ha.normalize(); hb = (tb - pb); hb.z = 0; hb.normalize()
-        lado = Vector((-ha.y, ha.x, 0)) * d
-        mid = (pa + pb) / 2 + lado * D * .25; mid.z = H
-        ks = [(pa, ta, fa[0], fa[1], fa[2]),
-              (pa - ha * 9 + Vector((0, 0, 8)) + lado * 1.5, ta + lado * 2, 24, 0, 0),             # recua pela frente aberta e sobe (drone)
-              (mid, (pa + pb) / 2, 21, 0, 0),                                                      # alto, em arco, olhando o mapa
-              (pb - hb * 22 - lado * 8 + Vector((0, 0, 10)), tb, 24, 0, 0),                        # desce em curva ate a frente do cenario B
-              (pb, tb, fb[0], fb[1], fb[2])]                                                       # mergulha ate o enquadramento da placa B
-        P = [tuple(x[0]) for x in ks]; T = [tuple(x[1]) for x in ks]; L = [(x[2], x[3], x[4]) for x in ks]
-        for i in range(N):
-            u = ease(i / max(1, N - 1)); p = Vector(catmull(P, u)); t = Vector(catmull(T, u)); ln = catmull(L, u)
-            cam.location = p; alvo.location = t; cd.lens = ln[0]; cd.shift_x = ln[1]; cd.shift_y = ln[2]
-            m = math.sin(math.pi * u) ** 1.2
-            cd.dof.focus_distance = max(.5, (p - t).length); cd.dof.aperture_fstop = 64 if m < .05 else max(3.5, 18 - 14 * m)
-            hr = pt.get("hora_de", "dia") if u < .5 else pt.get("hora_para", "dia"); B.set_hora(hr)
+        os.makedirs(out, exist_ok=True); A, Bn = pt["de"], pt["para"]
+        for i, f in enumerate(trajetoria(pt, pos, retrato)):
+            cam.location = f["p"]; alvo.location = f["t"]; cd.lens, cd.shift_x, cd.shift_y = lente((f["cx"], f["cy"], f["z"]), f["lens"])
+            m = f["m"]; cd.dof.focus_distance = f["foco"]; cd.dof.aperture_fstop = 64 if m < .05 else max(3.5, 18 - 14 * m)
+            B.set_hora(f["hora"])
             bpy.context.view_layer.update(); sc.render.filepath = os.path.join(out, f"f{i:06d}.jpg"); bpy.ops.render.render(write_still=True)
         print(f"PONTE {k + 1}/{len(spec['pontes'])} {A}->{Bn} {N} quadros {time.time() - t0:.0f}s", flush=True)
     print("MAPA OK", flush=True)
 
 
-main()
+if __name__ == "__main__": main()
