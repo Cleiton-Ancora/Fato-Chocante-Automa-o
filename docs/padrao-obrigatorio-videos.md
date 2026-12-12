@@ -267,14 +267,12 @@ Reabertos os 5 exemplos (Downloads/Exemplo 1–5.mp4) e comparados com o vídeo 
 - Render: ~0,3 s por quadro (≈ 10 min para 65 s na nuvem, 2 CPUs).
 
 
-## Ponte por telas (V5, 12/12/2026) · transição suave entre lugares, vale para Shorts 9:16 e longo 16:9
-Opt-in: `"ponte_telas": true` no `projeto.json` (com `"v4": true`). Sem ela, tudo renderiza **idêntico** (teste de regressão por hash: 901 quadros iguais, motor antigo x novo).
-Com ela, toda troca de LUGAR (cenário diferente) que não tem `transicao` explícita vira `"tela"` (mesmo lugar continua `deslize`). `"transicao": "tela"` força numa troca.
-A câmera sai da cena A por uma **tela** (computador), atravessa um palco e **mergulha numa segunda tela** (telão) onde a cena B já está rodando, até ela preencher o quadro.
-Três fases de `dur_transicao` (padrão 0,26 s) cada, com os MESMOS parâmetros de câmera do motor, sem inventar movimento novo:
-1. **viagem** (zoom que sai da cena A até a tela do computador): ease `out2`, desfoque radial `_zblur` com sin(pi k);
-2. **deslize** (pan lateral até o telão): ease `inout`, desfoque de movimento `whip()`; `dir_whip` alterna o lado;
-3. **viagem** (zoom que entra no telão até a cena B preencher o quadro): ease `out2`.
-Câmera de mão do V4 (4/z px e 0,3° de rotação) ativa durante a ponte e zerada nos extremos: o 1º quadro é IDÊNTICO à cena A e o último à cena B. As cenas A e B seguem vivas (como na `viagem`).
-Som automático: whoosh na saída, whoosh no pan e pop ao entrar no telão. Funciona nos dois motores (`motor_cinematico.py` e `motor_16x9.py`); as telas acompanham a proporção do quadro (vertical nos Shorts).
+## Ponte por telas (V5, 12/12/2026) · navegação de câmera 3D entre as cenas do FC, Shorts 9:16 e longo 16:9
+Opt-in: `"ponte_telas": true` no `projeto.json` (com `"v4": true`). Sem ela, tudo renderiza **idêntico** (teste de regressão por hash, motor antigo x novo).
+Com ela, toda troca de LUGAR (cenário diferente) sem `transicao` explícita vira `"tela"` (mesmo lugar continua `deslize`). `"transicao": "tela"` força numa troca.
+**Só a navegação de câmera do Último Lance longo é reaproveitada** (drone, arcos, paralaxe, DOF por profundidade, ease smoother, mergulho até a cena B encher o quadro). Nenhum cenário dele (cabine, computador, campo, telão) entra: a cena A e a cena B do próprio FC viram dois **painéis flutuando em espaço neutro** (azul escuro, grade, poeira, feixes de luz), na proporção do quadro (vertical nos Shorts).
+Câmera (motor/ponte3d.py → motor/cena3d/paineis.js): enquadra A cheia > recua em arco (drone) > varredura em arco com paralaxe > aproxima > mergulha até B encher o quadro. `dir` alterna o lado a cada ponte; o foco do DOF vai para o painel mais próximo da câmera.
+Janela = ±`ponte3d_s`/2 em torno do corte (padrão 2,0 s no total). Extremos IDÊNTICOS às cenas A e B (sem salto). As cenas A e B seguem vivas dentro dos painéis (pré-render das janelas, ~0,5 s/quadro).
+Som automático: whoosh na saída e pop ao encher a cena B. Funciona em `motor_cinematico.py` e `motor_16x9.py`.
+Requer node + Playwright + `npm install` em `motor/cena3d` (node_modules não versionado). Sem isso, cai para `viagem` com aviso.
 Não altera a câmera de cada plano (de/para, push-in, câmera viva, snap, tremor): continuam como na seção 4.
