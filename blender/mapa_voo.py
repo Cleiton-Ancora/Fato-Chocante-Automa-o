@@ -32,6 +32,31 @@ def catmull(pts, u):
     return tuple(0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t ** 3) for a, b, c, d in zip(p0, p1, p2, p3))
 
 
+def juntar(objs, lote=250):
+    """junta malhas da cidade em poucos objetos (aplica o contorno antes): o EEVEE sincroniza milhares de objetos a cada quadro (~12 s); com poucos, bem menos."""
+    reg = set()
+    for k in ("mats", "vis"):
+        for e in B.HORA.get(k, []):
+            try: reg.add(e[0].name)
+            except ReferenceError: pass
+    def ok_(o):
+        try: return o.type in ("MESH", "CURVE", "SURFACE", "FONT") and not o.hide_render and o.name not in reg
+        except ReferenceError: return False
+    objs = [o for o in objs if ok_(o)]
+    for o_ in objs: o_.hide_set(False)
+    for i in range(0, len(objs), lote):
+        g = objs[i:i + lote]; bpy.ops.object.select_all(action="DESELECT")
+        for o in g: o.select_set(True)
+        bpy.context.view_layer.objects.active = g[0]
+        bpy.ops.object.convert(target="MESH"); bpy.ops.object.join()
+    for k in ("mats", "vis"):                                                     # registros de hora que apontavam para objetos que viraram parte de outro
+        ok = []
+        for e in B.HORA.get(k, []):
+            try: e[0].name; ok.append(e)
+            except ReferenceError: pass
+        B.HORA[k] = ok
+
+
 def mundo_cidade(xs, extras=True):
     """cidade continua entre os lugares (reaproveita predio/carro/arvore/poste do lote 3): avenida principal ao sul dos lugares (y=-16), ruas transversais
     entre eles, quarteiroes com predios, arvores, carros e postes. xs = x de cada lugar. Tudo com os mesmos materiais toon da biblioteca."""
@@ -107,8 +132,10 @@ def construir_mapa(nomes, dist, extras=True):
             if interior and o.name.startswith(("teto", "arco", "viga")): o.hide_render = True
             if i > 0 and o.type == "LIGHT" and o.data.type == "SUN": bpy.data.objects.remove(o)
         if i == 0: mundo0 = (sc.world, B.HORA.get("mundo"))
+        juntar(novos)
     sc.world, B.HORA["mundo"] = mundo0
-    mundo_cidade([pos[n].x for n in nomes])
+    antes_c = set(bpy.data.objects); mundo_cidade([pos[n].x for n in nomes])
+    juntar([o for o in bpy.data.objects if o not in antes_c])
     if not extras: return pos
     # chao e ceu unicos
     g = B.chao("grama", -600, 600, -600, 600); g.location.z = -.13
@@ -188,6 +215,9 @@ def main():
     sc.eevee.taa_render_samples = int(spec.get("amostras", 8))
     sc.render.resolution_x, sc.render.resolution_y = w, h; sc.render.resolution_percentage = 100
     sc.view_settings.view_transform = "Standard"; sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 95
+    if os.environ.get("VOO_SEM_SOMBRA"):
+        for l_ in bpy.data.lights: l_.use_shadow = False
+    print("OBJETOS", len(bpy.data.objects), "LUZES", len(bpy.data.lights), flush=True)
     cd = bpy.data.cameras.new("voo"); cd.sensor_width = 36; cd.clip_end = 2500; cd.clip_start = .1
     cam = bpy.data.objects.new("voo", cd); B.link(cam); sc.camera = cam
     alvo = bpy.data.objects.new("voo_alvo", None); B.link(alvo)
@@ -199,6 +229,8 @@ def main():
         cx, cy, z = fit; Wm, Hm = (1080, 1920) if retrato else (1920, 1080); mxd = Hm if retrato else Wm
         return base * z, z * (cx / Wm - .5) * (Wm / mxd), -z * (cy / Hm - .5) * (Hm / mxd)
 
+    hora_atual = None
+    print("OBJETOS", len(bpy.data.objects), flush=True)
     for k, pt in enumerate(spec["pontes"]):
         out = os.path.join(sd, f"p{k}"); N = int(pt["n"])
         if os.path.exists(os.path.join(out, f"f{N - 1:06d}.jpg")): continue
@@ -209,9 +241,9 @@ def main():
         for i, f in enumerate(trajetoria(pt, pos, retrato)):
             cam.location = f["p"]; alvo.location = f["t"]; cd.lens, cd.shift_x, cd.shift_y = lente((f["cx"], f["cy"], f["z"]), f["lens"])
             m = f["m"]; cd.dof.focus_distance = f["foco"]; cd.dof.aperture_fstop = 64 if m < .05 else max(3.5, 18 - 14 * m)
-            B.set_hora(f["hora"])
+            if f["hora"] != hora_atual: B.set_hora(f["hora"]); hora_atual = f["hora"]
             if cards:
-                for ob, tx, nm, (pp, tt), cm in ((cA, txA, "A", (pa_, ta_)), (cB, txB, "B", (pb_, tb_))):
+                for ob, tx, nm, (pp, tt) in ((cA, txA, "A", (pa_, ta_)), (cB, txB, "B", (pb_, tb_))):
                     img = tx.image
                     arq = os.path.join(cards["dir"], f"{nm}{i:05d}.png")
                     if img is None: img = tx.image = bpy.data.images.load(arq)
