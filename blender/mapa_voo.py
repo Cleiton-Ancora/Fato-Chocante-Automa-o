@@ -312,8 +312,8 @@ def main():
     sc.eevee.taa_render_samples = int(spec.get("amostras", 8))
     sc.render.resolution_x, sc.render.resolution_y = w, h; sc.render.resolution_percentage = 100
     sc.view_settings.view_transform = "Standard"; sc.render.image_settings.file_format = "JPEG"; sc.render.image_settings.quality = 95
-    if os.environ.get("VOO_SEM_SOMBRA"):
-        for l_ in bpy.data.lights: l_.use_shadow = False
+    for l_ in bpy.data.lights:                                                    # so o sol faz sombra: 40+ luzes pontuais com sombra deixavam cada quadro ~2x mais lento
+        if l_.type != "SUN" or os.environ.get("VOO_SEM_SOMBRA"): l_.use_shadow = False
     print("OBJETOS", len(bpy.data.objects), "LUZES", len(bpy.data.lights), flush=True)
     cd = bpy.data.cameras.new("voo"); cd.sensor_width = 36; cd.clip_end = 2500; cd.clip_start = .1
     cam = bpy.data.objects.new("voo", cd); B.link(cam); sc.camera = cam
@@ -330,11 +330,13 @@ def main():
     for k, pt in enumerate(spec["pontes"]):
         out = os.path.join(sd, f"p{k}"); N = int(pt["n"])
         if os.path.exists(os.path.join(out, f"f{N - 1:06d}.jpg")): continue
+        os.makedirs(out, exist_ok=True)
         os.makedirs(out, exist_ok=True); A, Bn = pt["de"], pt["para"]; cards = pt.get("cards")
         if cards:
             cA, txA = criar_cartao("cartaoA", retrato); cB, txB = criar_cartao("cartaoB", retrato)
             pa_, ta_ = pose_placa(A, pos[A], pt.get("ang_de", "frente")); pb_, tb_ = pose_placa(Bn, pos[Bn], pt.get("ang_para", "frente"))
         for i, f in enumerate(trajetoria(pt, pos, retrato)):
+            if os.path.exists(os.path.join(out, f"f{i:06d}.jpg")) and os.path.getsize(os.path.join(out, f"f{i:06d}.jpg")) > 2000: continue   # retoma de onde parou
             if os.environ.get("VOO_PASSO") and i % int(os.environ["VOO_PASSO"]): continue
             if os.environ.get("VOO_FRAMES") and not (int(os.environ["VOO_FRAMES"].split(":")[0]) <= i < int(os.environ["VOO_FRAMES"].split(":")[1])): continue
             orientar(cam, Vector(f["p"]), Vector(f["t"]), f["roll"]); cd.lens, cd.shift_x, cd.shift_y = lente((f["cx"], f["cy"], f["z"]), f["lens"])
