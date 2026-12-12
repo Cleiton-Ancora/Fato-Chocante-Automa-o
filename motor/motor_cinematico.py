@@ -1249,6 +1249,8 @@ def main(cfg_path, saida):
         idx = max([i for i, s in enumerate(shots) if s["inicio"] <= t] or [0]); sh = shots[idx]; lt = t - sh["inicio"]
         fr = montar_quadro(sh, lt, t)
         tr = sh.get("transicao", "corte")
+        ov_ok = False
+        if JANS and sh.get("overlays") and ponte3d.na_janela(JANS, t): overlays().desenhar(fr, sh, lt, sys.modules[__name__]); ov_ok = True   # celular/contador somem junto com o cenario no meio do voo
         pf = ponte3d.quadro(JANS, os.getcwd(), t, FPS, fr) if JANS else None
         if pf is not None: fr = pf   # V5: dentro da ponte 3D o quadro vem do render 3D (drone entre as telas)
         if idx > 0 and pf is None:
@@ -1267,7 +1269,7 @@ def main(cfg_path, saida):
         if sh.get("texto_tela") and lt >= sh["texto_tela"].get("em", 0):
             tt = sh["texto_tela"]; f = fonte(tt.get("tam", 64)); d = ImageDraw.Draw(fr)
             d.text((W / 2, tt.get("y", 1550)), tt["texto"], font=f, fill=(255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(20, 30, 60))
-        if sh.get("overlays"): overlays().desenhar(fr, sh, lt, sys.modules[__name__])
+        if sh.get("overlays") and not ov_ok: overlays().desenhar(fr, sh, lt, sys.modules[__name__])
         b = next((x for x in leg if x["ini"] - .03 <= t < x["fim"]), None)
         if b and not sh.get("sem_legenda"):
             e = 1 + .08 * (1 - ease((t - b["ini"]) / .1, "out")); img = b["img"]

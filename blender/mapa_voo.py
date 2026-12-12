@@ -40,7 +40,7 @@ def juntar(objs, lote=250):
             try: reg.add(e[0].name)
             except ReferenceError: pass
     def ok_(o):
-        try: return o.type in ("MESH", "CURVE", "SURFACE", "FONT") and not o.hide_render and o.name not in reg
+        try: return o.type in ("MESH", "CURVE", "SURFACE", "FONT") and not o.hide_render and o.name not in reg and not o.get("fc_junto")
         except ReferenceError: return False
     objs = [o for o in objs if ok_(o)]
     for o_ in objs: o_.hide_set(False)
@@ -48,7 +48,7 @@ def juntar(objs, lote=250):
         g = objs[i:i + lote]; bpy.ops.object.select_all(action="DESELECT")
         for o in g: o.select_set(True)
         bpy.context.view_layer.objects.active = g[0]
-        bpy.ops.object.convert(target="MESH"); bpy.ops.object.join()
+        bpy.ops.object.convert(target="MESH"); bpy.ops.object.join(); bpy.context.view_layer.objects.active["fc_junto"] = 1
     for k in ("mats", "vis"):                                                     # registros de hora que apontavam para objetos que viraram parte de outro
         ok = []
         for e in B.HORA.get(k, []):
@@ -58,62 +58,73 @@ def juntar(objs, lote=250):
 
 
 def mundo_cidade(xs, extras=True):
-    """cidade continua entre os lugares (reaproveita predio/carro/arvore/poste do lote 3): avenida principal ao sul dos lugares (y=-16), ruas transversais
-    entre eles, quarteiroes com predios, arvores, carros e postes. xs = x de cada lugar. Tudo com os mesmos materiais toon da biblioteca."""
+    """cidade continua entre os lugares (predio/carro/arvore/poste do lote 3): 3 avenidas paralelas (y=-16 principal, y=44, y=-76), ruas transversais entre os lugares,
+    quarteiroes preenchidos de predios, parques, arvores, postes e carros. Sem grama vazia: o chao e pavimento. xs = x de cada lugar."""
     import random as _r; import cenarios_lote3 as L3
-    R = _r.Random(11); M = L3.M; x0, x1 = min(xs) - 70, max(xs) + 70; YA = -16.0
+    R = _r.Random(11); M = L3.M; x0, x1 = min(xs) - 120, max(xs) + 120; YA = -16.0; AVS = (-76.0, YA, 44.0)
     asf = M((58, 60, 66), "asfalto_mundo", tex=B.tex_ruido((58, 60, 66), .12, 3)); cal = M((172, 170, 164), "calcada_mundo")
-    amar = M((240, 200, 50), "tinta_amarela"); bran = M((235, 235, 230), "tinta_rua")
-    B.caixa("av_asf", (x1 - x0, 9, .1), asf, loc=((x0 + x1) / 2, YA, -.05), esp=0)
-    for sd, nm in ((-1, "s"), (1, "n")): B.caixa("av_cal_" + nm, (x1 - x0, 3.4, .18), cal, loc=((x0 + x1) / 2, YA + sd * 6.2, .09), esp=.01)
-    x = x0
-    while x < x1: B.caixa(f"av_div{x:.0f}", (2.2, .16, .02), amar, loc=(x, YA, .012), esp=0); x += 5.5
-    trans = [(xs[i] + xs[i + 1]) / 2 for i in range(len(xs) - 1)] + [xs[0] - 45, xs[-1] + 45]
+    amar = M((240, 200, 50), "tinta_amarela"); bran = M((235, 235, 230), "tinta_rua"); gram = M((95, 150, 70), "grama_parque", tex=B.tex_ruido((95, 150, 70), .2, .9))
+    for ya in AVS:
+        B.caixa(f"av_asf{ya:.0f}", (x1 - x0, 9, .1), asf, loc=((x0 + x1) / 2, ya, -.05), esp=0)
+        for sd, nm in ((-1, "s"), (1, "n")): B.caixa(f"av_cal_{nm}{ya:.0f}", (x1 - x0, 3.4, .18), cal, loc=((x0 + x1) / 2, ya + sd * 6.2, .09), esp=.01)
+        x = x0
+        while x < x1: B.caixa(f"av_div{ya:.0f}_{x:.0f}", (2.2, .16, .02), amar, loc=(x, ya, .012), esp=0); x += 5.5
+    trans = [(xs[i] + xs[i + 1]) / 2 for i in range(len(xs) - 1)] + [xs[0] - 45, xs[-1] + 45, xs[0] - 100, xs[-1] + 100]
     for k, xt in enumerate(trans):
-        B.caixa(f"rua_asf{k}", (8, 150, .1), asf, loc=(xt, 10, -.07), esp=0)
-        for sd in (-1, 1): B.caixa(f"rua_cal{k}{sd}", (3.0, 150, .18), cal, loc=(xt + sd * 5.5, 10, .08), esp=.01)
-        y = -80.0
-        while y < 70:
-            if abs(y - YA) > 7: B.caixa(f"rua_div{k}_{y:.0f}", (.16, 2.2, .02), amar, loc=(xt, y, .012), esp=0)
+        B.caixa(f"rua_asf{k}", (8, 300, .1), asf, loc=(xt, -10, -.07), esp=0)
+        for sd in (-1, 1): B.caixa(f"rua_cal{k}{sd}", (3.0, 300, .18), cal, loc=(xt + sd * 5.5, -10, .08), esp=.01)
+        y = -150.0
+        while y < 140:
+            if all(abs(y - ya) > 7 for ya in AVS): B.caixa(f"rua_div{k}_{y:.0f}", (.16, 2.2, .02), amar, loc=(xt, y, .012), esp=0)
             y += 5.5
-        for j in range(5): B.caixa(f"zebra{k}_{j}", (.5, 4.6, .02), bran, loc=(xt - 2 + j * 1.0, YA + 6.6, .012), esp=0)
-    cores = [(150, 155, 170), (185, 160, 135), (120, 130, 150), (170, 175, 165), (140, 115, 110), (160, 165, 185), (200, 175, 130), (130, 150, 140)]
-    nomes_let = ["FARMÁCIA", "PIZZARIA", "HOTEL", None, "CINEMA", "LANCHES", "BAR", "MERCADO", None, "BANCO", "SORVETES", None]
-    def livre(x, y):                                                           # fora de lugares, avenidas e ruas
-        if any(abs(x - xp) < 20 and -9 < y < 20 for xp in xs): return False
-        if abs(y - YA) < 11 and True: return False
-        if any(abs(x - xt) < 7 for xt in trans): return False
-        return True
-    n = 0
-    x = x0 + 4                                                                 # fileira ao sul da avenida (fachada para o norte, de frente para quem voa)
-    while x < x1 - 4:
-        if livre(x, YA - 14):
-            l = R.choice((5, 6, 7)); a = R.choice((9, 12, 15, 18, 22, 26)); lt = R.choice(nomes_let)
-            L3.predio(f"pa{n}", (x, YA - 11.2, .16), 180, l, 6, a, R.choice(cores), acesas=.45, letreiro=lt, cor_let=R.choice(((60, 230, 120), (255, 90, 160), (80, 220, 255), (255, 200, 60))) if lt else (255, 255, 255), vidro=(n % 5 == 0)); n += 1
-        x += R.choice((7.5, 8.5))
-    for xt in trans:                                                           # fileiras ao longo das ruas transversais
+        for ya in AVS:
+            for j in range(5): B.caixa(f"zebra{k}_{ya:.0f}_{j}", (.5, 4.6, .02), bran, loc=(xt - 2 + j * 1.0, ya + 6.6, .012), esp=0)
+    cores = [(150, 155, 170), (185, 160, 135), (120, 130, 150), (170, 175, 165), (140, 115, 110), (160, 165, 185), (200, 175, 130), (130, 150, 140), (205, 120, 100), (110, 140, 175)]
+    nomes_let = ["FARMÁCIA", "PIZZARIA", "HOTEL", None, "CINEMA", "LANCHES", "BAR", "MERCADO", None, "BANCO", "SORVETES", None, "CAFÉ", None]
+    neon = ((60, 230, 120), (255, 90, 160), (80, 220, 255), (255, 200, 60))
+    def perto_lugar(x, y, m=0): return any(abs(x - xp) < 20 + m and -10 - m < y < 22 + m for xp in xs)
+    def perto_rua(x, m=7): return any(abs(x - xt) < m for xt in trans)
+    n = 0; ja = [set(bpy.data.objects)]
+    def parcial():
+        novos = [o for o in bpy.data.objects if o not in ja[0]]; juntar(novos); ja[0] = set(bpy.data.objects)
+    def pred(x, y, rz, tops=(9, 12, 15, 18, 22, 26, 30)):
+        nonlocal n
+        if n and n % 10 == 0: parcial()
+        lt = R.choice(nomes_let); L3.predio(f"b{n}", (x, y, .16), rz, R.choice((5, 6, 7, 8)), 6, R.choice(tops), R.choice(cores), acesas=.45, letreiro=lt,
+                                            cor_let=R.choice(neon) if lt else (255, 255, 255), vidro=(n % 5 == 0)); n += 1
+    for ya in AVS:                                                              # fileiras de predios ao longo de cada avenida (os dois lados)
+        for sd, rz in ((-1, 180), (1, 0)):
+            x = x0 + 4
+            while x < x1 - 4:
+                y = ya + sd * 8.6
+                if not perto_rua(x) and not perto_lugar(x, y, 2): pred(x, y, rz)
+                x += R.choice((7.5, 8.5, 9.5))
+    for xt in trans:                                                            # fileiras ao longo das ruas transversais
         for sd in (-1, 1):
-            y = -48.0
-            while y < 60:
-                if abs(y - YA) > 14 and not any(abs(xt + sd * 8 - xp) < 18 and -9 < y < 20 for xp in xs):
-                    a = R.choice((8, 12, 16, 20, 24)); L3.predio(f"pt{n}", (xt + sd * 8.2, y, .16), -90 * sd * (-1), 6, 6, a, R.choice(cores), acesas=.4, vidro=(n % 6 == 0)); n += 1
-                y += R.choice((7.5, 8.5))
-    for i in range(14):                                                        # skyline ao fundo
-        L3.predio(f"sk{i}", (x0 + 12 + i * (x1 - x0 - 24) / 13, 52 + R.random() * 16, 0), 0, 8, 7, R.choice((30, 38, 46, 54)), R.choice(cores), acesas=.4, vidro=(i % 2 == 0), terreo=False)
-    # arvores nas calcadas, postes e carros (nunca no corredor de chegada dos lugares: a camera passa por ali)
-    cor_ = lambda x: any(abs(x - xp) < 14 for xp in xs)
-    for x in range(int(x0), int(x1), 11):
-        if cor_(x): continue
-        for sd in (-1, 1):
-            if livre(x, YA + sd * 6.2) or (sd > 0 and not any(abs(x - xp) < 20 and -9 < YA + 6.2 < 20 for xp in xs)):
-                if R.random() < .6: L3.arvore(f"arv{x}{sd}", (x, YA + sd * 6.9, .1), R.choice((2.6, 3.0, 3.4)), R.choice((1.0, 1.2, 1.4)), R.choice(((60, 130, 70), (80, 150, 60), (50, 120, 80))))
-        if x % 22 == 0: L3.poste_mod(f"po{x}", (x, YA + 5.9, .16), 90)
-    for k in range(16):
-        cx_ = x0 + R.random() * (x1 - x0)
-        if cor_(cx_): continue
-        L3.carro(f"car{k}", (cx_, YA + (-2.1 if k % 2 else 2.1), 0), 0 if k % 2 else 180, R.choice(((40, 90, 200), (230, 230, 225), (220, 180, 40), (60, 60, 65), (200, 40, 40), (40, 150, 90))))
-    for k, xt in enumerate(trans[:-2]):
-        for j in range(3): L3.carro(f"carT{k}{j}", (xt + (-2.1 if j % 2 else 2.1), -60 + R.random() * 40 + j * 38, 0), 90 if j % 2 else -90, R.choice(((40, 90, 200), (230, 230, 225), (200, 40, 40), (220, 180, 40))))
+            y = -140.0
+            while y < 130:
+                if all(abs(y - ya) > 14 for ya in AVS) and not perto_lugar(xt + sd * 8.2, y, 2): pred(xt + sd * 8.2, y, -90 * sd * (-1), tops=(8, 12, 16, 20, 24))
+                y += R.choice((7.5, 8.5, 9.5))
+    for i in range(16):                                                         # skyline ao fundo
+        L3.predio(f"sk{i}", (x0 + 12 + i * (x1 - x0 - 24) / 15, 100 + R.random() * 25, 0), 0, 9, 7, R.choice((38, 46, 54, 62, 70)), R.choice(cores), acesas=.4, vidro=(i % 2 == 0), terreo=False)
+    for i in range(14):                                                         # parques (quadras verdes com arvores) nos vazios entre as fileiras
+        px, py = R.uniform(x0 + 20, x1 - 20), R.choice((-46, 14, 74, -106))
+        if perto_rua(px, 14) or perto_lugar(px, py, 6): continue
+        B.caixa(f"parque{i}", (16, 14, .14), gram, loc=(px, py, -.04), esp=.01)
+        for j in range(4): L3.arvore(f"arvp{i}_{j}", (px + R.uniform(-6, 6), py + R.uniform(-5, 5), .0), R.choice((2.8, 3.4, 4.0)), R.choice((1.2, 1.5, 1.8)), R.choice(((60, 130, 70), (80, 150, 60), (50, 120, 80))))
+    cor_ = lambda x: any(abs(x - xp) < 14 for xp in xs)                         # corredor de chegada dos lugares: sem arvore/poste/carro
+    for ya in AVS:
+        for x in range(int(x0), int(x1), 11):
+            if cor_(x): continue
+            for sd in (-1, 1):
+                if R.random() < .6: L3.arvore(f"arv{ya:.0f}_{x}{sd}", (x, ya + sd * 6.9, .1), R.choice((2.6, 3.0, 3.4)), R.choice((1.0, 1.2, 1.4)), R.choice(((60, 130, 70), (80, 150, 60), (50, 120, 80))))
+            if x % 22 == 0: L3.poste_mod(f"po{ya:.0f}_{x}", (x, ya + 5.9, .16), 90)
+        for k in range(14):
+            cx_ = x0 + R.random() * (x1 - x0)
+            if cor_(cx_): continue
+            L3.carro(f"car{ya:.0f}_{k}", (cx_, ya + (-2.1 if k % 2 else 2.1), 0), 0 if k % 2 else 180, R.choice(((40, 90, 200), (230, 230, 225), (220, 180, 40), (60, 60, 65), (200, 40, 40), (40, 150, 90))))
+    for k, xt in enumerate(trans[:-4]):
+        for j in range(4): L3.carro(f"carT{k}{j}", (xt + (-2.1 if j % 2 else 2.1), -120 + R.random() * 220, 0), 90 if j % 2 else -90, R.choice(((40, 90, 200), (230, 230, 225), (200, 40, 40), (220, 180, 40))))
 
 
 def vivos(lista):
@@ -167,13 +178,13 @@ def construir_mapa(nomes, dist, extras=True):
             if interior and o.name.startswith(("teto", "arco", "viga")): o.hide_render = True
             if i > 0 and o.type == "LIGHT" and o.data.type == "SUN": bpy.data.objects.remove(o)
         if i == 0: mundo0 = (sc.world, B.HORA.get("mundo"))
-        novos = vivos(novos); integrar_lugar(nome, novos, off, interior); juntar(novos + [o for o in bpy.data.objects if o not in antes and o not in novos])
+        bpy.context.view_layer.update(); novos = vivos(novos); integrar_lugar(nome, novos, off, interior); juntar(novos + [o for o in bpy.data.objects if o not in antes and o not in novos])
     sc.world, B.HORA["mundo"] = mundo0
     antes_c = set(bpy.data.objects); mundo_cidade([pos[n].x for n in nomes])
     juntar([o for o in bpy.data.objects if o not in antes_c])
     if not extras: return pos
     # chao e ceu unicos
-    g = B.chao("grama", -600, 600, -600, 600); g.location.z = -.13
+    g = B.chao("concreto", -700, 700, -700, 700); g.location.z = -.13
     c0, c1 = ((215, 230, 245), (70, 140, 225)), ((45, 55, 110), (8, 12, 38))
     M = B.gradiente(c0[0], c0[1], -20, 380, 1.0, "ceu_mapa", c1)
     B.esfera("ceu_mapa", 900, M, None, (0, 0, 0), esp=0, seg=24)
@@ -228,6 +239,28 @@ def pos_cartao(ob, p, t, fit, retrato, cam_p=None, Dc=6.0):
     ob.matrix_world = Matrix.Translation(c) @ rot @ Matrix.Diagonal((Wp / z * esc, Hp / z * esc, 1, 1))
 
 
+def orientar(cam, p, t, roll):
+    """camera olhando de p para t, com rolagem (inclinacao nas curvas, como drone)."""
+    from mathutils import Matrix
+    Z = Vector((0, 0, 1)); f = (t - p).normalized(); r = f.cross(Z).normalized(); u = r.cross(f).normalized(); a = math.radians(roll)
+    rr = r * math.cos(a) + u * math.sin(a); uu = u * math.cos(a) - r * math.sin(a)
+    cam.matrix_world = Matrix(((rr.x, uu.x, -f.x, p.x), (rr.y, uu.y, -f.y, p.y), (rr.z, uu.z, -f.z, p.z), (0, 0, 0, 1)))
+
+
+NEB = None
+def neblina_setup(sc):
+    """neblina de distancia (perspectiva atmosferica) no compositor: mistura a imagem com a cor do horizonte pelo passe de nevoa."""
+    global NEB
+    try:
+        sc.view_layers[0].use_pass_mist = True
+        w = sc.world; w.mist_settings.start = 40; w.mist_settings.depth = 700; w.mist_settings.falloff = "QUADRATIC"
+        ng = bpy.data.node_groups.new("neblina", "CompositorNodeTree"); sc.compositing_node_group = ng
+        rl = ng.nodes.new("CompositorNodeRLayers"); ng.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor"); out = ng.nodes.new("NodeGroupOutput")
+        NEB = ng.nodes.new("ShaderNodeMix"); NEB.data_type = "RGBA"; NEB.inputs[7].default_value = B.lin((205, 222, 240))
+        ng.links.new(rl.outputs["Image"], NEB.inputs[6]); ng.links.new(rl.outputs["Mist"], NEB.inputs[0]); ng.links.new(NEB.outputs[2], out.inputs[0])
+    except Exception as e: print("AVISO: neblina indisponivel:", e, flush=True); NEB = None
+
+
 def hora_mix(w):
     """dia (w=0) -> noite (w=1) de forma gradual (a troca seca de B.set_hora vira transicao suave durante o voo)."""
     n = w > .5; L = lambda a, b: tuple(x + (y - x) * w for x, y in zip(a, b))
@@ -240,6 +273,7 @@ def hora_mix(w):
         l.energy = d[0] + (nn[0] - d[0]) * w; l.color = L(d[1], nn[1])
     for ob, md, mn in B.HORA["mats"]: ob.data.materials[0] = mn if n else md
     for o, hh in B.HORA["vis"]: o.hide_render = (hh != ("noite" if n else "dia"))
+    if NEB is not None: NEB.inputs[7].default_value = L(B.lin((205, 222, 240)), B.lin((26, 32, 68)))
     if "mundo" in B.HORA:
         bg, d, nn = B.HORA["mundo"]; bg.inputs[0].default_value = L(d[0], nn[0]); bg.inputs[1].default_value = d[1] + (nn[1] - d[1]) * w
 
@@ -265,7 +299,7 @@ def trajetoria(pt, pos, retrato):
     for i in range(N):
         u = ease(i / max(1, N - 1)); p = Vector(catmull(P, u)); t = Vector(catmull(T, u)); ln = catmull(L, u)
         out.append({"p": list(p), "t": list(t), "lens": ln[0], "cx": ln[1], "cy": ln[2], "z": ln[3], "foco": max(.5, (p - t).length),
-                    "m": math.sin(math.pi * u) ** 1.2, "hora": pt.get("hora_de", "dia") if u < .5 else pt.get("hora_para", "dia")})
+                    "m": math.sin(math.pi * u) ** 1.2, "roll": d * 6.0 * math.sin(2 * math.pi * u) * math.sin(math.pi * u) ** 1.2, "hora": pt.get("hora_de", "dia") if u < .5 else pt.get("hora_para", "dia")})
     return out
 
 
@@ -284,8 +318,7 @@ def main():
     cd = bpy.data.cameras.new("voo"); cd.sensor_width = 36; cd.clip_end = 2500; cd.clip_start = .1
     cam = bpy.data.objects.new("voo", cd); B.link(cam); sc.camera = cam
     alvo = bpy.data.objects.new("voo_alvo", None); B.link(alvo)
-    tc = cam.constraints.new("TRACK_TO"); tc.target = alvo; tc.track_axis = "TRACK_NEGATIVE_Z"; tc.up_axis = "UP_Y"
-    cd.dof.use_dof = True
+    cd.dof.use_dof = True; neblina_setup(sc)
     retrato = WH > WW; mx = WH if retrato else WW
 
     def lente(fit, base=24.0):                         # camera 2D do motor (cx, cy, zoom no mundo W x H) -> lente + shift do Blender
@@ -304,7 +337,7 @@ def main():
         for i, f in enumerate(trajetoria(pt, pos, retrato)):
             if os.environ.get("VOO_PASSO") and i % int(os.environ["VOO_PASSO"]): continue
             if os.environ.get("VOO_FRAMES") and not (int(os.environ["VOO_FRAMES"].split(":")[0]) <= i < int(os.environ["VOO_FRAMES"].split(":")[1])): continue
-            cam.location = f["p"]; alvo.location = f["t"]; cd.lens, cd.shift_x, cd.shift_y = lente((f["cx"], f["cy"], f["z"]), f["lens"])
+            orientar(cam, Vector(f["p"]), Vector(f["t"]), f["roll"]); cd.lens, cd.shift_x, cd.shift_y = lente((f["cx"], f["cy"], f["z"]), f["lens"])
             m = f["m"]; cd.dof.focus_distance = f["foco"]; cd.dof.aperture_fstop = 64 if m < .05 else max(3.5, 18 - 14 * m)
             wa = 0.0 if pt.get("hora_de", "dia") == "dia" else 1.0; wb = 0.0 if pt.get("hora_para", "dia") == "dia" else 1.0
             uu = max(0.0, min(1.0, (i / max(1, int(pt["n"]) - 1) - .3) / .4)); w_ = round(wa + (wb - wa) * uu * uu * (3 - 2 * uu), 3)

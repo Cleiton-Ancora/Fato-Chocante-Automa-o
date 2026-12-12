@@ -100,6 +100,10 @@ def renderizar(cfg, shots, jans, render, proj_dir, w, h, fps, camera=None):
     print("ponte 3D pronta", flush=True)
 
 
+def na_janela(jans, t):
+    return any(j["t0"] <= t < j["t1"] for j in jans)
+
+
 def quadro(jans, proj_dir, t, fps, base=None):
     """quadro da ponte em t (RGBA), ou None se t nao esta em nenhuma janela. base = quadro normal do plano em t (com os bonecos): o voo se mistura com ele nas pontas."""
     from PIL import Image

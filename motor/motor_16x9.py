@@ -193,9 +193,10 @@ def quadro(cfg, leg, shots, t):
     _VIVO = precisa
     fr = M.montar_quadro(sh, lt, t)
     tr = sh.get("transicao", "corte")
-    pf = None
+    pf = None; ov_ok = False
     if cfg.get("_pontes"):
         import ponte3d
+        if sh.get("overlays") and ponte3d.na_janela(cfg["_pontes"], t): M.overlays().desenhar(fr, sh, lt, M); ov_ok = True   # celular/contador somem junto com o cenario no meio do voo
         try: pf = ponte3d.quadro(cfg["_pontes"], cfg["_proj_dir"], t, M.FPS, fr)
         except FileNotFoundError: pf = None
     if pf is not None: fr = pf   # V5: dentro da ponte 3D o quadro vem do render 3D (drone entre as telas)
@@ -215,7 +216,7 @@ def quadro(cfg, leg, shots, t):
     if sh.get("texto_tela") and lt >= sh["texto_tela"].get("em", 0):
         tt = sh["texto_tela"]; f = M.fonte(tt.get("tam", 72)); d = ImageDraw.Draw(fr)
         d.text((W_ / 2, tt.get("y", 860)), tt["texto"], font=f, fill=(255, 255, 255), anchor="mm", stroke_width=5, stroke_fill=(20, 30, 60))
-    if sh.get("overlays"): M.overlays().desenhar(fr, sh, lt, M)
+    if sh.get("overlays") and not ov_ok: M.overlays().desenhar(fr, sh, lt, M)
     for n, c in enumerate(caps, 1):
         if c["t"] <= t < c["t"] + c.get("dur", 3.2):
             im, x, y = cartela_capitulo(n, c["titulo"], (t - c["t"]) / c.get("dur", 3.2)); fr.alpha_composite(im, (x, y))
