@@ -267,12 +267,17 @@ Reabertos os 5 exemplos (Downloads/Exemplo 1–5.mp4) e comparados com o vídeo 
 - Render: ~0,3 s por quadro (≈ 10 min para 65 s na nuvem, 2 CPUs).
 
 
-## Ponte por telas (V5, 12/12/2026) · navegação de câmera 3D entre as cenas do FC, Shorts 9:16 e longo 16:9
-Opt-in: `"ponte_telas": true` no `projeto.json` (com `"v4": true`). Sem ela, tudo renderiza **idêntico** (teste de regressão por hash, motor antigo x novo).
+## Ponte por telas (V5, 12/12/2026) · voo de câmera 3D (Blender) entre as cenas do FC, Shorts 9:16 e longo 16:9
+Opt-in: `"ponte_telas": true` no `projeto.json` (com `"v4": true`). Sem ela, tudo renderiza **idêntico** (teste de regressão por hash, motor antigo x novo, 901 quadros).
 Com ela, toda troca de LUGAR (cenário diferente) sem `transicao` explícita vira `"tela"` (mesmo lugar continua `deslize`). `"transicao": "tela"` força numa troca.
-**Só a navegação de câmera do Último Lance longo é reaproveitada** (drone, arcos, paralaxe, DOF por profundidade, ease smoother, mergulho até a cena B encher o quadro). Nenhum cenário dele (cabine, computador, campo, telão) entra: a cena A e a cena B do próprio FC viram dois **painéis flutuando em espaço neutro** (azul escuro, grade, poeira, feixes de luz), na proporção do quadro (vertical nos Shorts).
-Câmera (motor/ponte3d.py → motor/cena3d/paineis.js): enquadra A cheia > recua em arco (drone) > varredura em arco com paralaxe > aproxima > mergulha até B encher o quadro. `dir` alterna o lado a cada ponte; o foco do DOF vai para o painel mais próximo da câmera.
-Janela = ±`ponte3d_s`/2 em torno do corte (padrão 2,0 s no total). Extremos IDÊNTICOS às cenas A e B (sem salto). As cenas A e B seguem vivas dentro dos painéis (pré-render das janelas, ~0,5 s/quadro).
-Som automático: whoosh na saída e pop ao encher a cena B. Funciona em `motor_cinematico.py` e `motor_16x9.py`.
-Requer node + Playwright + `npm install` em `motor/cena3d` (node_modules não versionado). Sem isso, cai para `viagem` com aviso.
+**É só movimentação de câmera, sem troca de cenário**: um **mapa único 3D** (Blender) com os cenários da biblioteca (`blender/cenarios_lote1..4.py`) dispostos numa cidade contínua (avenidas, prédios, árvores, postes, carros, parques, skyline, chão de concreto, céu com nuvens, neblina). A câmera sai da pose 2D da cena A (enquadramento idêntico), recua e sobe (drone, ~19 m), sobrevoa a avenida, desce em curva e chega pela frente até a pose da cena B. Rolagem do drone, DOF por distância, ease smootherstep. Hora (dia/noite) interpolada no meio do voo, incluindo a neblina.
+Bonecos: viram **cartões 2D dentro do mundo 3D** (recorte alpha = quadro com atores − quadro sem atores). A cena A fica viva até o corte e congelada depois; a B é congelada no início. Os cartões giram para a câmera e crescem ao longe.
+Janela = ±`ponte3d_s`/2 em torno do corte (padrão 2,0 s; usamos 3,0 s). Pontas misturadas por 0,3 s (smoothstep) com o quadro normal da cena, então os extremos são idênticos às cenas A e B. Contador/celular são desenhados no quadro base antes da mistura e somem no meio do voo.
+Só vale entre `placa3d` da biblioteca (nomes em `ponte3d.NOMES`, ângulo frente/direita/esquerda); fora disso cai para `viagem`.
+Parâmetros opcionais do projeto: `ponte3d_s` (duração), `ponte3d_res` (`[largura, altura]`; padrão 2/3 do quadro), `ponte3d_amostras` (padrão 8).
+Som automático: whoosh na saída e pop na chegada. Funciona em `motor_cinematico.py` e `motor_16x9.py`.
+**Requer Blender** (executável em `BLENDER`) **ou módulo `bpy`** (python em `BPY_PYTHON`, Python 3.11 + `bpy 5.0.x`), mais `FUNDOS_DIR` apontando para `fundos/`. Sem isso, cai para `viagem` com aviso.
+Custo: ~7 min para montar o mapa + 12–32 s/quadro (EEVEE em CPU, 540x960, 4 amostras). Uma ponte de 3 s a 30 fps = 90 quadros. O render **retoma por quadro** (pula `f######.jpg` existentes em `_ponte3d/p<k>`); o motor repete a chamada até 3 vezes se o Blender morrer (OOM no 2º voo).
+Código: `blender/mapa_voo.py` (mapa + câmera), `motor/ponte3d.py` (janelas, cartões, mistura). Depuração: `VOO_FRAMES=a:b`, `VOO_PASSO=n`, `VOO_SEM_SOMBRA=1`.
+Armadilhas: chamar `bpy.context.view_layer.update()` antes de integrar cada lugar (matrix_world defasada empilha tudo no 1º lugar); manter corredor de chegada sem árvore/poste/carro (câmera atravessando objeto = quadro verde); só o sol faz sombra (luzes pontuais com sombra dobram o tempo); unir malhas em lotes (`juntar`).
 Não altera a câmera de cada plano (de/para, push-in, câmera viva, snap, tremor): continuam como na seção 4.

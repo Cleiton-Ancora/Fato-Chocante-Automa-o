@@ -96,7 +96,10 @@ def renderizar(cfg, shots, jans, render, proj_dir, w, h, fps, camera=None):
     spec = {"formato": "9x16" if h > w else "16x9", "res": [rw, rh], "amostras": cfg.get("ponte3d_amostras", 8), "dist": 90, "cenarios": nomes, "pontes": pontes}
     arq = os.path.join(base, "voo.json"); json.dump(spec, open(arq, "w"))
     cmd = _cmd(cfg) + [base, arq]; print(f"ponte 3D: renderizando {len(pontes)} voo(s) no Blender ({rw}x{rh}, {pontes[0]['n']} quadros cada)...", flush=True)
-    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
+    for tent in range(3):                                                         # o render retoma por quadro: se o Blender morrer (OOM), repete
+        if subprocess.run(cmd, stdout=subprocess.DEVNULL).returncode == 0: break
+        print(f"ponte 3D: Blender caiu, retomando ({tent + 1}/3)...", flush=True)
+    else: raise RuntimeError("ponte 3D: Blender falhou 3 vezes")
     print("ponte 3D pronta", flush=True)
 
 

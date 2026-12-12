@@ -1168,7 +1168,7 @@ def y_legenda_livre(y, h, w=500):
     return y
 
 def _ponte3d_ok(cfg):
-    """V5: a ponte por telas e 3D real (motor/ponte3d.py + motor/cena3d). Sem node/three/Playwright cai para a viagem (com aviso)."""
+    """V5: a ponte por telas e 3D real (motor/ponte3d.py + blender/mapa_voo.py). Sem Blender/bpy cai para a viagem (com aviso)."""
     if "_ponte3d" not in cfg:
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import ponte3d
