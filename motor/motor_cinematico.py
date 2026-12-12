@@ -900,6 +900,71 @@ def trans_deslize(a, b, k, d=1):
     out.paste(a, (-off * d, 0)); out.paste(b, ((W - off) * d, 0))
     return whip(out, k, d)
 
+# ---------------- V5: PONTE POR TELAS (opt-in: "ponte_telas": true no projeto.json; sem ela tudo renderiza identico) ----------------
+# Troca de lugar = a camera sai da cena A por uma TELA (computador), atravessa um palco e MERGULHA numa segunda tela (telao) onde a cena B ja esta
+# rodando, ate ela preencher o quadro. Tres fases de dur_transicao (padrao .26 s) cada, com os MESMOS parametros de camera do motor:
+#   1) viagem: zoom que sai da cena A ate mostrar a tela do computador (ease out2, desfoque radial sin(pi*k) de _zblur);
+#   2) deslize: pan lateral ate o telao (ease inout, desfoque de movimento whip());
+#   3) viagem: zoom que entra no telao ate a cena B preencher o quadro (ease out2).
+# Camera viva: o mesmo tremido de mao do motor (V4: 4/z px e 0,3 grau). Nos extremos (k=0 e k=1) o quadro e IDENTICO a cena A / cena B.
+_PALCO = {}
+PALCO_S1, PALCO_S2 = .56, .64          # tamanho das telas no palco (fracao do quadro)
+
+def _palco_bg(w, h):
+    key = (w, h)
+    if key not in _PALCO:
+        SW = 2 * w; bg = Image.new("RGB", (SW, h)); d = ImageDraw.Draw(bg)
+        for y in range(h): k = y / h; d.line([(0, y), (SW, y)], fill=(int(lerp(10, 26, k)), int(lerp(16, 40, k)), int(lerp(40, 92, k))))
+        d = ImageDraw.Draw(bg, "RGBA"); rnd = random.Random(8)
+        for cx in (int(w * .15), int(w * 1.2), int(w * 1.8)):    # refletores
+            d.polygon([(cx - 14, 0), (cx + 14, 0), (cx + 220, int(h * .8)), (cx - 220, int(h * .8))], fill=(255, 244, 200, 18)); d.ellipse([cx - 22, -12, cx + 22, 22], fill=(255, 250, 230, 230))
+        for _ in range(500):                                      # torcida ao fundo do telao
+            x, y = rnd.randint(w, SW), rnd.randint(int(h * .62), int(h * .84)); d.ellipse([x, y, x + 7, y + 7], fill=tuple(rnd.choice([60, 90, 150, 215]) for _ in range(3)) + (140,))
+        d.rectangle([0, int(h * .86), SW, h], fill=(20, 22, 38, 255)); d.rectangle([0, int(h * .86), SW, int(h * .86) + 9], fill=(96, 72, 50, 255))   # bancada/piso
+        _PALCO[key] = bg.filter(ImageFilter.GaussianBlur(1.2)).convert("RGBA")
+    return _PALCO[key]
+
+def _palco_tela(out, conteudo, cx, cy, z, c_world, s, w, h, estilo):
+    """desenha uma tela (moldura + conteudo) do palco na camera (cx, cy, z)."""
+    rw, rh = s * w, s * h; pad = .045 * rw
+    x0, y0 = (c_world[0] - rw / 2 - cx) * z + w / 2, (c_world[1] - rh / 2 - cy) * z + h / 2
+    X0, Y0, X1, Y1 = x0 - pad * z, y0 - pad * z, x0 + (rw + pad) * z, y0 + (rh + pad) * z
+    d = ImageDraw.Draw(out)
+    def ret(x0_, y0_, x1_, y1_, fill):          # retangulo tolerante a coordenadas invertidas/fora do quadro (zoom grande)
+        if x1_ < x0_ or y1_ < y0_: return
+        d.rectangle([x0_, y0_, x1_, y1_], fill=fill)
+    piso = (.86 * h - cy) * z + h / 2
+    if estilo == "pc":     # pescoco e base do monitor sobre a bancada
+        bx = (X0 + X1) / 2; ret(bx - .05 * rw * z, Y1, bx + .05 * rw * z, piso, (40, 44, 62)); ret(bx - .22 * rw * z, piso - 12 * z, bx + .22 * rw * z, piso + 6 * z, (40, 44, 62))
+    else:                  # telao: dois postes ate o piso
+        for fx in (.12, .88):
+            px = X0 + (X1 - X0) * fx; ret(px - .018 * rw * z, Y1, px + .018 * rw * z, piso, (24, 26, 40))
+    d.rounded_rectangle([X0, Y0, X1, Y1], radius=max(2, int(10 * z)), fill=(10, 12, 20))
+    W_, H_ = max(1, int(round(X1 - X0 - 2 * pad * z))), max(1, int(round(Y1 - Y0 - 2 * pad * z)))
+    out.paste(conteudo.convert("RGB").resize((W_, H_), Image.BILINEAR), (int(round(x0)), int(round(y0))))
+
+def trans_tela(a, b, lt, d, dire=1, idx=0):
+    """quadro da ponte por telas no instante lt (0 .. 3d) da cena B; a = cena A (continua), b = cena B."""
+    w, h = a.size; th = V4CFG.get("tremido", 1.0)
+    c1, c2 = ((.5 * w, .56 * h), (1.5 * w, .46 * h)) if dire >= 0 else ((1.5 * w, .56 * h), (.5 * w, .46 * h))
+    z1, z2 = 1 / PALCO_S1, 1 / PALCO_S2
+    if lt < d:
+        k = lt / d; u = ease(k, "out2"); cx, cy, z = c1[0], lerp(c1[1], h * .5, u * .35), lerp(z1, 1.0, u)
+    elif lt < 2 * d:
+        k = (lt - d) / d; u = ease(k, "inout"); cx, cy, z = lerp(c1[0], c2[0], u), lerp(h * .5 + (c1[1] - h * .5) * .65, c2[1], u), 1.0
+    else:
+        k = min(1.0, (lt - 2 * d) / d); u = ease(k, "out2"); cx, cy, z = c2[0], lerp(c2[1] + (h * .5 - c2[1]) * .35, c2[1], u), lerp(1.0, z2, u)
+    s0 = idx * 1.7; m_ = 1.0 if 0 < lt < 3 * d else 0.0       # camera de mao (V4), zerada nos extremos para casar com A e B
+    cx += (math.sin(lt * 1.9 + s0) * .6 + math.sin(lt * 3.7 + s0 * 2) * .4) * 4 * th / z * m_; cy += (math.cos(lt * 1.6 + s0) * .6 + math.sin(lt * 4.1 + s0) * .4) * 4 * th / z * m_
+    bg = _palco_bg(w, h); vw, vh = w / z, h / z; x0, y0 = cx - vw / 2, cy - vh / 2
+    out = bg.crop((int(x0), int(y0), int(x0 + vw), int(y0 + vh))).resize((w, h), Image.BILINEAR).convert("RGB") if (x0 >= 0 and y0 >= 0 and x0 + vw <= bg.width and y0 + vh <= bg.height) else Image.new("RGB", (w, h), (10, 16, 40))
+    s1 = (c1, PALCO_S1, a, "pc"); s2 = (c2, PALCO_S2, b, "telao")
+    for c_, s_, cont, est in (s1, s2): _palco_tela(out, cont, cx, cy, z, c_, s_, w, h, est)
+    out = out.convert("RGBA")
+    fase_blur = math.sin(math.pi * (k if (lt < d or lt >= 2 * d) else 0)) * .9
+    if lt < d or lt >= 2 * d: return _zblur(out, 1.0, fase_blur)
+    return whip(out, (lt - d) / d, dire)
+
 # ---------------- camera + render ----------------
 def camera(sh, lt):
     c = sh.get("camera", {}); dur = max(.1, sh["fim"] - sh["inicio"])
@@ -1116,7 +1181,7 @@ def ativar_v4(cfg):
         if i > 0 and (tr is None or (tr == "corte" and V4CFG.get("sem_corte_seco", True) and not sh.get("corte_seco"))):
             a_, b_ = shots[i - 1].get("cenario", {}), sh.get("cenario", {})
             mesmo = a_.get("tipo") == b_.get("tipo") and a_.get("nome") == b_.get("nome")
-            sh["transicao"] = "deslize" if mesmo else "viagem"
+            sh["transicao"] = "deslize" if mesmo else ("tela" if cfg.get("ponte_telas") else "viagem")
             if sh["transicao"] == "deslize": sh.setdefault("dir_whip", 1 if i % 2 else -1)
 
 def main(cfg_path, saida):
@@ -1152,6 +1217,8 @@ def main(cfg_path, saida):
         tr = sh.get("transicao", "corte")
         if i > 0 and tr == "whip": eventos.append((sh["inicio"] - .12, "whoosh"))
         if i > 0 and tr in ("viagem", "deslize"): eventos.append((sh["inicio"] - .05, "whoosh"))  # V4
+        if i > 0 and tr == "tela":  # V5: ponte por telas = whoosh na saida, whoosh no pan e pop ao entrar no telao
+            d_ = V4CFG.get("dur_transicao", .26); eventos += [(sh["inicio"] - .05, "whoosh"), (sh["inicio"] + d_, "whoosh"), (sh["inicio"] + 2 * d_, "pop")]
         if i > 0 and tr == "flash": eventos.append((sh["inicio"], "impacto"))  # V2
         for v in sh.get("vfx", []):
             if v["tipo"] == "linhas": eventos.append((sh["inicio"] + v.get("em", 0), "pop"))  # V2
@@ -1174,6 +1241,9 @@ def main(cfg_path, saida):
                 prev = shots[idx - 1]; cab = list(CABECAS); a_ = montar_quadro(prev, t - prev["inicio"], t); CABECAS[:] = cab
                 k_ = lt / V4CFG.get("dur_transicao", .26)
                 fr = trans_viagem(a_, fr, k_) if tr == "viagem" else trans_deslize(a_, fr, k_, sh.get("dir_whip", 1))
+            if tr == "tela" and lt < 3 * V4CFG.get("dur_transicao", .26):   # V5: ponte por telas (opt-in)
+                prev = shots[idx - 1]; cab = list(CABECAS); a_ = montar_quadro(prev, t - prev["inicio"], t); CABECAS[:] = cab
+                fr = trans_tela(a_, fr, lt, V4CFG.get("dur_transicao", .26), sh.get("dir_whip", 1), idx)
             if tr == "dissolve" and lt < .35:
                 prev = shots[idx - 1]; cab = list(CABECAS); fr = Image.blend(montar_quadro(prev, t - prev["inicio"], t), fr, ease(lt / .35)); CABECAS[:] = cab
             elif tr == "whip" and lt < .12:

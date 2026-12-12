@@ -265,3 +265,16 @@ Reabertos os 5 exemplos (Downloads/Exemplo 1–5.mp4) e comparados com o vídeo 
 - Ator: poses `martela` (martelo na mão), `serra` (serrote), `ergue`, `empurra_forte`, `corre` (anda sozinho, braços bombeando); `"inclina_corpo": graus`; `"atua": false` / `"integra": false` desligam no ator.
 - Ferramentas: `motor/apertar_pausas.py`, `motor/auditoria_v4.py`. Regressão: projeto sem `"v4"` renderiza idêntico ao V3.1 (pagode inteiro, 2.016 quadros, 0 diferentes).
 - Render: ~0,3 s por quadro (≈ 10 min para 65 s na nuvem, 2 CPUs).
+
+
+## Ponte por telas (V5, 12/12/2026) · transição suave entre lugares, vale para Shorts 9:16 e longo 16:9
+Opt-in: `"ponte_telas": true` no `projeto.json` (com `"v4": true`). Sem ela, tudo renderiza **idêntico** (teste de regressão por hash: 901 quadros iguais, motor antigo x novo).
+Com ela, toda troca de LUGAR (cenário diferente) que não tem `transicao` explícita vira `"tela"` (mesmo lugar continua `deslize`). `"transicao": "tela"` força numa troca.
+A câmera sai da cena A por uma **tela** (computador), atravessa um palco e **mergulha numa segunda tela** (telão) onde a cena B já está rodando, até ela preencher o quadro.
+Três fases de `dur_transicao` (padrão 0,26 s) cada, com os MESMOS parâmetros de câmera do motor, sem inventar movimento novo:
+1. **viagem** (zoom que sai da cena A até a tela do computador): ease `out2`, desfoque radial `_zblur` com sin(pi k);
+2. **deslize** (pan lateral até o telão): ease `inout`, desfoque de movimento `whip()`; `dir_whip` alterna o lado;
+3. **viagem** (zoom que entra no telão até a cena B preencher o quadro): ease `out2`.
+Câmera de mão do V4 (4/z px e 0,3° de rotação) ativa durante a ponte e zerada nos extremos: o 1º quadro é IDÊNTICO à cena A e o último à cena B. As cenas A e B seguem vivas (como na `viagem`).
+Som automático: whoosh na saída, whoosh no pan e pop ao entrar no telão. Funciona nos dois motores (`motor_cinematico.py` e `motor_16x9.py`); as telas acompanham a proporção do quadro (vertical nos Shorts).
+Não altera a câmera de cada plano (de/para, push-in, câmera viva, snap, tremor): continuam como na seção 4.

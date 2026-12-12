@@ -139,6 +139,8 @@ def preparar(cfg_path):
         tr = sh.get("transicao", "corte")
         if i > 0 and tr == "whip": eventos.append((sh["inicio"] - .12, "whoosh"))
         if i > 0 and tr in ("viagem", "deslize"): eventos.append((sh["inicio"] - .05, "whoosh"))
+        if i > 0 and tr == "tela":
+            d_ = M.V4CFG.get("dur_transicao", .26); eventos += [(sh["inicio"] - .05, "whoosh"), (sh["inicio"] + d_, "whoosh"), (sh["inicio"] + 2 * d_, "pop")]
         if i > 0 and tr == "flash": eventos.append((sh["inicio"], "impacto"))
         for v in sh.get("vfx", []):
             if v["tipo"] == "linhas": eventos.append((sh["inicio"] + v.get("em", 0), "pop"))
@@ -194,6 +196,9 @@ def quadro(cfg, leg, shots, t):
             prev = shots[idx - 1]; cab = list(M.CABECAS); a_ = M.montar_quadro(prev, t - prev["inicio"], t); M.CABECAS[:] = cab
             k_ = lt / M.V4CFG.get("dur_transicao", .26)
             fr = M.trans_viagem(a_, fr, k_) if tr == "viagem" else M.trans_deslize(a_, fr, k_, sh.get("dir_whip", 1))
+        if tr == "tela" and lt < 3 * M.V4CFG.get("dur_transicao", .26):   # V5: ponte por telas (opt-in)
+            prev = shots[idx - 1]; cab = list(M.CABECAS); a_ = M.montar_quadro(prev, t - prev["inicio"], t); M.CABECAS[:] = cab
+            fr = M.trans_tela(a_, fr, lt, M.V4CFG.get("dur_transicao", .26), sh.get("dir_whip", 1), idx)
         if tr == "dissolve" and lt < .35:
             prev = shots[idx - 1]; cab = list(M.CABECAS); fr = Image.blend(M.montar_quadro(prev, t - prev["inicio"], t), fr, M.ease(lt / .35)); M.CABECAS[:] = cab
         elif tr == "whip" and lt < .12:
