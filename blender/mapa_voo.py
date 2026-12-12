@@ -124,7 +124,7 @@ def vivos(lista):
     return out
 
 
-def integrar_lugar(novos, off, interior):
+def integrar_lugar(nome, novos, off, interior):
     """encaixa o lugar na cidade: base de concreto, caminho ate a calcada da avenida, arvores e predios vizinhos (so interiores, que tem piso e paredes)."""
     import cenarios_lote3 as L3
     pisos = [o for o in novos if o.name.startswith("piso") and not o.hide_render]
@@ -132,6 +132,14 @@ def integrar_lugar(novos, off, interior):
     pw = pisos[0].matrix_world; xs_ = [(pw @ Vector(c)).x for c in pisos[0].bound_box]; ys_ = [(pw @ Vector(c)).y for c in pisos[0].bound_box]
     x0, x1, y0, y1 = min(xs_) - 1.2, max(xs_) + 1.2, min(ys_) - 1.2, max(ys_) + 1.2; YA = -16.0; cx = (x0 + x1) / 2
     conc = L3.M((150, 150, 145), "concreto_mundo"); cal = L3.M((172, 170, 164), "calcada_mundo")
+    if nome == "mina":                                                         # mina: terreno de terra, estrada de terra e montes de rocha ao redor (parece entrada de mina, nao caixa solta)
+        terra = L3.M((112, 90, 68), "terra_mina_mundo", tex=B.tex_ruido((112, 90, 68), .28, 1.1)); roc = L3.M((96, 80, 66), "rocha_mundo", tex=B.tex_ruido((96, 80, 66), .35, 1.3)); cx = (x0 + x1) / 2
+        B.caixa("terreno_mina", (x1 - x0 + 10, y1 - y0 + 8, .14), terra, loc=(cx, (y0 + y1) / 2 - 1, -.07), esp=.01)
+        ya = YA + 4.9; B.caixa("estrada_mina", (4.6, y0 - 2 - ya, .12), terra, loc=(cx, (y0 - 2 + ya) / 2, -.06), esp=.01)
+        for k, (dx, dy, rx, ry, rz) in enumerate(((-7, 6.5, 8, 6, 6), (6, 8, 9, 6.5, 7.5), (0, 12, 12, 7, 9), (-13, 1, 5, 6, 4.5), (13, 2, 5, 6, 5))):
+            B.esfera(f"monte_mina{k}", 1.0, roc, None, (cx + dx, y1 + dy, 0), (rx, ry, rz), esp=.02, seg=14)
+        for k, (dx, dy) in enumerate(((-6, -2), (6, -3), (-9, -1), (9, -1.5))): B.esfera(f"pedra_mina{k}", 1.0, roc, None, (cx + dx, y0 - 1 + dy, .3), (1.3, 1.0, .8), esp=.015, seg=8)
+        return
     B.caixa("base_" + str(int(off[0])), (x1 - x0, y1 - y0, .12), conc, loc=(cx, (y0 + y1) / 2, -.06), esp=.01)
     ya = YA + 4.9; B.caixa("caminho_" + str(int(off[0])), (4.2, y0 - ya, .1), cal, loc=(cx, (y0 + ya) / 2, -.05), esp=.01)
     for sx in (-1, 1):
@@ -159,7 +167,7 @@ def construir_mapa(nomes, dist, extras=True):
             if interior and o.name.startswith(("teto", "arco", "viga")): o.hide_render = True
             if i > 0 and o.type == "LIGHT" and o.data.type == "SUN": bpy.data.objects.remove(o)
         if i == 0: mundo0 = (sc.world, B.HORA.get("mundo"))
-        novos = vivos(novos); integrar_lugar(novos, off, interior); juntar(novos + [o for o in bpy.data.objects if o not in antes and o not in novos])
+        novos = vivos(novos); integrar_lugar(nome, novos, off, interior); juntar(novos + [o for o in bpy.data.objects if o not in antes and o not in novos])
     sc.world, B.HORA["mundo"] = mundo0
     antes_c = set(bpy.data.objects); mundo_cidade([pos[n].x for n in nomes])
     juntar([o for o in bpy.data.objects if o not in antes_c])
@@ -210,14 +218,14 @@ def pos_cartao(ob, p, t, fit, retrato, cam_p=None, Dc=6.0):
     if retrato: Hp = 1.5 * Dc; Wp = Hp * Wm / Hm
     else: Wp = 1.5 * Dc; Hp = Wp * Hm / Wm
     c = p + f * Dc + r * ((cx / Wm - .5) * Wp) + u * (-(cy / Hm - .5) * Hp)
-    n = -f
+    n = -f; esc = 1.0
     if cam_p is not None:
-        d = (cam_p - p).length; k = max(0.0, min(1.0, (d - 2.0) / 8.0)); k = k * k * (3 - 2 * k)
+        d = (cam_p - p).length; k = max(0.0, min(1.0, (d - 2.0) / 8.0)); k = k * k * (3 - 2 * k); esc = 1.0 + .7 * k          # longe, o cartao cresce um pouco: o boneco continua legivel no voo
         nb = cam_p - c; nb.z = 0
         if k > 0 and nb.length > 1e-4:
             nb.normalize(); n = (n * (1 - k) + nb * k).normalized(); r = Z.cross(n).normalized(); u = n.cross(r).normalized()
     rot = Matrix(((r.x, u.x, n.x, 0), (r.y, u.y, n.y, 0), (r.z, u.z, n.z, 0), (0, 0, 0, 1)))
-    ob.matrix_world = Matrix.Translation(c) @ rot @ Matrix.Diagonal((Wp / z, Hp / z, 1, 1))
+    ob.matrix_world = Matrix.Translation(c) @ rot @ Matrix.Diagonal((Wp / z * esc, Hp / z * esc, 1, 1))
 
 
 def hora_mix(w):
@@ -241,7 +249,7 @@ def trajetoria(pt, pos, retrato):
     N = int(pt["n"]); A, Bn = pt["de"], pt["para"]; Wm, Hm = (1080, 1920) if retrato else (1920, 1080)
     pa, ta = pose_placa(A, pos[A], pt.get("ang_de", "frente")); pb, tb = pose_placa(Bn, pos[Bn], pt.get("ang_para", "frente")); d = pt.get("dir", 1)
     fa = pt.get("fit_de", [Wm / 2, Hm / 2, 1.0]); fb = pt.get("fit_para", [Wm / 2, Hm / 2, 1.0]); ce = (Wm / 2, Hm / 2, 1.0)
-    D = (pb - pa).length; H = 26.0
+    D = (pb - pa).length; H = 19.0
     ha = (ta - pa); ha.z = 0; ha.normalize(); hb = (tb - pb); hb.z = 0; hb.normalize()
     lado = Vector((-ha.y, ha.x, 0)) * d
     av = Vector((0, -16, 0))                                                   # avenida principal (mundo_cidade): o voo segue por cima dela
