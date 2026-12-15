@@ -8,6 +8,17 @@ Os cenários e props 2D dos vídeos anteriores podem ser reaproveitados sem rees
 - Ao fim do dia, copie o `extras.py` novo para `motor/biblioteca_2d/<colecao>.py`, sem alterar o código, e acrescente as linhas da nova coleção aqui.
 - Mundo 1620×2880. A hora e o céu saem do parâmetro `ceu`/`luz`. Confira na folha de planos.
 
+## caixa_vazia (16/12/2026 – humor: a caixa de pizza vazia)
+Efeitos e objetos POR CIMA de fundos 3D (o lugar continua sendo o fundo 3D do catálogo; não é cenário 2D).
+| tipo | parâmetros | o que é |
+|---|---|---|
+| caixa_vazia.mesa | nome, close_mesa, hora, modo fechada/beijo/pizza/abre/vazia/foge, t0, t1, cx, by, W | caixa de pizza sobre a superfície do close: logo PIZZA, marca de batom + corações, pizza de calabresa com azeitona e vapor, tampa abrindo com brilho, caixa vazia (azeitona, migalhas, manchas, mosca voando), mosca fugindo com a azeitona |
+| caixa_vazia.fx | nome, angulo, hora, janela [x, y, w, h], luz, notas, vapor, escurece [[t, a]], explode t, mosca {t0, de, para, dur, tam0, tam1}, relogio [x, y, r], gira, racha {t0, rect}, caixa_mov {de, para, em, dur, w}, coracoes {x, y, t0} | fundo 3D + janela acesa com notas musicais/vapor, vidro explodindo para fora, mosca com azeitona, ponteiros de relógio girando, vidro rachando, caixa acompanhando quem corre, corações |
+| caixa_vazia.lousa | modo comeu/dobra/firme/cheia, t0, rotulo | lousinha de giz (sala_aula close_mesa): pizza sumindo fatia por fatia (NHAC!), tampa dobrada por dentro em zigue-zague, caixa firme x caixa afundando, PARECE CHEIA |
+| prop caixa_vazia.caixa / bolo / cafe / salgadinho / sofa / calendario / queijo | w, elev | caixa de pizza fechada, fatia de bolo, xícara de café, prato de coxinhas, sofá, calendário SEXTA com pizza circulada, queijo escorrendo |
+
+Depende da coleção `grisu` (`_placa`, `_lousa_base`; importa a irmã quando carregada pela biblioteca).
+
 ## armada (07/12/2026 – brulotes ingleses contra a Invencível Armada em Calais, 1588)
 Efeitos e objetos POR CIMA de fundos 3D (o lugar continua sendo o fundo 3D do catálogo; não é cenário 2D).
 | tipo | parâmetros | o que é |
