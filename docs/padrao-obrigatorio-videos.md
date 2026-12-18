@@ -321,3 +321,18 @@ Sem essas chaves, a câmera segue `de`→`para` como antes. Regra: plano sem mov
 - Nada parado por 4+ quadros: câmera viva, ator com `vida`, movimento secundário.
 - **Antes de renderizar vídeo longo:** rodar `python3 motor/lint_projeto.py projeto.json` (erros: parede vazia com personagem, texto espelhado; avisos: plano longo/curto, nada se mexendo, mix/trilha/vida desligados) **e** gerar a folha de contato (`motor/folha_planos.py`) para olhar quadro estreito, ângulo vazio, personagem escondido e contraste. Só então renderizar.
 
+---
+
+## Calibração V6 – 44 Shorts virais (18/12/2026): o tema e o título decidem
+Fonte e limites: `docs/segredo-viral-rick-gustales.md` (35 Shorts do @ricksclips3000 + 9 do @gustales3200, Gemini + vidIQ). Produção (corte, câmera, legenda, áudio) empata entre os mais e os menos vistos; o motor V4/V5 já cumpre. **O que muda o resultado é a premissa e o título.**
+
+**Teste de premissa (aplicar antes de escrever o roteiro; reprovou, trocar o tema):**
+1. Há um **paradoxo concreto**: "X que deveria funcionar não funciona" / "alguém fez Y absurdo e deu certo" / "regra estranha de um lugar real".
+2. O substantivo central é **cotidiano e visualizável** (trilho, loteria, óleo no mar, emprego, janela, estrada, escudo), não conceito abstrato (memória, consciência, "a ciência de").
+3. O título promete a **resposta escondida** sem entregá-la ("Por que… não funciona", "O X que Y", "O trabalho que ninguém quer no Japão").
+
+**Evitar (menos vistos com a mesma produção):** "Como X realmente funciona", "A ciência por trás de X", títulos "Ele + verbo + objeto banal" sem paradoxo, temas distópicos/abstratos.
+**Personagem fixo com nome** (ex.: "Gus") rendeu 7,5 mil a 160 mil nos vídeos dele; histórias de papéis ("o prefeito", "o samurai") renderam 6,7 a 9,8 mi. Manter papéis, não personagem recorrente nomeado.
+**Rotina de pauta:** reler `docs/segredo-viral-rick-gustales.md` ao montar a semana; quando o canal de referência mudar de fase (queda dos 5 últimos do Rick), copiar a fase boa, não a mais recente.
+**Corte seco:** pendência de teste A/B (ver o documento). Padrão continua sem corte seco até o teste.
+**Novo no motor:** overlay `seta` e número em destaque (`contador` de=para) como âncora visual opcional no gancho; `lint_projeto.py` avisa gancho com menos de 3 planos em 3 s ou 1º plano > 1,5 s.

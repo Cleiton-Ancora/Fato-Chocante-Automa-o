@@ -28,6 +28,12 @@ def checar(c, dur_total=None):
                 av.append(f"{nome}: ator sem 'enfase' num plano de {d:.1f}s (cabecada so em palavra enfatizada)")
         for t in (s.get("textos") or []):
             if isinstance(t, dict) and t.get("espelhar"): er.append(f"{nome}: texto espelhado")
+    # gancho (regra V4 reconferida na analise de 44 Shorts, 18/12/2026): acao no quadro 1 e 3 planos nos 3 s
+    if sh and c.get("v4"):
+        n3 = sum(1 for s in sh if s.get("inicio", 0) < 3)
+        p1 = sh[0]; d1 = (p1.get("fim") or (sh[1].get("inicio") if len(sh) > 1 else 0)) - p1.get("inicio", 0)
+        if n3 < 3: av.append(f"gancho: {n3} plano(s) nos primeiros 3 s (meta V4: 3 planos, cortes a cada 1-2 s no inicio)")
+        if d1 > 1.5: av.append(f"gancho: 1o plano de {d1:.1f}s (meta <= 1,2 s com a acao ja acontecendo)")
     m = c.get("musica"); mr = c.get("mix_relativo")
     if not mr: av.append("mix_relativo desligado: musica/SFX NAO seguem 50% da voz (padrao novo: \"mix_relativo\": true)")
     if mr and not (m or c.get("trilha")): av.append("mix_relativo ligado mas sem 'musica' nem 'trilha' (video sem trilha)")

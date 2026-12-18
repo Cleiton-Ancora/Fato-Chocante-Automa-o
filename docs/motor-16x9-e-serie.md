@@ -73,3 +73,5 @@ python3 motor/serie.py episodio.json x --so-validar           # só confere elen
 ## Áudio, vida e checagem: iguais nos dois formatos
 `motor_16x9.py` reutiliza `M.mixar` e `M.montar_quadro`, então `mix_relativo`, `trilha`, `antecipa_reacao_quadros`, `vida`, `enfase` e `dof` funcionam em **16:9 sem nenhum código extra**. `motor/lint_projeto.py` e a folha de contato também. Detalhes e regras: `docs/padrao-obrigatorio-videos.md`, seção "Padrão de áudio e vida".
 
+### Overlay `seta` (18/12/2026)
+`{"tipo": "seta", "x": 540, "y": 900, "angulo": 135, "rotulo": "82 BURACOS", "em": 0.2, "dur": 2}` desenha uma seta grossa (amarelo, contorno preto, sombra) que entra com "pop" e avança/recua sobre o alvo (`x`,`y` = ponta). `angulo` = para onde a seta aponta (0 direita, 90 baixo, 180 esquerda, 270 cima). Opcionais: `tam`, `cor`, `pulsa` (true), `som` (pop automático). Número em destaque no gancho: overlay `contador` com `de` igual a `para`. Só entra no plano que tem o overlay; os demais renderizam idêntico (mudança é só um novo tipo no dispatcher).

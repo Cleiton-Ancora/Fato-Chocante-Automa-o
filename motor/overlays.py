@@ -20,6 +20,11 @@ Cada overlay (tempos em segundos a partir do inicio do plano):
    "x", "y" (centro; padrao meio da tela, 42% da altura), "tam" (px), "conta_dur" (1.6), "passo", "cor" [r,g,b] (branco),
    "cor_final" [r,g,b] (amarelo), "fundo": true (faixa escura atras)}
 
+  {"tipo": "seta", "x", "y" (ponta da seta = o alvo, px do projeto), "angulo" (graus para onde a seta APONTA: 0 direita, 90 baixo,
+   180 esquerda, 270 cima; padrao 90), "tam" (comprimento em px), "cor" [r,g,b] (amarelo), "rotulo" (texto curto junto da cauda, opcional),
+   "pulsa": true (padrao: a seta avanca e recua sobre o alvo)}
+  Numero em destaque no gancho (ex.: "82 buracos"): usar "contador" com "de" igual a "para" (fica parado, amarelo, com "rotulo").
+
 SFX automaticos ("som": true, padrao): celular entra -> whoosh; cada notificacao/mensagem/linha de extrato -> ding;
 contador termina -> pop. Desligue com "som": false.
 """
@@ -101,6 +106,38 @@ def contador(fr, ov, lt, dur_plano, M):
         ri = Image.new("RGBA", (int(fr_.getlength(ov["rotulo"]) + 40), int(fr_.size * 1.6))); rd = ImageDraw.Draw(ri)
         rd.text((ri.width / 2, ri.height / 2), ov["rotulo"], font=fr_, fill=(255, 255, 255), anchor="mm", stroke_width=max(3, sw - 2), stroke_fill=(15, 15, 20))
         fr.alpha_composite(_alfa(ri, ka), (int(cx - ri.width / 2), int(cy + bh * pk / 2 - tam * .1)))
+
+
+# ---------------- seta ----------------
+def seta(fr, ov, lt, dur_plano, M):
+    """seta grossa (amarelo, contorno preto) que entra com "pop" e avanca/recua sobre o alvo; padrao dos Shorts mais vistos."""
+    v_ = _visivel(ov, lt, dur_plano)
+    if not v_: return
+    a, ke = v_; W, H = fr.size; em = ov.get("em", 0)
+    tam = float(ov.get("tam") or (230 if W <= H else 190)); ang = math.radians(ov.get("angulo", 90))
+    ux, uy = math.cos(ang), math.sin(ang)
+    esc = (.55 + .45 * _ease((lt - em) / .35, "back")) * tam
+    vai = esc * .14 * abs(math.sin((lt - em) * math.pi * 2.2)) if ov.get("pulsa", True) else 0
+    tx, ty = ov["x"] - ux * vai, ov["y"] - uy * vai          # ponta
+    h, hw, sw, L = esc * .42, esc * .30, esc * .13, esc       # cabeca (comprimento/meia-largura), meia-espessura da haste, total
+    loc = [(0, 0), (-h, -hw), (-h, -sw), (-L, -sw), (-L, sw), (-h, sw), (-h, hw)]
+    pts = [(tx + x * ux - y * uy, ty + x * uy + y * ux) for x, y in loc]
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]; m = int(esc * .12) + 6
+    x0, y0 = int(min(xs)) - m, int(min(ys)) - m; bw, bh = int(max(xs)) + m - x0, int(max(ys)) + m - y0
+    im = Image.new("RGBA", (bw, bh)); d = ImageDraw.Draw(im); rel = [(x - x0, y - y0) for x, y in pts]
+    cor = tuple(ov.get("cor", AMARELO)); borda = max(4, int(esc * .045))
+    sombra = Image.new("RGBA", (bw, bh)); ImageDraw.Draw(sombra).polygon([(x + borda, y + borda * 1.4) for x, y in rel], fill=(0, 0, 0, 140))
+    im.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(borda)))
+    d.polygon(rel, fill=(15, 15, 20, 255)); d.line(rel + [rel[0]], fill=(15, 15, 20, 255), width=borda * 2, joint="curve")
+    interior = Image.new("RGBA", (bw, bh)); di = ImageDraw.Draw(interior); di.polygon(rel, fill=cor + (255,))
+    mask = Image.new("L", (bw, bh), 0); ImageDraw.Draw(mask).polygon(rel, fill=255); mask = mask.filter(ImageFilter.MinFilter(max(3, borda | 1)))
+    im.paste(interior, (0, 0), mask)
+    fr.alpha_composite(_alfa(im, a), (x0, y0))
+    if ov.get("rotulo"):
+        f = M.fonte(max(34, int(tam * .26)), "Black"); cx, cy = tx - ux * (L + f.size * 1.5), ty - uy * (L + f.size * 1.5)
+        ri = Image.new("RGBA", (int(f.getlength(ov["rotulo"]) + 40), int(f.size * 1.7))); ImageDraw.Draw(ri).text(
+            (ri.width / 2, ri.height / 2), ov["rotulo"], font=f, fill=(255, 255, 255), anchor="mm", stroke_width=max(4, f.size // 9), stroke_fill=(15, 15, 20))
+        fr.alpha_composite(_alfa(ri, a), (int(min(max(cx - ri.width / 2, 10), W - ri.width - 10)), int(min(max(cy - ri.height / 2, 10), H - ri.height - 10))))
 
 
 # ---------------- celular ----------------
@@ -273,7 +310,7 @@ def celular(fr, ov, lt, dur_plano, M):
     fr.alpha_composite(_alfa(im, a), (int(cx - im.width / 2), int(cy - im.height / 2 + dy)))
 
 
-TIPOS = {"celular": celular, "contador": contador}
+TIPOS = {"celular": celular, "contador": contador, "seta": seta}
 
 
 def desenhar(fr, sh, lt, M):
@@ -288,7 +325,8 @@ def eventos(sh):
     for ov in sh.get("overlays", []):
         if not ov.get("som", True): continue
         em = ov.get("em", 0)
-        if ov["tipo"] == "contador": ev.append((t + em + .1 + ov.get("conta_dur", 1.6), "pop"))
+        if ov["tipo"] == "seta": ev.append((t + em, "pop"))
+        elif ov["tipo"] == "contador": ev.append((t + em + .1 + ov.get("conta_dur", 1.6), "pop"))
         elif ov["tipo"] == "celular":
             ev.append((t + em, "whoosh")); tela = ov.get("tela", "saldo")
             if tela == "notificacao":
