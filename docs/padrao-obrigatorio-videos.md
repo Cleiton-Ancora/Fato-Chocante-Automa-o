@@ -332,7 +332,6 @@ Fonte e limites: `docs/segredo-viral-rick-gustales.md` (35 Shorts do @ricksclips
 3. O título promete a **resposta escondida** sem entregá-la ("Por que… não funciona", "O X que Y", "O trabalho que ninguém quer no Japão").
 
 **Evitar (menos vistos com a mesma produção):** "Como X realmente funciona", "A ciência por trás de X", títulos "Ele + verbo + objeto banal" sem paradoxo, temas distópicos/abstratos.
-**Personagem fixo com nome** (ex.: "Gus") rendeu 7,5 mil a 160 mil nos vídeos dele; histórias de papéis ("o prefeito", "o samurai") renderam 6,7 a 9,8 mi. Manter papéis, não personagem recorrente nomeado.
 **Rotina de pauta:** reler `docs/segredo-viral-rick-gustales.md` ao montar a semana; quando o canal de referência mudar de fase (queda dos 5 últimos do Rick), copiar a fase boa, não a mais recente.
 **Corte seco:** pendência de teste A/B (ver o documento). Padrão continua sem corte seco até o teste.
 **Novo no motor:** overlay `seta` e número em destaque (`contador` de=para) como âncora visual opcional no gancho; `lint_projeto.py` avisa gancho com menos de 3 planos em 3 s ou 1º plano > 1,5 s.
