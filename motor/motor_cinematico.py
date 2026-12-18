@@ -35,6 +35,7 @@ S = 1.5                      # escala do mundo (mundo = 1620x2880, coordenadas d
 WW, WH = int(W * S), int(H * S)
 Y_LEGENDA = 1350             # ~70% da altura (medido na referencia: faixa 69-72%)
 TRACO = 1.0                  # V6: multiplicador da espessura do traco do boneco (ficha/Gemini: traco grosso e uniforme)
+LIMB = 1.0; OLHO = 1.0       # V6 estilo capsula: membros e olhos maiores (boneco 'fofinho' das referencias)
 ALT_CORPO = 330; PERNA = 170   # V6: tronco mais curto e perna curta (cabeca ~30% da altura, boneco 'fofinho' das referencias)
 LARG_CORPO = 210             # V6: corpo mais cheio (capsula gordinha)
 SOMBRA_A = 90; SOMBRA_CONTATO = False   # V6: sombra de contato escura sob os pes
@@ -457,8 +458,8 @@ def desenhar_boneco(a, t, alvo=1.0):
     # pernas
     for s in (-1, 1):
         sw = math.sin(fase + (0 if s < 0 else math.pi)) * 40 if a.get("andando") else 0
-        d.line([(cx + s * 40, pe - perna), (cx + s * 45 + sw, pe)], fill=k, width=12)
-        d.ellipse((cx + s * 45 + sw - 26 + s * 10, pe - 16, cx + s * 45 + sw + 26 + s * 10, pe + 8), fill=k)
+        d.line([(cx + s * 40, pe - perna), (cx + s * 45 + sw, pe)], fill=k, width=int(12 * LIMB))
+        d.ellipse((cx + s * 45 + sw - 26 * LIMB + s * 10, pe - 16 * LIMB, cx + s * 45 + sw + 26 * LIMB + s * 10, pe + 8), fill=k)
     # corpo (capsula com sombreamento lateral = volume)
     bw = a.get("largura_corpo", LARG_CORPO)
     corpo = (cx - bw / 2, topo_corpo, cx + bw / 2, pe - perna + 30)
@@ -496,8 +497,8 @@ def desenhar_boneco(a, t, alvo=1.0):
         else:
             x1, y1 = ox + s * math.sin(u) * L1, ombro_y + math.cos(u) * L1
             x2, y2 = x1 + s * math.sin(f) * L2, y1 + math.cos(f) * L2
-        d.line([(ox, ombro_y), (x1, y1), (x2, y2)], fill=k, width=11, joint="curve")
-        d.ellipse((x2 - 16, y2 - 16, x2 + 16, y2 + 16), fill=k)
+        d.line([(ox, ombro_y), (x1, y1), (x2, y2)], fill=k, width=int(11 * LIMB), joint="curve")
+        d.ellipse((x2 - 16 * LIMB, y2 - 16 * LIMB, x2 + 16 * LIMB, y2 + 16 * LIMB), fill=k)
         if alvo_m and alvo_m[2] == "dedo":
             d.line([(x2, y2), (x2 - s * 3, y2 - 50)], fill=k, width=10); d.ellipse((x2 - s * 3 - 7, y2 - 57, x2 - s * 3 + 7, y2 - 43), fill=k)
         if alvo_m and alvo_m[2] == "punho": d.ellipse((x2 - 22, y2 - 22, x2 + 22, y2 + 22), fill=k)
@@ -532,10 +533,10 @@ def desenhar_boneco(a, t, alvo=1.0):
     for s in (-1, 1):
         ex = hx + s * r * .36 + ol
         if piscando or olho == "fechado": d.arc((ex - 18, ey - 10, ex + 18, ey + 14), 200, 340, fill=k, width=7)
-        elif olho == "grande": d.ellipse((ex - 26, ey - 26, ex + 26, ey + 26), fill=(255, 255, 255, 255), outline=k, width=6); d.ellipse((ex - 9, ey - 9, ex + 9, ey + 9), fill=k)
+        elif olho == "grande": d.ellipse((ex - 26 * OLHO, ey - 26 * OLHO, ex + 26 * OLHO, ey + 26 * OLHO), fill=(255, 255, 255, 255), outline=k, width=6); d.ellipse((ex - 9 * OLHO, ey - 9 * OLHO, ex + 9 * OLHO, ey + 9 * OLHO), fill=k)
         elif olho == "arco": d.arc((ex - 18, ey - 6, ex + 18, ey + 20), 200, 340, fill=k, width=8)
         elif olho == "meio": d.ellipse((ex - 11, ey - 4, ex + 11, ey + 12), fill=k); d.line([(ex - 20, ey - 4), (ex + 20, ey - 4)], fill=k, width=7)
-        else: d.ellipse((ex - 11, ey - 11, ex + 11, ey + 11), fill=k)
+        else: d.ellipse((ex - 11 * OLHO, ey - 11 * OLHO, ex + 11 * OLHO, ey + 11 * OLHO), fill=k)
     _sobrancelhas(d, hx, ey, r, ol, bl, br, k)
     my = hy + r * .42; falando = a.get("fala") and (math.sin(t * 22) > -.2) and a.get("_visema") is None
     hx0, hx = hx, hx + mx  # V3: boca acompanha a cabeca virada (mx = 0 sem olhar_em)
@@ -1405,8 +1406,8 @@ def ativar_v4(cfg):
             cfg.setdefault("trilha", {"bpm": 100, "clima": "misterio"})
             if cfg.get("virada") is not None: cfg["trilha"].setdefault("virada", cfg["virada"])
     V6 = cfg.get("padrao") == "v6"
-    global ALT_CORPO, PERNA, TRACO, LARG_CORPO, SOMBRA_A, SOMBRA_CONTATO, LEG_CAIXA_ALTA, LEG_SEM_PONTUACAO, LUZ_FOGO, V6_LIMPO
-    V6_LIMPO = V6; ALT_CORPO, PERNA = (285, 140) if V6 else (330, 170)
+    global LIMB, OLHO, ALT_CORPO, PERNA, TRACO, LARG_CORPO, SOMBRA_A, SOMBRA_CONTATO, LEG_CAIXA_ALTA, LEG_SEM_PONTUACAO, LUZ_FOGO, V6_LIMPO
+    V6_LIMPO = V6; ALT_CORPO, PERNA = (285, 140) if V6 else (330, 170); LIMB, OLHO = (1.4, 1.4) if V6 else (1.0, 1.0)
     TRACO, LARG_CORPO, SOMBRA_A, SOMBRA_CONTATO, LEG_CAIXA_ALTA, LEG_SEM_PONTUACAO, LUZ_FOGO = (1.5, 245, 120, True, True, True, True) if V6 else (1.0, 210, 90, False, False, False, False)
     if V6:  # V6 (18/12/2026): segue a ficha de 44 Shorts virais (docs/segredo-viral-rick-gustales.md); superconjunto do v5, tudo por chave, projetos antigos nao mudam
         vc = cfg.setdefault("v4_cfg", {}); vc.setdefault("sem_corte_seco", False); vc.setdefault("tremido", 0.6); vc.setdefault("camera_intensa", True); vc.setdefault("integra", False); cfg.setdefault("vinheta", 85)  # corte seco predominante; sem tremido de mao (shake em 5 de 44); camera intensa e variada

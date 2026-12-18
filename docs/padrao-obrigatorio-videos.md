@@ -350,6 +350,7 @@ Amostra de 8 s do motor comparada pelo Gemini com 3 Shorts de 36 mi, 34 mi e 9,8
 - **Snap de zoom em todo corte** (`entrada: snap`, ~28% decaindo em 0,3 s), tremido de mão leve (0,6) em vez de 0.
 - **Legenda**: caixa alta, grande, contorno grosso, 2 palavras por bloco, sem pontuação final, palavra falada em amarelo. (A ficha tem caixa alta em 11 de 44, mas nos 3 vídeos comparados é caixa alta.)
 - **Personagem flat** (sem luz 3D integrada, traço ×1,5, corpo mais cheio e mais curto, sombra de contato escura nos pés).
+- **Boneco cápsula (rodada 3)**: membros ×1,4, olhos ×1,4, corpo 245 de largura × 285 de altura, perna 140 (globais `LIMB`, `OLHO`, `ALT_CORPO`, `PERNA`, `LARG_CORPO`, ligados no `v6`). Mesmo desenhador do palito, então chapéus, expressões, gestos e boca continuam funcionando; sem v6 o boneco é idêntico ao anterior.
 - **Cena mais clara**: bloom 40%, sem raios de luz, brilho +16%, vinheta 85.
 - **Fogo**: camada própria com brilho suave nas bordas, luz laranja oscilante sobre cenário e personagens (`LUZ_FOGO`), fumaça sem fatias.
 Sem efeito em projetos sem `padrao: "v6"` (teste de regressão por quadro).
