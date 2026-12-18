@@ -73,7 +73,7 @@ Legenda do post (fora do vídeo): 1 frase de curiosidade + pergunta curta para c
 
 **Último plano:** o clímax (1–3 s) e corte seco na última palavra.
 
-**Som:** voz normalizada (-15 LUFS); música ambiente opcional bem baixa (≤10%); SFX: whoosh nos whips, impacto/rumble no clímax, pop nas linhas de impacto, impacto no flash (o motor gera sozinho).
+**Som:** voz normalizada (-15 LUFS); música ambiente opcional bem baixa (≤10%) — *padrão antigo; o padrão NOVO para vídeos novos é a seção "Padrão de áudio e vida (vertical e horizontal)" abaixo*; SFX: whoosh nos whips, impacto/rumble no clímax, pop nas linhas de impacto, impacto no flash (o motor gera sozinho).
 
 **Formato técnico:** 1080×1920, 30 fps, **60–70 s** (definido pelo usuário em 28/11/2026).
 
@@ -83,6 +83,7 @@ Legenda do post (fora do vídeo): 1 frase de curiosidade + pergunta curta para c
 2. Pesquisa: tabela fato | fonte.
 3. Roteiro na estrutura da seção 3 (190–210 palavras, 60–70 s).
 4. Voz ElevenLabs (Matheus, eleven_v4) + transcrição → `voz_palavras.json` → **V4: `python3 motor/apertar_pausas.py voz.mp3 voz_palavras.json`** (corta pausas > 0,16 s, guarda o original) → build → `palavras.json`.
+   - **Alternativa local – Voice Studio** (MCP `voicestudio`, OmniVoice, definido pelo usuário em 06/12/2026): perfil clonado "Wesley Bessa (ref ElevenLabs)" `profile_id 9fcea9bf` (clonado dos 15 s iniciais de `exemplos/2026-12-06-longo-1-real-por-segundo/voz_bloco1.mp3`), `language "pt"`, **`speed 1.0` (velocidade normal — padrão definido pelo usuário em 06/12/2026; não acelerar)**, `steps 8`. Texto longo dá erro (HTTP 500 a partir de ~600 caracteres): gerar em partes de até 250 caracteres, cortadas em fim de frase, e juntar as partes do bloco com `ffmpeg -f concat`. Saída WAV 24 kHz → `ffmpeg -ar 44100 -ac 1 -b:a 192k` para MP3. O id ElevenLabs (`WFSxKvz27RguNRD3Phoq`) não existe no Voice Studio, que cai em outra voz sem avisar. Não devolve tempos de palavra (transcrever à parte). `*.mp3` está no `.gitignore` (usar `git add -f`).
 5. Decupagem: tabela plano | tempo (início pelo `start` da palavra) | frase | enquadramento | câmera | transição | atores/expressão. Plano novo a cada 1–3 s.
 6. `projeto.json` (com `"v4": true` e `"arco"`) + `extras.py` (cenário/props específicos da história) → **V4: `python3 motor/auditoria_v4.py projeto.json` até sair OK (gancho ≥ 90, demais ≥ 80)** → `python3 motor_cinematico.py projeto.json saida.mp4`. Com fundos 3D: `"extras": "extras_placas_3d.py"` e o `extras.py` da história como `EXTRAS_BASE` (seção 10).
 7. Revisão em loop (máx. 3): folha com 3 quadros por plano antes do render (enquadramento) e folha com 1 quadro por plano/segundo depois; conferir: nenhum plano > 3,5 s, nenhum plano sem movimento, closes nítidos, legenda legível sem cobrir o rosto principal, 1º quadro com ação + legenda, fim seco no clímax, duração 60–70 s, e o checklist V2 (seção 9).
@@ -278,3 +279,45 @@ Três fases de `dur_transicao` (padrão 0,26 s) cada, com os MESMOS parâmetros 
 Câmera de mão do V4 (4/z px e 0,3° de rotação) ativa durante a ponte e zerada nos extremos: o 1º quadro é IDÊNTICO à cena A e o último à cena B. As cenas A e B seguem vivas (como na `viagem`).
 Som automático: whoosh na saída, whoosh no pan e pop ao entrar no telão. Funciona nos dois motores (`motor_cinematico.py` e `motor_16x9.py`); as telas acompanham a proporção do quadro (vertical nos Shorts).
 Não altera a câmera de cada plano (de/para, push-in, câmera viva, snap, tremor): continuam como na seção 4.
+
+---
+
+## Padrão de áudio e vida (vertical **e** horizontal)
+
+Incorporado em dez/2026 a partir da comparação com a skill `cartoon-audio-short`. Vale para **9:16 e 16:9** (nada depende do formato). Tudo é **opt-in** por chave do projeto: projetos antigos continuam com os mesmos quadros e o mesmo áudio (validado por `motor/teste_regressao.py`). **Vídeos novos devem ligar tudo.**
+
+**Atalho: `"padrao": "v5"` no projeto liga tudo de uma vez** (`v4`, `mix_relativo`, `antecipa_reacao_quadros: 2`, `v4_cfg.vida`, `v4_cfg.dof` e trilha gerada `misterio` 100 BPM). Para a música parar na virada, informe `"virada": SEG` (segundo da frase da virada). Qualquer chave escrita à mão no projeto vence o atalho. Câmera (`efeito`, `foco`, `travelling`, `chutes`) e `enfase` continuam por plano. Projetos sem `"padrao"` ficam exatamente como antes.
+
+| Chave do projeto | O que faz |
+|---|---|
+| `"mix_relativo": true` | Mixa por nível **relativo à voz**: trilha = 50% do RMS (com gate) da voz (−6 dB); SFX ≤ 50% e pico ≤ 0,7× o pico da voz; sem ducking nem compressão; depois só ganho linear até −14 LUFS + limitador de pico −1 dBFS. Imprime os níveis medidos (`mix_relativo: {...}`): conferir música ≈ −6 dB. (`motor/mix_relativo.py`) |
+| `"trilha": {"bpm":100,"clima":"misterio","virada":SEG,"seed":7}` | Trilha **gerada por código** (`motor/trilha.py`, só numpy). Climas: misterio, tenso, leve, epico. Na `virada` a música **para**, entra um golpe grave (sting) e um drone baixo até o fim. Qualquer duração. `"musica": "arquivo"` continua valendo e tem prioridade. |
+| `eventos` com `sting` | SFX de golpe grave extra (usar na frase da virada, junto do push-in). |
+| `"antecipa_reacao_quadros": 2` | Reações (`expr_em`/`pose_em`) caem 0–3 quadros **antes** da palavra. |
+| `v4_cfg.vida: true` (ou `vida` no ator) | Personagem **nunca congela**: balanço sutil contínuo + cabecada nas palavras listadas em `enfase: [t,...]` (segundos locais do plano). |
+| `v4_cfg.dof` (ou `dof` no plano) | Desfoque de fundo em planos fechados (zoom ≥ `z_min`, padrão 1,25; `raio` padrão 4). Atores ficam nítidos. Ex.: `"dof": {"z_min":1.3,"raio":5}`. |
+
+**Câmera (dentro de `camera` do plano; opt-in, mesmas coordenadas do motor em 9:16 e 16:9):**
+
+| Chave | Efeito |
+|---|---|
+| `"efeito": "drone"` | Arco lateral + sobe + abre com leve giro (revelação). Usa `de`/`para` como início e fim. |
+| `"efeito": "empurrao"` | Push-in que chega girando ~4° (frase da virada, junto do `sting`). |
+| `"efeito": "recuo"` | Afastamento: começa fechado e abre revelando o cenário. |
+| `"efeito": "grua"` | Varredura vertical mantendo o zoom. |
+| `"caminho": [[cx,cy,zoom,rot], ...]` | Caminho curvo próprio (Catmull-Rom), pontos igualmente espaçados no plano. |
+| `"chutes": [{"em":s,"forca":.12,"dur":.3}]` | Tranco de zoom em impacto. |
+| `"travelling": {"dx":90,"forca":1,"mapa":"prof.png"}` | Câmera "atravessando" o cenário: paralaxe 2,5D, o primeiro plano desliza mais que o fundo. Sem `mapa`, usa gradiente (embaixo = perto). `mapa` = PNG em tons de cinza (claro = perto), ex. passe de profundidade do Blender. Não é 3D real: o cenário continua sendo a imagem pré-renderizada. |
+| `"foco": [{"em":0,"ator":0},{"em":1.2,"ator":1,"dur":.4},{"em":2.5,"ator":"fundo"}]` (no **plano**, não na câmera) | Rack focus: só o ator em foco fica nítido, os outros e o fundo desfocam; `"ator":"fundo"` deixa o cenário nítido. `foco_raio` (padrão 5) no plano. |
+| `tremor` / `vfx tremor` | Tremida já existente (impactos). |
+
+Sem essas chaves, a câmera segue `de`→`para` como antes. Regra: plano sem movimento por 4+ quadros não existe; ritmo = recuo/grua/drone nos planos de revelação, push-in na virada, chute nos impactos.
+
+**Regras de roteiro/cena (valem para os dois formatos):**
+- Fato real: **checar na web antes** de oferecer; lenda vira "diz a lenda". Nenhuma pessoa real viva como alvo de piada.
+- Texto dentro da cena em PT-BR com acentuação correta e **nunca espelhado**.
+- A luz marca o momento (dia = normal, dourada = declínio/drama, azul-noite = explicação). **Salto de tempo/lugar = flash branco** (transição `flash`).
+- Frase da **virada**: música para + sting + push-in (com leve rotação). O desfecho físico cai na palavra final.
+- Nada parado por 4+ quadros: câmera viva, ator com `vida`, movimento secundário.
+- **Antes de renderizar vídeo longo:** rodar `python3 motor/lint_projeto.py projeto.json` (erros: parede vazia com personagem, texto espelhado; avisos: plano longo/curto, nada se mexendo, mix/trilha/vida desligados) **e** gerar a folha de contato (`motor/folha_planos.py`) para olhar quadro estreito, ângulo vazio, personagem escondido e contraste. Só então renderizar.
+

@@ -774,9 +774,13 @@ SFX = {"whoosh": "anoisesrc=d=0.35:c=pink:a=0.6,bandpass=f=1200:w=900,afade=t=in
        "fogo": "anoisesrc=d=2.5:c=pink:a=0.8,bandpass=f=700:w=600,tremolo=f=13:d=0.7,afade=t=in:d=0.3,afade=t=out:st=1.6:d=0.9,volume=1.6",  # V3
        "onda": "anoisesrc=d=2.8:c=pink:a=1,lowpass=f=650,afade=t=in:d=1.1,afade=t=out:st=1.8:d=1,volume=2.2",
        "desabamento": "anoisesrc=d=2.4:c=brown:a=1,lowpass=f=260,tremolo=f=7:d=0.6,afade=t=out:st=0.6:d=1.8,volume=2.6",
+       "sting": "sine=f=60:d=1.4,afade=t=out:st=0.05:d=1.3,volume=2.5",  # virada (golpe grave)
        "ding": "sine=f=1320:d=0.28,afade=t=out:st=0.02:d=0.26,volume=0.8"}  # overlays (celular)
 
 def mixar(cfg, video, audio, eventos, saida):
+    if cfg.get("mix_relativo"):  # opt-in: musica/SFX em nivel relativo a voz (docs/padrao-obrigatorio-videos.md)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import mix_relativo, trilha
+        return mix_relativo.mixar_relativo(cfg, video, audio, eventos, saida, SFX, duracao, trilha)
     ins = ["-i", video, "-i", audio]; fil = [f"[1:a]loudnorm=I={cfg.get('lufs', -15)}:TP=-1.5:LRA=11,apad[v0]"]; mix = ["[v0]"]; n = 2
     if cfg.get("musica") and os.path.exists(cfg["musica"]):
         ins += ["-stream_loop", "-1", "-i", cfg["musica"]]; fil.append(f"[{n}:a]volume={cfg.get('volume_musica', 0.10)}[mu]"); mix.append("[mu]"); n += 1
@@ -807,6 +811,7 @@ def mixar(cfg, video, audio, eventos, saida):
 
 # ---------------- V4: cor e luz, atuacao, integracao do boneco, transicoes ----------------
 V4, V4CFG = False, {}
+ANTECIPA = 0  # reacoes (expr_em/pose_em) adiantadas N quadros; ligado por cfg['antecipa_reacao_quadros']
 LOOKS = {  # tom das sombras/luzes, saturacao, contraste, bloom, raios de luz (cor, alfa), brilho do boneco, cor da luz de recorte
     "dia":        dict(sombra=(25, 55, 115), luz=(255, 238, 205), sat=1.30, con=1.10, bloom=.22, raios=None, bon=1.00, rim=(255, 246, 225)),
     "entardecer": dict(sombra=(70, 35, 110), luz=(255, 165, 85), sat=1.34, con=1.10, bloom=.38, raios=((255, 190, 120), 80), bon=.96, rim=(255, 185, 115)),
@@ -857,6 +862,11 @@ def _v4_ator(img, ax, ay, o, oo, lt, t, sh, fr, sx, sy, es):
     lk = LOOKS.get(sh.get("_look"), LOOKS["dia"]); ang, kz, dy = 0.0, 1.0, 0.0; sd = o.get("seed", 0)
     if o.get("atua", V4CFG.get("atuacao", True)):
         ang += math.sin(t * 1.3 + sd) * 1.3
+        if o.get("vida", V4CFG.get("vida")):  # opt-in: nunca congela (balanco sutil + cabecada nas palavras enfatizadas)
+            ang += math.sin(t * .85 + sd * 1.7) * .9; dy -= (math.sin(t * 1.9 + sd) * .5 + .5) * 4 * es
+            for te in o.get("enfase", []):
+                q = (lt - te) / .22
+                if 0 <= q < 1: dy += math.sin(q * math.pi) * 10 * es; ang += math.sin(q * math.pi) * 1.6
         if oo.get("fala"): dy -= abs(math.sin(t * 9 + sd)) * 9 * es; ang += math.sin(t * 4.6 + sd) * 2.2
         trocas = [tt for ch in ("expr_em", "pose_em") for tt, _ in o.get(ch, []) if 0 < tt <= lt]
         if trocas:
@@ -966,12 +976,45 @@ def trans_tela(a, b, lt, d, dire=1, idx=0):
     return whip(out, (lt - d) / d, dire)
 
 # ---------------- camera + render ----------------
+def _catmull(pts, k):
+    """pts = [[cx,cy,zoom,rot], ...] igualmente espacados em k (0..1); spline Catmull-Rom (movimento curvo, tipo drone/grua)."""
+    n = len(pts)
+    if n == 1: return tuple(pts[0])
+    f = min(max(k, 0), 1) * (n - 1); i = min(int(f), n - 2); u = f - i
+    P = lambda j: [float(v) for v in list(pts[min(max(j, 0), n - 1)]) + [0] * (4 - len(pts[min(max(j, 0), n - 1)]))]
+    p0, p1, p2, p3 = P(i - 1), P(i), P(i + 1), P(i + 2)
+    return tuple(.5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (-a + 3 * b - 3 * c + d) * u ** 3) for a, b, c, d in zip(p0, p1, p2, p3))
+
+def _ef_drone(de, para):  # arco lateral + sobe + abre (afasta) com leve giro: "drone" revelando o cenario
+    (x0, y0, z0, r0), (x1, y1, z1, r1) = de, para; dx = 90
+    return [[x0, y0, z0, r0], [x0 + dx, (y0 + y1) / 2 - 60, (z0 + z1) / 2 * .97, r0 + 1.5], [x1 + dx * .4, y1 - 20, z1, r1 + 2.0], [x1, y1, z1, r1]]
+
+def _ef_empurrao(de, para):  # push-in com giro (virada): chega girando ate 4 graus
+    (x0, y0, z0, r0), (x1, y1, z1, r1) = de, para
+    return [[x0, y0, z0, r0], [(x0 + x1) / 2, (y0 + y1) / 2, z0 + (z1 - z0) * .35, r0 + 1], [x1, y1, z1 * 1.04, r1 + 4]]
+
+def _ef_recuo(de, para):  # afastamento: comeca fechado, abre e revela (zoom out suave com leve queda)
+    (x0, y0, z0, r0), (x1, y1, z1, r1) = de, para
+    return [[x0, y0, max(z0, z1), r0], [(x0 + x1) / 2, (y0 + y1) / 2 + 15, (max(z0, z1) + min(z0, z1)) / 2, r0 - .6], [x1, y1, min(z0, z1), r1]]
+
+def _ef_grua(de, para):  # grua: varre na vertical mantendo o zoom, com sobe-e-desce curto
+    (x0, y0, z0, r0), (x1, y1, z1, r1) = de, para
+    return [[x0, y0, z0, r0], [x0, y0 + (y1 - y0) * .5 - 40, z0 * 1.02, r0], [x1, y1, z1, r1]]
+
+_EFEITOS_CAM = {"drone": _ef_drone, "empurrao": _ef_empurrao, "recuo": _ef_recuo, "grua": _ef_grua}
+
 def camera(sh, lt):
     c = sh.get("camera", {}); dur = max(.1, sh["fim"] - sh["inicio"])
     de = c.get("de", [540, 960, 1.0, 0]); para = c.get("para", [de[0], de[1], de[2] * 1.08, de[3] if len(de) > 3 else 0])
     de = list(de) + [0] * (4 - len(de)); para = list(para) + [0] * (4 - len(para))
     k = ease(lt / dur, c.get("ease", "inout"))
     cx, cy, z, rot = (lerp(a, b, k) for a, b in zip(de, para))
+    pts = c.get("caminho") or _EFEITOS_CAM.get(c.get("efeito"), lambda d, p: None)(de, para)  # opt-in: caminho curvo / efeitos de camera
+    if pts:
+        cx, cy, z, rot = _catmull(pts, ease(lt / dur, c.get("ease", "inout")) if not c.get("caminho") else clamp(lt / dur))
+    for ch in c.get("chutes", []):  # opt-in: "tranco" de zoom em impacto/virada: {"em": seg, "forca": .12, "dur": .3}
+        q = (lt - ch.get("em", 0)) / ch.get("dur", .3)
+        if 0 <= q < 1: z *= 1 + ch.get("forca", .12) * (1 - ease(q, "out"))
     tre = c.get("tremor", 0)
     for v in sh.get("vfx", []):
         if v["tipo"] == "tremor" and v.get("em", 0) <= lt <= v.get("em", 0) + v.get("dur", 1.2): tre = max(tre, v.get("forca", 18))
@@ -991,6 +1034,33 @@ def camera(sh, lt):
         cy = min(max(cy, hy), bh / S - hy) if bh / S >= 2 * hy else bh / S / 2
     return cx, cy, max(.6, z), rot
 
+def _foco_em(sh, lt):
+    """Rack focus: sh["foco"]=[{"em":s,"ator":i|"fundo","dur":.4}, ...] -> posicao de foco (indice fracionario do ator; -1 = fundo). None = desligado."""
+    fl = sh.get("foco")
+    if not fl: return None
+    pos = lambda f: -1.0 if f.get("ator") == "fundo" else float(f.get("ator", 0))
+    f_atual = pos(fl[0])
+    for f in sorted(fl[1:], key=lambda x: x.get("em", 0)):
+        q = (lt - f.get("em", 0)) / max(.05, f.get("dur", .4))
+        if q <= 0: break
+        f_atual = lerp(f_atual, pos(f), ease(min(1, q), "inout")) if q < 1 else pos(f)
+    return f_atual
+
+def _paralaxe(fr, sh, lt, dur, c):
+    """Travelling 2.5D: o primeiro plano desliza mais que o fundo (camera 'atravessando' o cenario).
+    camera.travelling={"dx":90,"forca":1.0,"mapa":"arquivo_prof.png"}; sem mapa usa gradiente (embaixo=perto, topo=longe)."""
+    import numpy as np
+    tv = c["travelling"]; k = ease(lt / dur, c.get("ease", "inout")) - .5; amp = tv.get("dx", 90) * k * tv.get("forca", 1.0) * (W / 1080)
+    key = (tv.get("mapa"), W, H)
+    if key not in _PROF:
+        if tv.get("mapa") and os.path.exists(tv["mapa"]): m = np.asarray(Image.open(tv["mapa"]).convert("L").resize((W, H)), dtype=np.float32) / 255
+        else: m = np.repeat((np.linspace(0, 1, H, dtype=np.float32) ** 1.6)[:, None], W, axis=1)
+        _PROF[key] = m
+    m = _PROF[key]; a = np.asarray(fr.convert("RGB")); xs = np.arange(W)[None, :] - (m * amp).astype(np.int32)
+    out = np.take_along_axis(a, np.clip(xs, 0, W - 1)[:, :, None].repeat(3, axis=2), axis=1)
+    return Image.fromarray(out).convert("RGBA")
+_PROF = {}
+
 def montar_quadro(sh, lt, t):
     CABECAS.clear()
     cx, cy, z, rot = camera(sh, lt)
@@ -998,6 +1068,15 @@ def montar_quadro(sh, lt, t):
     bg = sh["_bg"]
     fr = bg.crop((int(x0), int(y0), int(x0 + vw), int(y0 + vh))).resize((W, H), Image.BILINEAR)
     fator = W / vw
+    if sh.get("camera", {}).get("travelling"): fr = _paralaxe(fr, sh, lt, max(.1, sh["fim"] - sh["inicio"]), sh["camera"])  # opt-in
+    foco = _foco_em(sh, lt); raio_foco = sh.get("foco_raio", 5)
+    if foco is not None:  # fundo desfocado quando o foco esta num ator; nitido quando o foco e o fundo
+        _fb = max(0.0, min(1.0, foco + 1))
+        if _fb > .05: fr = fr.filter(ImageFilter.GaussianBlur(raio_foco * _fb))
+    dof = sh.get("dof", V4CFG.get("dof"))  # opt-in: desfoque de fundo em planos fechados (so o cenario; atores ficam nitidos)
+    if dof:
+        dz = dof if isinstance(dof, dict) else {}
+        if z >= dz.get("z_min", 1.25): fr = fr.filter(ImageFilter.GaussianBlur(dz.get("raio", 4) * min(1.0, (z - dz.get("z_min", 1.25)) / .25 + .4)))
     def w2s(x, y): return ((x - x0) * fator, (y - y0) * fator)
     def p2s(x, y): return w2s(x * S, y * S)  # coordenadas do projeto (1080x1920)
     if sh.get("_dyn"): sh["_dyn"](fr, t, w2s, fator, lt)
@@ -1024,12 +1103,15 @@ def montar_quadro(sh, lt, t):
             if V4: oo["_v4"] = True
             for chave in ("expr", "pose"):  # V2: [[t, valor], ...] troca expressao/pose no meio do plano (reacao na palavra)
                 for t_, v_ in sorted(o.get(chave + "_em", [])):
-                    if lt >= t_: oo[chave] = v_
+                    if lt >= t_ - ANTECIPA / FPS: oo[chave] = v_  # ANTECIPA=0 (padrao): comportamento antigo
             if o.get("olhar_em"):  # V3: virar a cabeca animado
                 oo["_vira"] = _anim(o["olhar_em"], lt, _conv_olhar(o.get("vira", o.get("olhar", 0)) or 0), _conv_olhar)
             if o.get("gira_em"): oo["gira"] = _anim(o["gira_em"], lt, o.get("gira", 0))
             if oo.get("fala") and PALAVRAS and BOCA_SYNC and o.get("boca_sync", True): oo["_visema"] = visema(t)  # V3
             img, (ax, ay) = desenhar_boneco(oo, t, e)
+            if foco is not None:  # rack focus: ator fora de foco fica desfocado (so quem esta no foco fica nitido)
+                _i = next((j for j, a_ in enumerate(sh["atores"]) if a_ is o), 0); _d = 1.0 if foco < 0 else min(1.0, abs(_i - foco))
+                if _d > .05: img = img.filter(ImageFilter.GaussianBlur(raio_foco * _d * .6))
             sx, sy = p2s(x, y); es = e * o.get("escala", 1)
             if V4: img, ax, ay = _v4_ator(img, ax, ay, o, oo, lt, t, sh, fr, sx, sy, es)
             if o.get("sombra", True): sombra_chao(fr, sx, sy, int(150 * es), int(30 * es), 90)
@@ -1169,8 +1251,14 @@ def y_legenda_livre(y, h, w=500):
 
 def ativar_v4(cfg):
     """V4: liga pelo projeto.json ("v4": true, opcoes em "v4_cfg"); define transicoes automaticas e loudness -14."""
-    global V4, V4CFG
-    V4 = bool(cfg.get("v4")); V4CFG = dict(cfg.get("v4_cfg", {}))
+    global V4, V4CFG, ANTECIPA
+    if cfg.get("padrao") == "v5":  # PADRAO NOVO: liga de uma vez as chaves de audio/vida (docs/padrao-obrigatorio-videos.md); projetos sem "padrao" ficam como antes
+        cfg["v4"] = True; cfg["mix_relativo"] = cfg.get("mix_relativo", True); cfg.setdefault("antecipa_reacao_quadros", 2)
+        vc = cfg.setdefault("v4_cfg", {}); vc.setdefault("vida", True); vc.setdefault("dof", {"z_min": 1.25, "raio": 4})
+        if not cfg.get("musica"):
+            cfg.setdefault("trilha", {"bpm": 100, "clima": "misterio"})
+            if cfg.get("virada") is not None: cfg["trilha"].setdefault("virada", cfg["virada"])
+    V4 = bool(cfg.get("v4")); V4CFG = dict(cfg.get("v4_cfg", {})); ANTECIPA = int(cfg.get("antecipa_reacao_quadros", 0))
     if not V4: return
     cfg.setdefault("lufs", -14)
     if "arco" in cfg: V4CFG.setdefault("arco", cfg["arco"])

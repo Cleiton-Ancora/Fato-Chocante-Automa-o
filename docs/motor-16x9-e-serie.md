@@ -69,3 +69,7 @@ python3 motor/serie.py episodio.json x --so-validar           # só confere elen
 
 `python3 motor/voz_sintetica.py roteiro.txt <pasta>` (espeak-ng: `apt-get install -y espeak-ng`) gera `voz.wav` +
 `palavras.json`. Exemplos: `exemplos/2026-12-04-teste-16x9/` e `exemplos/2026-12-04-teste-serie/` (rodar `build.py`).
+
+## Áudio, vida e checagem: iguais nos dois formatos
+`motor_16x9.py` reutiliza `M.mixar` e `M.montar_quadro`, então `mix_relativo`, `trilha`, `antecipa_reacao_quadros`, `vida`, `enfase` e `dof` funcionam em **16:9 sem nenhum código extra**. `motor/lint_projeto.py` e a folha de contato também. Detalhes e regras: `docs/padrao-obrigatorio-videos.md`, seção "Padrão de áudio e vida".
+

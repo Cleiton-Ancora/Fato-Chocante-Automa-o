@@ -1,0 +1,16 @@
+bloco01.txt | [BLOCO 1] Gancho e promessa | 619 car. | 119 pal.
+bloco02.txt | [BLOCO 2] Capítulo 1 · O primeiro minuto | 347 car. | 64 pal.
+bloco03.txt | Capítulo 2 · A primeira hora | 554 car. | 103 pal.
+bloco04.txt | Capítulo 3 · Dia 1 | 556 car. | 102 pal.
+bloco05.txt | Capítulo 4 · Dia 3 | 637 car. | 117 pal.
+bloco06.txt | Capítulo 5 · Dia 7 | 669 car. | 122 pal.
+bloco07.txt | Capítulo 6 · Dia 15 | 670 car. | 125 pal.
+bloco08.txt | Capítulo 7 · Dia 30 | 850 car. | 161 pal.
+bloco09.txt | Capítulo 8 · O fato real | 686 car. | 126 pal.
+bloco10.txt | [VIRADA] Capítulo 9 · Dia 90 | 617 car. | 117 pal.
+bloco11.txt | Capítulo 10 · Dia 120 | 653 car. | 117 pal.
+bloco12.txt | Capítulo 11 · Dia 180 | 762 car. | 137 pal.
+bloco13.txt | Capítulo 12 · Dia 270 | 616 car. | 116 pal.
+bloco14.txt | Capítulo 13 · Dia 365 | 498 car. | 91 pal.
+bloco15.txt | Desfecho | 443 car. | 84 pal.
+bloco16.txt | Fecho | 294 car. | 56 pal.
