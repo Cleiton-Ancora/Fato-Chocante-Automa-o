@@ -732,21 +732,72 @@ def vfx_desabamento(fr, v, lt, t, p2s, e):
     nev = int(70 * clamp(lt / dur)) if v.get("nevoa", True) else 0
     if nev: fr.alpha_composite(Image.new("RGBA", fr.size, (200, 180, 150, nev)))
 
-VFX_V3 = {"fogo": vfx_fogo, "fumaca": vfx_fumaca, "onda": vfx_onda, "desabamento": vfx_desabamento}
+def vfx_faiscas(fr, v, lt, t, p2s, e):
+    """V6 (faiscas/chispas citadas nas fichas): tracos quentes com gravidade a partir de (x, y). dur .8; "n", "angulo" [graus min, max], "forca"."""
+    dur = v.get("dur", .8)
+    if lt > dur: return
+    d = ImageDraw.Draw(fr, "RGBA"); rnd = random.Random(v.get("seed", 21)); sx, sy = p2s(v.get("x", 540), v.get("y", 1100))
+    a0, a1 = v.get("angulo", (0, 360))
+    for i in range(int(v.get("n", 34))):
+        ang = math.radians(a0 + rnd.random() * (a1 - a0)); vel = (420 + rnd.random() * 720) * v.get("forca", 1) * e; vida = .3 + rnd.random() * .5
+        if lt > vida: continue
+        px = sx + math.cos(ang) * vel * lt; py = sy + math.sin(ang) * vel * lt + 1500 * e * lt * lt
+        qx = sx + math.cos(ang) * vel * (lt - .035); qy = sy + math.sin(ang) * vel * (lt - .035) + 1500 * e * (lt - .035) ** 2
+        a_ = int(255 * (1 - lt / vida)); cc = lerpc((255, 245, 190), (255, 120, 30), clamp(lt / vida))
+        d.line([(qx, qy), (px, py)], fill=cc + (a_,), width=max(2, int(5 * e)))
+
+def vfx_lascas(fr, v, lt, t, p2s, e):
+    """V6 (particulas de madeira/lascas): pecas pequenas girando e caindo. "cor" [r,g,b] (madeira), dur 1.1, "n"."""
+    dur = v.get("dur", 1.1)
+    if lt > dur: return
+    d = ImageDraw.Draw(fr, "RGBA"); rnd = random.Random(v.get("seed", 17)); sx, sy = p2s(v.get("x", 540), v.get("y", 1100)); base = tuple(v.get("cor", (165, 110, 55)))
+    for i in range(int(v.get("n", 22))):
+        ang = math.radians(rnd.random() * 360); vel = (200 + rnd.random() * 520) * e; tam = (9 + rnd.random() * 15) * e; rot = rnd.random() * 6.28 + lt * (4 + rnd.random() * 8)
+        px = sx + math.cos(ang) * vel * lt; py = sy + math.sin(ang) * vel * lt * .8 - 160 * e * lt + 1700 * e * lt * lt
+        a_ = int(255 * min(1, (dur - lt) / .3)); cc = lerpc(base, (95, 62, 30), rnd.random())
+        pts = [(px + math.cos(rot + o) * r_, py + math.sin(rot + o) * r_) for o, r_ in ((0, tam), (2.5, tam * .45), (3.14, tam), (5.6, tam * .45))]
+        d.polygon(pts, fill=cc + (a_,), outline=(40, 25, 10, a_))
+
+def vfx_nuvem_poeira(fr, v, lt, t, p2s, e):
+    """V6: nuvem de poeira que cresce e some (impacto no chao). dur 1.2; "cor" [r,g,b]."""
+    dur = v.get("dur", 1.2)
+    if lt > dur: return
+    d = ImageDraw.Draw(fr, "RGBA"); rnd = random.Random(v.get("seed", 9)); sx, sy = p2s(v.get("x", 540), v.get("y", 1500)); k = lt / dur; cc = tuple(v.get("cor", (205, 190, 165)))
+    for i in range(9):
+        dx = (rnd.random() - .5) * 2 * (80 + 360 * ease(k, "out")) * e * v.get("largura", 1); rr = (50 + rnd.random() * 60 + 120 * k) * e; dy = -rnd.random() * 120 * e * ease(k, "out")
+        d.ellipse((sx + dx - rr, sy + dy - rr * .7, sx + dx + rr, sy + dy + rr * .7), fill=cc + (int(170 * (1 - k) ** 1.4),))
+
+VFX_V3 = {"fogo": vfx_fogo, "fumaca": vfx_fumaca, "onda": vfx_onda, "desabamento": vfx_desabamento,
+          "faiscas": vfx_faiscas, "lascas": vfx_lascas, "nuvem_poeira": vfx_nuvem_poeira}  # V6
 
 # ---------------- legenda (1-2 palavras, branca, contorno fino + sombra) ----------------
-def blocos_legenda(pal):
+def blocos_legenda(pal, max_pal=2, max_car=11):
     out, cur = [], []
     for p in pal:
         cur.append(p); txt = " ".join(x["w"] for x in cur)
-        if len(cur) >= 2 or len(txt) >= 11 or re.search(r"[.,!?:;…]$", p["w"]):
+        if len(cur) >= max_pal or len(txt) >= max_car or re.search(r"[.,!?:;…]$", p["w"]):
             out.append(cur); cur = []
     if cur: out.append(cur)
     res = []
     for i, b in enumerate(out):
         fim = out[i + 1][0]["start"] if i + 1 < len(out) else b[-1]["end"] + .3
-        res.append({"t": " ".join(x["w"] for x in b), "ini": b[0]["start"], "fim": min(fim, b[-1]["end"] + .45)})
+        res.append({"t": " ".join(x["w"] for x in b), "ini": b[0]["start"], "fim": min(fim, b[-1]["end"] + .45), "ws": b})
     return res
+
+AMARELO_LEG = (255, 214, 40)
+def render_legenda_ativa(palavras, k):
+    """V6 (ficha de 44 Shorts: 37 de 44 destacam a palavra falada em cor): bloco com a palavra k em amarelo, as demais brancas."""
+    f = fonte(TAM_LEGENDA); txt = " ".join(palavras); w = int(f.getlength(txt)) + 60; h = f.size + 60
+    xs, x = [], 30.0
+    for i, p in enumerate(palavras):
+        xs.append(x); x += f.getlength(p + (" " if i + 1 < len(palavras) else ""))
+    def desenha(d, dx, dy, cores, sw, sf):
+        for i, p in enumerate(palavras): d.text((xs[i] + dx, h / 2 + dy), p, font=f, fill=cores(i), anchor="lm", stroke_width=sw, stroke_fill=sf)
+    im = Image.new("RGBA", (w, h)); desenha(ImageDraw.Draw(im), 3, 4, lambda i: (0, 0, 0, 120), 5, (0, 0, 0, 120))
+    im = im.filter(ImageFilter.GaussianBlur(2.5))
+    desenha(ImageDraw.Draw(im), 0, 0, lambda i: AMARELO_LEG if i == k else (255, 255, 255), 5, (15, 15, 18))
+    if w > W - 80: im = im.resize((W - 80, int(h * (W - 80) / w)), Image.LANCZOS)
+    return im
 
 def render_legenda(txt):
     f = fonte(TAM_LEGENDA); w = int(f.getlength(txt)) + 60; h = f.size + 60
@@ -1183,6 +1234,17 @@ def resolver_camera(sh):
     sh["camera"] = c
     if V4: preparar_v4(sh)
 
+def camera_intensa(de, pa, i):
+    """V6: camera intensa e variada (fichas: zoom in em 41 de 44 videos, pan/travelling em 30+, zoom out/aereo, mudanca a cada ~2,5 s).
+    Troca o movimento fraco por um destes, em rodizio por plano: push-in forte, travelling lateral, push-in com giro, recuo, grua, arranque."""
+    z, s_ = de[2], (1 if i % 2 == 0 else -1); k = i % 6
+    if k == 0: return de, [pa[0], pa[1], z * 1.38, pa[3]]
+    if k == 1: return de, [pa[0] + s_ * 190 / z, pa[1], z * 1.12, pa[3] + s_ * 1.2]
+    if k == 2: return de, [pa[0], pa[1], z * 1.30, pa[3] + s_ * 3.5]
+    if k == 3: return [de[0], de[1], z * 1.32, de[3] + s_ * 2.0], [pa[0], pa[1], z, pa[3]]       # recuo (abre)
+    if k == 4: return de, [pa[0], pa[1] + s_ * 230 / z, z * 1.10, pa[3]]                          # grua
+    return de, [pa[0] + s_ * 70 / z, pa[1], z * 1.48, pa[3] - s_ * 2.0]                           # arranque rapido (ease out2)
+
 def preparar_v4(sh):
     """V4: look pelo arco de luz, hora do fundo, camera viva (dolly + deriva) e desfoque de fundo pelo zoom."""
     if sh.get("_v4ok"): return
@@ -1198,7 +1260,8 @@ def preparar_v4(sh):
         de = list(c["de"]) + [0] * (4 - len(c["de"])); pa = list(c["para"]) + [0] * (4 - len(c["para"]))
         s_ = 1 if sh.get("_idx", 0) % 2 == 0 else -1
         if abs(pa[2] / de[2] - 1) < .14 and math.hypot(pa[0] - de[0], pa[1] - de[1]) < 60 / de[2]:
-            pa = [pa[0] + s_ * 55 / de[2], pa[1], de[2] * 1.18, pa[3] + s_ * 1.8]   # movimento fraco -> dolly + deriva lateral
+            if V4CFG.get("camera_intensa"): de, pa = camera_intensa(de, pa, sh.get("_idx", 0))   # V6
+            else: pa = [pa[0] + s_ * 55 / de[2], pa[1], de[2] * 1.18, pa[3] + s_ * 1.8]   # movimento fraco -> dolly + deriva lateral
         c["de"], c["para"] = de, pa; c.setdefault("ease", "out2")
         if "desfoque_fundo" not in sh and sh.get("atores"):
             z0 = de[2]; sh["desfoque_fundo"] = 7 if z0 >= 2.6 else (3 if z0 >= 1.6 else 0)
@@ -1252,12 +1315,16 @@ def y_legenda_livre(y, h, w=500):
 def ativar_v4(cfg):
     """V4: liga pelo projeto.json ("v4": true, opcoes em "v4_cfg"); define transicoes automaticas e loudness -14."""
     global V4, V4CFG, ANTECIPA
-    if cfg.get("padrao") == "v5":  # PADRAO NOVO: liga de uma vez as chaves de audio/vida (docs/padrao-obrigatorio-videos.md); projetos sem "padrao" ficam como antes
+    if cfg.get("padrao") in ("v5", "v6"):  # PADRAO NOVO: liga de uma vez as chaves de audio/vida (docs/padrao-obrigatorio-videos.md); projetos sem "padrao" ficam como antes
         cfg["v4"] = True; cfg["mix_relativo"] = cfg.get("mix_relativo", True); cfg.setdefault("antecipa_reacao_quadros", 2)
         vc = cfg.setdefault("v4_cfg", {}); vc.setdefault("vida", True); vc.setdefault("dof", {"z_min": 1.25, "raio": 4})
         if not cfg.get("musica"):
             cfg.setdefault("trilha", {"bpm": 100, "clima": "misterio"})
             if cfg.get("virada") is not None: cfg["trilha"].setdefault("virada", cfg["virada"])
+    V6 = cfg.get("padrao") == "v6"
+    if V6:  # V6 (18/12/2026): segue a ficha de 44 Shorts virais (docs/segredo-viral-rick-gustales.md); superconjunto do v5, tudo por chave, projetos antigos nao mudam
+        vc = cfg.setdefault("v4_cfg", {}); vc.setdefault("sem_corte_seco", False); vc.setdefault("tremido", 0.0); vc.setdefault("camera_intensa", True)  # corte seco predominante; sem tremido de mao (shake em 5 de 44); camera intensa e variada
+        cfg.setdefault("boca_sync", False); cfg.setdefault("legenda_ativa", True)                              # lip sync: nao em 31 de 44; legenda 2-3 palavras com a falada em cor
     V4 = bool(cfg.get("v4")); V4CFG = dict(cfg.get("v4_cfg", {})); ANTECIPA = int(cfg.get("antecipa_reacao_quadros", 0))
     if not V4: return
     cfg.setdefault("lufs", -14)
@@ -1266,6 +1333,7 @@ def ativar_v4(cfg):
     for i, sh in enumerate(shots):
         sh["_idx"] = i
         tr = sh.get("transicao")
+        if i > 0 and V6 and tr is None and not V4CFG.get("sem_corte_seco", False): sh["transicao"] = "corte"; continue  # V6: corte seco por padrao
         if i > 0 and (tr is None or (tr == "corte" and V4CFG.get("sem_corte_seco", True) and not sh.get("corte_seco"))):
             a_, b_ = shots[i - 1].get("cenario", {}), sh.get("cenario", {})
             mesmo = a_.get("tipo") == b_.get("tipo") and a_.get("nome") == b_.get("nome")
@@ -1282,8 +1350,12 @@ def main(cfg_path, saida):
     dur = cfg["duracao"] if sem_audio else duracao(audio)
     if cfg.get("palavras") and os.path.exists(cfg["palavras"]): pal = json.load(open(cfg["palavras"], encoding="utf-8"))
     else: pal = palavras_estimadas(cfg["roteiro"], dur)
-    leg = blocos_legenda(pal); PALAVRAS = pal; BOCA_SYNC = cfg.get("boca_sync", True)  # V3
-    for b in leg: b["img"] = render_legenda(b["t"])
+    ativa = bool(cfg.get("legenda_ativa"))  # V6
+    leg = blocos_legenda(pal, 3, 18) if ativa else blocos_legenda(pal); PALAVRAS = pal; BOCA_SYNC = cfg.get("boca_sync", True)  # V3
+    for b in leg:
+        if ativa:
+            ws_ = [x["w"] for x in b["ws"]]; b["imgs"] = [render_legenda_ativa(ws_, k) for k in range(len(ws_))]; b["img"] = b["imgs"][0]
+        else: b["img"] = render_legenda(b["t"])
     shots = cfg["shots"]; eventos = []
     cache_bg = {}
     for i, sh in enumerate(shots):
@@ -1347,6 +1419,7 @@ def main(cfg_path, saida):
         b = next((x for x in leg if x["ini"] - .03 <= t < x["fim"]), None)
         if b and not sh.get("sem_legenda"):
             e = 1 + .08 * (1 - ease((t - b["ini"]) / .1, "out")); img = b["img"]
+            if b.get("imgs"): img = b["imgs"][max([k for k, w_ in enumerate(b["ws"]) if w_["start"] <= t + .03] or [0])]
             if e > 1.005: img = img.resize((int(img.width * e), int(img.height * e)), Image.BILINEAR)
             yl = y_legenda_livre(cfg.get("y_legenda", Y_LEGENDA), b["img"].height, b["img"].width)
             if b.get("_y") is not None and abs(b["_y"] - yl) < 200 and b.get("_sh") == idx: yl = b["_y"]

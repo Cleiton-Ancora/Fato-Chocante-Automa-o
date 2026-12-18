@@ -8,7 +8,7 @@ FRACOS = {"quarto": ("direita", "esquerda"), "concessionaria": ("direita", "esqu
           "apto_novo": ("direita", "esquerda"), "sala_mae": ("direita",)}  # paredes vazias: usar 'frente' quando houver personagem
 
 def checar(c, dur_total=None):
-    if c.get("padrao") == "v5":  # expande como o motor faz
+    if c.get("padrao") in ("v5", "v6"):  # expande como o motor faz
         c = dict(c, mix_relativo=c.get("mix_relativo", True), v4=True, v4_cfg=dict({"vida": True}, **c.get("v4_cfg", {})))
         if not c.get("musica"): c["trilha"] = c.get("trilha") or {"virada": c.get("virada")}
     er, av = [], []; sh = c.get("shots", [])
@@ -34,6 +34,12 @@ def checar(c, dur_total=None):
         p1 = sh[0]; d1 = (p1.get("fim") or (sh[1].get("inicio") if len(sh) > 1 else 0)) - p1.get("inicio", 0)
         if n3 < 3: av.append(f"gancho: {n3} plano(s) nos primeiros 3 s (meta V4: 3 planos, cortes a cada 1-2 s no inicio)")
         if d1 > 1.5: av.append(f"gancho: 1o plano de {d1:.1f}s (meta <= 1,2 s com a acao ja acontecendo)")
+    if c.get("padrao") == "v6" and sh:  # ritmo medido na ficha de 44 Shorts: 24 planos em ~60 s, plano medio 2,5 s, estimulo novo a cada ~2,6 s
+        ds = [((s_.get("fim") or (sh[i + 1].get("inicio") if i + 1 < len(sh) else dur_total or 0)) - s_.get("inicio", 0)) for i, s_ in enumerate(sh)]
+        if ds and not (18 <= len(sh) <= 34): av.append(f"ritmo: {len(sh)} planos (ficha: mediana 24, faixa 15-35 em ~60 s)")
+        if ds and not (2.0 <= sum(ds) / len(ds) <= 3.2): av.append(f"ritmo: plano medio {sum(ds) / len(ds):.1f}s (ficha: 2,5 s; faixa 2,0-3,2)")
+        for i, d_ in enumerate(ds):
+            if d_ > 4.5: av.append(f"{sh[i].get('id', '#' + str(i))}: plano de {d_:.1f}s (V6: estimulo novo a cada ~2,6 s; max 4,5 s)")
     m = c.get("musica"); mr = c.get("mix_relativo")
     if not mr: av.append("mix_relativo desligado: musica/SFX NAO seguem 50% da voz (padrao novo: \"mix_relativo\": true)")
     if mr and not (m or c.get("trilha")): av.append("mix_relativo ligado mas sem 'musica' nem 'trilha' (video sem trilha)")

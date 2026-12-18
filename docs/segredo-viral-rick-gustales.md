@@ -32,12 +32,12 @@ Todos fazem o mesmo trabalho de produção: voz masculina rápida, legenda branc
 
 **Perdedores com a mesma produção:** (a) "Como X realmente funciona" / "A ciência por trás de X": "How Painkillers Actually Work" (347 mil), "The Science Behind Slot Machines" (178 mil); (b) abstrato/distópico sem imagem concreta: "Every Memory Has a Price" (661 mil); (c) "Ele + verbo no passado + objeto banal", sem paradoxo nem promessa: "He Guarded a Field Nobody Wanted" (7,5 mil), "He Sold Ice on the Hottest Island on Earth" (10 mil), "His Only Job Was to Flush the Toilet" (18 mil).
 
-## O que foi aplicado no projeto
+## O que foi aplicado no projeto (primeira rodada; a segunda, `padrao: "v6"`, está em `docs/padrao-obrigatorio-videos.md`)
 1. `docs/padrao-obrigatorio-videos.md`: nova seção "Calibração V6" com o teste de premissa/título (abaixo).
 2. `motor/overlays.py`: novo overlay `seta` (entra com pop, avança e recua sobre o alvo, rótulo opcional) e receita de número em destaque (`contador` com `de` = `para`). Não diferenciam os vídeos; entram porque o motor não tinha seta e 10 de 18 dos mais vistos usam.
 3. `motor/lint_projeto.py`: avisos de gancho (menos de 3 planos nos 3 primeiros segundos; 1º plano maior que 1,5 s).
 4. `docs/motor-16x9-e-serie.md`: documenta `seta`.
 
 ## Lacunas reconhecidas (não implementadas)
-- **Física/ragdoll 3D:** os vídeos de maior pico do Rick têm bonecos 3D com física (o Gemini descreve "ragdoll", cel-shading, estética de jogo sandbox). O motor é 2D por código sobre fundos 3D pré-renderizados; não há simulação de física. Seria um motor novo (Blender com física rígida). Decisão do usuário.
-- **Corte seco:** o Gemini cita corte seco predominante em 18 de 18 dos mais vistos. O padrão V4 (medido quadro a quadro em 5 vídeos de referência) diz 0 a 2 cortes secos por vídeo. As duas medidas não batem. Sem baixar os vídeos não dá para decidir. Teste proposto: 2 vídeos com `"corte_seco": true` nos planos de ação (já existe no motor) e comparar a retenção.
+- **Física/ragdoll 3D:** 11 de 35 vídeos do Rick e 5 de 9 do Gus citam física (ragdoll, estética sandbox), mas os mais vistos do Rick são 2D, 3D e misturas em proporção parecida com o resto. Sem sinal de causa; não implementado (seria um motor novo).
+- **Corte seco:** o Gemini cita corte seco predominante em 18 de 18 dos mais vistos; o padrão V4 (medido quadro a quadro em 5 vídeos) dizia 0 a 2. Por decisão do usuário a ficha manda: o `padrao: "v6"` usa corte seco por padrão. Acompanhar a retenção dos primeiros vídeos V6.

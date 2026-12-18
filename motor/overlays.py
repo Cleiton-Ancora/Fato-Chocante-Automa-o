@@ -25,6 +25,11 @@ Cada overlay (tempos em segundos a partir do inicio do plano):
    "pulsa": true (padrao: a seta avanca e recua sobre o alvo)}
   Numero em destaque no gancho (ex.: "82 buracos"): usar "contador" com "de" igual a "para" (fica parado, amarelo, com "rotulo").
 
+  {"tipo": "placa", "texto": "DIA 3" (ou lista de linhas), "x", "y" (centro), "largura" (px), "cor" [r,g,b] (amarelo), "cor_texto" [r,g,b],
+   "poste": true (haste de madeira abaixo), "inclina" (graus)}   -> placa de contagem de dias, aviso, placa de transito (cor/forma por parametro)
+  {"tipo": "cronometro", "de": 60, "para": 0 (segundos), "x", "y", "tam", "conta_dur" (padrao = |de-para|, em s de video), "cor" [r,g,b] (vermelho),
+   "centesimos": false}   -> relogio digital mm:ss (ou ss.cc) contando
+
 SFX automaticos ("som": true, padrao): celular entra -> whoosh; cada notificacao/mensagem/linha de extrato -> ding;
 contador termina -> pop. Desligue com "som": false.
 """
@@ -138,6 +143,47 @@ def seta(fr, ov, lt, dur_plano, M):
         ri = Image.new("RGBA", (int(f.getlength(ov["rotulo"]) + 40), int(f.size * 1.7))); ImageDraw.Draw(ri).text(
             (ri.width / 2, ri.height / 2), ov["rotulo"], font=f, fill=(255, 255, 255), anchor="mm", stroke_width=max(4, f.size // 9), stroke_fill=(15, 15, 20))
         fr.alpha_composite(_alfa(ri, a), (int(min(max(cx - ri.width / 2, 10), W - ri.width - 10)), int(min(max(cy - ri.height / 2, 10), H - ri.height - 10))))
+
+
+# ---------------- placa ----------------
+def placa(fr, ov, lt, dur_plano, M):
+    """placa com texto (dias, avisos, transito); entra com 'pop' e pequena inclinacao."""
+    v_ = _visivel(ov, lt, dur_plano)
+    if not v_: return
+    a, ke = v_; W, H = fr.size; em = ov.get("em", 0)
+    linhas = ov["texto"] if isinstance(ov["texto"], list) else [ov["texto"]]
+    lar = int(ov.get("largura") or (W * .62)); tam = int(lar * (.30 if len(linhas) == 1 else .22)); f = M.fonte(tam, "Black")
+    while max(f.getlength(l) for l in linhas) > lar * .86 and tam > 24: tam -= 4; f = M.fonte(tam, "Black")
+    alt = int(tam * (1.9 + .95 * (len(linhas) - 1))); poste = ov.get("poste", True); ph = int(alt * .9) if poste else 0
+    im = Image.new("RGBA", (lar + 40, alt + ph + 40)); d = ImageDraw.Draw(im); ox = 20
+    if poste:
+        pw = max(14, lar // 14); d.rectangle((ox + lar / 2 - pw / 2, 20 + alt - 6, ox + lar / 2 + pw / 2, 20 + alt + ph), fill=(122, 82, 42, 255), outline=(40, 25, 10, 255), width=5)
+    cor = tuple(ov.get("cor", AMARELO)); ct = tuple(ov.get("cor_texto", (25, 25, 30)))
+    d.rounded_rectangle((ox + 6, 26, ox + lar + 6, 26 + alt), alt // 8, fill=(0, 0, 0, 90))
+    d.rounded_rectangle((ox, 20, ox + lar, 20 + alt), alt // 8, fill=cor + (255,), outline=(15, 15, 20, 255), width=max(6, alt // 16))
+    for i, l in enumerate(linhas):
+        d.text((ox + lar / 2, 20 + alt * (i + .5) / len(linhas)), l, font=f, fill=ct, anchor="mm")
+    esc = (.5 + .5 * _ease((lt - em) / .4, "back")); ang = ov.get("inclina", -3) * (1 - _ease((lt - em) / .5, "out") * .5)
+    im = im.resize((max(1, int(im.width * esc)), max(1, int(im.height * esc))), Image.BILINEAR).rotate(ang, resample=Image.BICUBIC, expand=True)
+    fr.alpha_composite(_alfa(im, a), (int(ov.get("x", W / 2) - im.width / 2), int(ov.get("y", H * .4) - im.height / (2 if not poste else 3))))
+
+
+# ---------------- cronometro ----------------
+def cronometro(fr, ov, lt, dur_plano, M):
+    v_ = _visivel(ov, lt, dur_plano)
+    if not v_: return
+    a, ke = v_; W, H = fr.size; em = ov.get("em", 0)
+    de, para = float(ov.get("de", 60)), float(ov.get("para", 0)); cd = ov.get("conta_dur") or abs(de - para)
+    k = max(0.0, min(1.0, (lt - em) / max(.01, cd))); val = max(0.0, de + (para - de) * k)
+    txt = f"{val:05.2f}".replace(".", ":") if ov.get("centesimos") else f"{int(val) // 60:02d}:{int(val) % 60:02d}"
+    tam = int(ov.get("tam") or (170 if W <= H else 140)); f = M.fonte(tam, "Black"); bw, bh = int(f.getlength("00:00") + tam * .8), int(tam * 1.5)
+    im = Image.new("RGBA", (bw, bh)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, bw - 1, bh - 1), bh // 6, fill=(12, 12, 16, 235), outline=(70, 70, 80, 255), width=max(4, tam // 20))
+    final = k >= .999; cor = tuple(ov.get("cor", (255, 60, 50))) if (final or para < de) else (255, 255, 255)
+    d.text((bw / 2, bh / 2), txt, font=f, fill=cor, anchor="mm", stroke_width=max(2, tam // 40), stroke_fill=(0, 0, 0))
+    pk = (.7 + .3 * ke) * (1 + (.06 * math.sin((lt - em) * 14) if final else 0))
+    if abs(pk - 1) > .005: im = im.resize((max(1, int(bw * pk)), max(1, int(bh * pk))), Image.BILINEAR)
+    fr.alpha_composite(_alfa(im, a), (int(ov.get("x", W / 2) - im.width / 2), int(ov.get("y", H * .2) - im.height / 2)))
 
 
 # ---------------- celular ----------------
@@ -310,7 +356,7 @@ def celular(fr, ov, lt, dur_plano, M):
     fr.alpha_composite(_alfa(im, a), (int(cx - im.width / 2), int(cy - im.height / 2 + dy)))
 
 
-TIPOS = {"celular": celular, "contador": contador, "seta": seta}
+TIPOS = {"celular": celular, "contador": contador, "seta": seta, "placa": placa, "cronometro": cronometro}
 
 
 def desenhar(fr, sh, lt, M):
@@ -325,7 +371,8 @@ def eventos(sh):
     for ov in sh.get("overlays", []):
         if not ov.get("som", True): continue
         em = ov.get("em", 0)
-        if ov["tipo"] == "seta": ev.append((t + em, "pop"))
+        if ov["tipo"] in ("seta", "placa"): ev.append((t + em, "pop"))
+        elif ov["tipo"] == "cronometro": ev.append((t + em + (ov.get("conta_dur") or abs(ov.get("de", 60) - ov.get("para", 0))), "pop"))
         elif ov["tipo"] == "contador": ev.append((t + em + .1 + ov.get("conta_dur", 1.6), "pop"))
         elif ov["tipo"] == "celular":
             ev.append((t + em, "whoosh")); tela = ov.get("tela", "saldo")

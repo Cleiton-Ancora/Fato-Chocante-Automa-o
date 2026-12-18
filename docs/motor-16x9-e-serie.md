@@ -75,3 +75,9 @@ python3 motor/serie.py episodio.json x --so-validar           # só confere elen
 
 ### Overlay `seta` (18/12/2026)
 `{"tipo": "seta", "x": 540, "y": 900, "angulo": 135, "rotulo": "82 BURACOS", "em": 0.2, "dur": 2}` desenha uma seta grossa (amarelo, contorno preto, sombra) que entra com "pop" e avança/recua sobre o alvo (`x`,`y` = ponta). `angulo` = para onde a seta aponta (0 direita, 90 baixo, 180 esquerda, 270 cima). Opcionais: `tam`, `cor`, `pulsa` (true), `som` (pop automático). Número em destaque no gancho: overlay `contador` com `de` igual a `para`. Só entra no plano que tem o overlay; os demais renderizam idêntico (mudança é só um novo tipo no dispatcher).
+
+### Overlays `placa` e `cronometro`, vfx `faiscas`/`lascas`/`nuvem_poeira` (18/12/2026, V6)
+- `{"tipo": "placa", "texto": "DIA 3", "x": 540, "y": 520, "em": 0.2}`: placa (amarelo, contorno preto, poste de madeira) com pop; `texto` pode ser lista de linhas; `largura`, `cor`, `cor_texto`, `poste`, `inclina`.
+- `{"tipo": "cronometro", "de": 10, "para": 0, "y": 300, "em": 0.2}`: relógio digital mm:ss contando (`centesimos` para ss:cc); vermelho ao contar para baixo.
+- `vfx` (no plano): `{"tipo": "faiscas", "x": 540, "y": 1000, "em": 0.2}` (`n`, `angulo` [min, max], `forca`), `{"tipo": "lascas", ...}` (`cor`, `n`), `{"tipo": "nuvem_poeira", ...}` (`cor`, `largura`). Duração padrão 0,8 / 1,1 / 1,2 s; sem som automático.
+

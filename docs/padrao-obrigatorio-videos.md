@@ -323,15 +323,33 @@ Sem essas chaves, a câmera segue `de`→`para` como antes. Regra: plano sem mov
 
 ---
 
-## Calibração V6 – 44 Shorts virais (18/12/2026): o tema e o título decidem
-Fonte e limites: `docs/segredo-viral-rick-gustales.md` (35 Shorts do @ricksclips3000 + 9 do @gustales3200, Gemini + vidIQ). Produção (corte, câmera, legenda, áudio) empata entre os mais e os menos vistos; o motor V4/V5 já cumpre. **O que muda o resultado é a premissa e o título.**
+## Padrão V6 (18/12/2026) · a ficha dos 44 Shorts virais manda
+Decisão do usuário: onde a ficha do Gemini dos canais @ricksclips3000 e @gustales3200 diverge do motor, **vale a ficha** (dados e limites em `docs/segredo-viral-rick-gustales.md`). Atalho: `"padrao": "v6"` no `projeto.json` (superconjunto do v5: liga tudo do v5 + o que está abaixo). Projetos sem `"padrao": "v6"` renderizam como antes.
 
-**Teste de premissa (aplicar antes de escrever o roteiro; reprovou, trocar o tema):**
+| Campo da ficha (44 vídeos) | Antes no motor | V6 (`padrao: "v6"`) |
+|---|---|---|
+| Transição: corte seco predominante (18 de 18 dos mais vistos; zoom in a cada plano) | `sem_corte_seco`: toda troca virava viagem/deslize | transição padrão = **corte seco** (`v4_cfg.sem_corte_seco` false); viagem/deslize/tela só se o plano pedir |
+| Câmera: intensa e variada: zoom in em 41 de 44 vídeos, pan/travelling em 30+, zoom out e aéreo, mudança a cada ~2,5 s; shake raro (5 de 44) | push-in de 6–18% e tremido de mão em todo plano | `v4_cfg.camera_intensa` (liga no v6): plano com movimento fraco recebe, em rodízio, push-in forte (×1,38), travelling lateral, push-in com giro, recuo, grua ou arranque (×1,48); câmera escrita à mão no plano não muda; tremido de mão 0 (`v4_cfg.tremido`) |
+| Legenda: 2,5 palavras por bloco (1 a 3); palavra falada em cor em 37 de 44 | 1–2 palavras, branca, sem destaque | blocos de até 3 palavras (18 caracteres) e a **palavra falada em amarelo** (`legenda_ativa`) |
+| Lip sync: não em 31 de 44 | boca em sincronia com a fala (V3) | `boca_sync` false (boca do V2, sem sincronia) |
+| Ritmo: 24 cortes por ~60 s, plano médio 2,5 s, estímulo novo a cada 2,6 s | 25–35 planos, média ~2 s, plano ≤ 3,5 s | `lint_projeto.py` avisa fora de 18–34 planos, média 2,0–3,2 s ou plano > 4,5 s |
+| SFX: mediana 3 por vídeo (impactos) | whoosh em toda transição | sem whoosh automático (corte seco não gera); SFX só nos eventos pedidos |
+| Efeitos: faíscas, partículas de madeira, poeira | só poeira em desabamento | novos `vfx`: `faiscas`, `lascas`, `nuvem_poeira` |
+| Gráficos: setas, placa de dias, cronômetro, número | contador, celular | novos `overlays`: `seta`, `placa`, `cronometro` (número em destaque = `contador` com de=para) |
+| Voz: masculina, energia alta, rápida, sem pausa | Matheus (ElevenLabs) | voz Fenrir do Gemini (seção abaixo) |
+| Roteiro/virada: virada 35–41 s, payoff 50–54 s, ~195 palavras | igual (30–45 s / 45–55 s) | sem mudança (já bate) |
+| Gancho: ação no quadro 1, 3 planos em 3 s | V4 | sem mudança; `lint_projeto.py` avisa |
+
+**Limite da ficha:** ela dá o tipo e a frequência dos movimentos, não a amplitude; as amplitudes da câmera intensa (×1,10 a ×1,48, giro de 2–3,5°) são ajuste meu, calibrar vendo o primeiro vídeo V6.
+
+**O que não entrou:** física/ragdoll 3D (11 de 35 vídeos do Rick citam; os mais vistos usam estilos misturados, então não há sinal de causa) e legenda em caixa alta (11 de 44).
+
+**Teste de premissa (antes de escrever o roteiro).** O pacote decide mais que a produção (Gus Tales: mesma produção, 7,5 mil a 9,8 mi). Reprovou, trocar o tema:
 1. Há um **paradoxo concreto**: "X que deveria funcionar não funciona" / "alguém fez Y absurdo e deu certo" / "regra estranha de um lugar real".
-2. O substantivo central é **cotidiano e visualizável** (trilho, loteria, óleo no mar, emprego, janela, estrada, escudo), não conceito abstrato (memória, consciência, "a ciência de").
+2. O substantivo central é **cotidiano e visualizável** (trilho, loteria, óleo no mar, emprego, janela, estrada, escudo), não conceito abstrato.
 3. O título promete a **resposta escondida** sem entregá-la ("Por que… não funciona", "O X que Y", "O trabalho que ninguém quer no Japão").
+Evitar: "Como X realmente funciona", "A ciência por trás de X", "Ele + verbo + objeto banal" sem paradoxo, temas distópicos/abstratos. Ao montar a pauta, copiar a fase boa do canal de referência (outubro/início de novembro do Rick), não os 5 últimos vídeos.
 
-**Evitar (menos vistos com a mesma produção):** "Como X realmente funciona", "A ciência por trás de X", títulos "Ele + verbo + objeto banal" sem paradoxo, temas distópicos/abstratos.
-**Rotina de pauta:** reler `docs/segredo-viral-rick-gustales.md` ao montar a semana; quando o canal de referência mudar de fase (queda dos 5 últimos do Rick), copiar a fase boa, não a mais recente.
-**Corte seco:** pendência de teste A/B (ver o documento). Padrão continua sem corte seco até o teste.
-**Novo no motor:** overlay `seta` e número em destaque (`contador` de=para) como âncora visual opcional no gancho; `lint_projeto.py` avisa gancho com menos de 3 planos em 3 s ou 1º plano > 1,5 s.
+### Voz dos Shorts do Fato Chocante (18/12/2026): Gemini Fenrir
+Aprovada pelo usuário numa amostra de 11 s. Fica gravada em `motor/voz_fato_chocante.json` (nome "Fenrir - Shorts Fato Chocante", modelos em ordem de tentativa, estilo "tom narrativo, rápido e enérgico"). Gerar: `GEMINI_API_KEY=… python3 motor/voz_gemini.py roteiro.txt pasta_saida`.
+Tratamento feito pelo motor (o Gemini não faz): cada silêncio é comprimido para no máximo 0,16 s direto no áudio e a fala começa em 0,0 s; backup `voz_original.mp3` nunca sobrescrito; tempos de palavra por faster-whisper se instalado, senão estimativa por letras sobre a fala real; loudness vai a -14 LUFS no mix (`mix_relativo`). Cota grátis: 20 pedidos por dia por modelo (a chave tem rodízio de modelos). A voz Matheus (ElevenLabs) segue disponível para os outros formatos.

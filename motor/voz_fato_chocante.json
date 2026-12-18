@@ -1,0 +1,10 @@
+{
+  "provedor": "gemini-tts",
+  "nome": "Fenrir - Shorts Fato Chocante",
+  "voz": "Fenrir",
+  "modelos": ["gemini-3.8-flash-tts", "gemini-3.1-flash-tts-preview", "gemini-3.8-flash-lite-tts"],
+  "estilo": "Diga em tom narrativo, rápido e enérgico, como narrador de curiosidades: ",
+  "idioma": "pt-BR",
+  "pausa_max_s": 0.16,
+  "observacao": "Voz aprovada pelo usuario em 18/12/2026 (amostra de 11 s). Chave em GEMINI_API_KEY (nunca gravar no repo). Cota gratis: 20 pedidos/dia por modelo."
+}
