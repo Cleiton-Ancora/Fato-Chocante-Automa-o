@@ -35,9 +35,11 @@ S = 1.5                      # escala do mundo (mundo = 1620x2880, coordenadas d
 WW, WH = int(W * S), int(H * S)
 Y_LEGENDA = 1350             # ~70% da altura (medido na referencia: faixa 69-72%)
 TRACO = 1.0                  # V6: multiplicador da espessura do traco do boneco (ficha/Gemini: traco grosso e uniforme)
+ALT_CORPO = 330; PERNA = 170   # V6: tronco mais curto e perna curta (cabeca ~30% da altura, boneco 'fofinho' das referencias)
 LARG_CORPO = 210             # V6: corpo mais cheio (capsula gordinha)
 SOMBRA_A = 90; SOMBRA_CONTATO = False   # V6: sombra de contato escura sob os pes
 LEG_CAIXA_ALTA = False; LEG_SEM_PONTUACAO = False; LEG_TAM_V6 = 94   # V6: legenda grande, caixa alta, sem pontuacao final
+V6_LIMPO = False            # V6: visual limpo das referencias (personagem flat sem luz 3D, bloom/raios fracos, cena mais clara)
 LUZ_FOGO = False             # V6: luz laranja oscilante do fogo tingindo cenario e personagens
 TAM_LEGENDA = 66             # medido na referencia: altura do texto ~48 px em 1920 (V2, 28/11/2026)
 
@@ -450,7 +452,7 @@ def desenhar_boneco(a, t, alvo=1.0):
     if a.get("pose") == "corre": a = dict(a, andando=True, vel_anda=a.get("vel_anda", 5.5))  # V4
     fase = t * a.get("vel_anda", 3.2) * 2 * math.pi if a.get("andando") else 0
     resp = math.sin(t * 2.2 + a.get("seed", 0)) * 4  # respiracao
-    corpo_alt = a.get("altura_corpo", 330); perna = a.get("perna", 170)
+    corpo_alt = a.get("altura_corpo", ALT_CORPO); perna = a.get("perna", PERNA)
     topo_corpo = pe - perna - corpo_alt + resp
     # pernas
     for s in (-1, 1):
@@ -461,10 +463,10 @@ def desenhar_boneco(a, t, alvo=1.0):
     bw = a.get("largura_corpo", LARG_CORPO)
     corpo = (cx - bw / 2, topo_corpo, cx + bw / 2, pe - perna + 30)
     d.rounded_rectangle(corpo, int(bw * .42), fill=roupa + (255,), outline=k, width=lw)
-    sh = Image.new("L", im.size, 0); _PD(sh, Q).rounded_rectangle((corpo[0] + bw * .55, corpo[1] + 10, corpo[2] - 8, corpo[3] - 8), int(bw * .3), fill=70)
+    sh = Image.new("L", im.size, 0); _PD(sh, Q).rounded_rectangle((corpo[0] + bw * .55, corpo[1] + 10, corpo[2] - 8, corpo[3] - 8), int(bw * .3), fill=(30 if V6_LIMPO else 70))
     sh = sh.filter(ImageFilter.GaussianBlur(18 * Q)); dark = Image.new("RGBA", im.size, (0, 0, 0, 0)); dark.putalpha(ImageChops.multiply(sh, im.split()[-1]))
     im.alpha_composite(dark); d = _PD(im, Q)
-    if a.get("_v4"):  # V4: volume no corpo (base escurecida + brilho em cima/esquerda), mais perto do boneco 3D da referencia
+    if a.get("_v4") and not V6_LIMPO:  # V4: volume no corpo (base escurecida + brilho em cima/esquerda), mais perto do boneco 3D da referencia
         al = im.split()[-1]; g = Image.new("L", im.size, 0); gd = ImageDraw.Draw(g); y0_, y1_ = int(corpo[1] * Q), int(corpo[3] * Q); st_ = max(1, int(6 * Q))
         for yy in range(y0_, y1_, st_): gd.rectangle((0, yy, im.width, yy + st_), fill=int(95 * ((yy - y0_) / max(1, y1_ - y0_)) ** 1.6))
         dk = Image.new("RGBA", im.size, (10, 10, 30, 0)); dk.putalpha(ImageChops.multiply(g, al)); im.alpha_composite(dk)
@@ -618,7 +620,8 @@ def vfx_fogo(fr, v, lt, t, p2s, e):
     cresce = ease(lt / v.get("cresce", .45), "out") * v.get("intensidade", 1.0)
     if cresce <= .01: return
     brilho(fr, int(sx), int(sy - alt * .35), int(max(larg, alt) * .75), (255, 130, 40), int(150 * min(1, cresce)))
-    d = ImageDraw.Draw(fr, "RGBA"); rnd = random.Random(v.get("seed", 21)); n = max(4, int(larg / (60 * e)))
+    lay_ = Image.new("RGBA", fr.size, (0, 0, 0, 0)) if V6_LIMPO else None   # V6: chama numa camada propria para ganhar brilho suave (nao fica "clipart" chapado)
+    d = ImageDraw.Draw(lay_ if lay_ is not None else fr, "RGBA"); rnd = random.Random(v.get("seed", 21)); n = max(4, int(larg / (60 * e)))
     linguas = []
     for i in range(n):
         ph = rnd.random() * 6.28; xb = sx - larg / 2 + (i + .5) * larg / n + (rnd.random() - .5) * larg / n * .5
@@ -641,6 +644,10 @@ def vfx_fogo(fr, v, lt, t, p2s, e):
         q = (t * .8 + j / 14) % 1; x = sx + (rnd.random() - .5) * larg + math.sin(t * 3 + j) * 20 * e
         y = sy - alt * (.3 + q * 1.1); rr = (3 + rnd.random() * 4) * e
         d.ellipse((x - rr, y - rr, x + rr, y + rr), fill=(255, 210, 90, int(230 * (1 - q))))
+    if lay_ is not None:
+        gl = lay_.filter(ImageFilter.GaussianBlur(max(8, alt * .07))); r_, g_, b_, a_ = gl.split()
+        fr.alpha_composite(Image.merge("RGBA", (r_, g_, b_, a_.point(lambda v: min(255, int(v * 1.1))))))
+        fr.alpha_composite(lay_.filter(ImageFilter.GaussianBlur(1.2)))
 
 def luz_fogo(fr, fontes, t):
     """V6: luz de fogo (aditiva, oscilante) sobre o quadro todo: tinge cenario e personagens como no render 3D. fontes = [(x, y, raio, forca)] em pixels da tela."""
@@ -913,6 +920,7 @@ def _raios(cor_, alfa, src):
 def aplicar_look(fr, sh, lt):
     """V4: grade de cor da referencia - sombras frias/luzes quentes (split-toning), bloom nas luzes, raios de luz."""
     lk = dict(LOOKS.get(sh.get("_look"), LOOKS["dia"]), **sh.get("look_ajuste", {}))
+    if V6_LIMPO: lk = dict(lk, bloom=lk["bloom"] * .4, raios=None, sat=lk["sat"] + .08, sombra=tuple(int(c * 1.6) for c in lk["sombra"]))
     rgb = fr.convert("RGB"); L = rgb.convert("L"); ls, lh, lb = _luts(V4CFG.get("tom", .24))
     rgb = Image.composite(Image.new("RGB", (W, H), lk["sombra"]), rgb, L.point(ls))
     rgb = Image.composite(Image.new("RGB", (W, H), lk["luz"]), rgb, L.point(lh))
@@ -923,6 +931,7 @@ def aplicar_look(fr, sh, lt):
         ray = _raios(lk["raios"][0], lk["raios"][1], sh.get("raios_de", (.8, -.05)))
         rgb = ImageChops.screen(rgb, ImageEnhance.Brightness(ray).enhance(.85 + .15 * math.sin(lt * 1.7)))
     rgb = ImageEnhance.Color(rgb).enhance(lk["sat"]); rgb = ImageEnhance.Contrast(rgb).enhance(lk["con"])
+    if V6_LIMPO: rgb = ImageEnhance.Brightness(rgb).enhance(1.16)   # cena mais clara/legivel no celular (Gemini: cena escura demais)
     return rgb.convert("RGBA")
 
 def _v4_ator(img, ax, ay, o, oo, lt, t, sh, fr, sx, sy, es):
@@ -1341,7 +1350,7 @@ def y_legenda_livre(y, h, w=500):
         if 260 < yc < H - 180 and not bate(yc): return yc
     return y
 
-FATORES_ZOOM_CORTE = (1.0, .84, 1.24, .92, 1.32)
+FATORES_ZOOM_CORTE = (1.0, .72, 1.48, .82, 1.7)   # corte de camera bem perceptivel: abre, fecha, abre, fecha
 _PRIV = ("_bg", "_dyn", "_idx", "_v4ok", "_look", "_grade")
 def dividir_planos_longos(cfg, dur):
     """V6: plano longo vira varios cortes de camera na mesma cena (referencias: planos de ~1,2-2 s, estimulo constante). Cada corte muda o enquadramento
@@ -1352,8 +1361,9 @@ def dividir_planos_longos(cfg, dur):
     novos = []; sh_ = cfg["shots"]
     for i, sh in enumerate(sh_):
         ini = sh["inicio"]; fim = sh["fim"] if "fim" in sh else (sh_[i + 1]["inicio"] if i + 1 < len(sh_) else dur); d = fim - ini
-        if d <= mx * 1.08 or any(a.get("para") for a in sh.get("atores", [])) or sh.get("nao_dividir"): novos.append(sh); continue
-        n = int(math.ceil(d / mx - 1e-9)); passo = d / n
+        mx_ = mx if sh.get("atores") else min(mx, float(cfg.get("plano_max_vazio_s", 1.2)))   # cenario sem personagem: corta mais cedo (Gemini: plano vazio longo derruba retencao)
+        if d <= mx_ * 1.08 or any(a.get("para") for a in sh.get("atores", [])) or sh.get("nao_dividir"): novos.append(sh); continue
+        n = int(math.ceil(d / mx_ - 1e-9)); passo = d / n
         for k in range(n):
             o = passo * k
             if k == 0: sub = copy.deepcopy(sh)
@@ -1395,10 +1405,11 @@ def ativar_v4(cfg):
             cfg.setdefault("trilha", {"bpm": 100, "clima": "misterio"})
             if cfg.get("virada") is not None: cfg["trilha"].setdefault("virada", cfg["virada"])
     V6 = cfg.get("padrao") == "v6"
-    global TRACO, LARG_CORPO, SOMBRA_A, SOMBRA_CONTATO, LEG_CAIXA_ALTA, LEG_SEM_PONTUACAO, LUZ_FOGO
+    global ALT_CORPO, PERNA, TRACO, LARG_CORPO, SOMBRA_A, SOMBRA_CONTATO, LEG_CAIXA_ALTA, LEG_SEM_PONTUACAO, LUZ_FOGO, V6_LIMPO
+    V6_LIMPO = V6; ALT_CORPO, PERNA = (285, 140) if V6 else (330, 170)
     TRACO, LARG_CORPO, SOMBRA_A, SOMBRA_CONTATO, LEG_CAIXA_ALTA, LEG_SEM_PONTUACAO, LUZ_FOGO = (1.5, 245, 120, True, True, True, True) if V6 else (1.0, 210, 90, False, False, False, False)
     if V6:  # V6 (18/12/2026): segue a ficha de 44 Shorts virais (docs/segredo-viral-rick-gustales.md); superconjunto do v5, tudo por chave, projetos antigos nao mudam
-        vc = cfg.setdefault("v4_cfg", {}); vc.setdefault("sem_corte_seco", False); vc.setdefault("tremido", 0.0); vc.setdefault("camera_intensa", True)  # corte seco predominante; sem tremido de mao (shake em 5 de 44); camera intensa e variada
+        vc = cfg.setdefault("v4_cfg", {}); vc.setdefault("sem_corte_seco", False); vc.setdefault("tremido", 0.6); vc.setdefault("camera_intensa", True); vc.setdefault("integra", False); cfg.setdefault("vinheta", 85)  # corte seco predominante; sem tremido de mao (shake em 5 de 44); camera intensa e variada
         cfg.setdefault("boca_sync", False); cfg.setdefault("legenda_ativa", True)                              # lip sync: nao em 31 de 44; legenda 2-3 palavras com a falada em cor
     V4 = bool(cfg.get("v4")); V4CFG = dict(cfg.get("v4_cfg", {})); ANTECIPA = int(cfg.get("antecipa_reacao_quadros", 0))
     if not V4: return
@@ -1430,7 +1441,7 @@ def main(cfg_path, saida):
     if cfg.get("palavras") and os.path.exists(cfg["palavras"]): pal = json.load(open(cfg["palavras"], encoding="utf-8"))
     else: pal = palavras_estimadas(cfg["roteiro"], dur)
     ativa = bool(cfg.get("legenda_ativa"))  # V6
-    leg = blocos_legenda(pal, 3, 14 if LEG_CAIXA_ALTA else 18) if ativa else blocos_legenda(pal); PALAVRAS = pal; BOCA_SYNC = cfg.get("boca_sync", True)  # V3
+    leg = blocos_legenda(pal, 2 if LEG_CAIXA_ALTA else 3, 12 if LEG_CAIXA_ALTA else 18) if ativa else blocos_legenda(pal); PALAVRAS = pal; BOCA_SYNC = cfg.get("boca_sync", True)  # V3
     for b in leg:
         if ativa:
             ws_ = [x["w"] for x in b["ws"]]; b["imgs"] = [render_legenda_ativa(ws_, k) for k in range(len(ws_))]; b["img"] = b["imgs"][0]

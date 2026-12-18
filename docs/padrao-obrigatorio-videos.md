@@ -342,7 +342,19 @@ Decisão do usuário: onde a ficha do Gemini dos canais @ricksclips3000 e @gusta
 
 **Limite da ficha:** ela dá o tipo e a frequência dos movimentos, não a amplitude; as amplitudes da câmera intensa (×1,10 a ×1,48, giro de 2–3,5°) são ajuste meu, calibrar vendo o primeiro vídeo V6.
 
-**O que não entrou:** física/ragdoll 3D (11 de 35 vídeos do Rick citam; os mais vistos usam estilos misturados, então não há sinal de causa) e legenda em caixa alta (11 de 44).
+**O que não entrou:** física/ragdoll 3D (11 de 35 vídeos do Rick citam; os mais vistos usam estilos misturados, então não há sinal de causa).
+
+### V6 · segunda rodada (18/12/2026): conferência com o Gemini lado a lado
+Amostra de 8 s do motor comparada pelo Gemini com 3 Shorts de 36 mi, 34 mi e 9,8 mi de views. Nota inicial 4,5; melhor nota depois dos ajustes 5,8 (limites do juiz abaixo). Ajustes que entraram, todos só com `padrao: "v6"`:
+- **Plano longo vira vários cortes de câmera na mesma cena** (`plano_max_s` 1,8 s; `plano_max_vazio_s` 1,2 s para cenário sem personagem; 0 desliga; `nao_dividir` no plano). Cada corte muda o enquadramento (zoom ×1,0/.72/1,48/.82/1,7) e entra com snap. Plano com ator que anda (`para`) não divide.
+- **Snap de zoom em todo corte** (`entrada: snap`, ~28% decaindo em 0,3 s), tremido de mão leve (0,6) em vez de 0.
+- **Legenda**: caixa alta, grande, contorno grosso, 2 palavras por bloco, sem pontuação final, palavra falada em amarelo. (A ficha tem caixa alta em 11 de 44, mas nos 3 vídeos comparados é caixa alta.)
+- **Personagem flat** (sem luz 3D integrada, traço ×1,5, corpo mais cheio e mais curto, sombra de contato escura nos pés).
+- **Cena mais clara**: bloom 40%, sem raios de luz, brilho +16%, vinheta 85.
+- **Fogo**: camada própria com brilho suave nas bordas, luz laranja oscilante sobre cenário e personagens (`LUZ_FOGO`), fumaça sem fatias.
+Sem efeito em projetos sem `padrao: "v6"` (teste de regressão por quadro).
+
+**Limites do juiz Gemini (não confiar numa nota só):** a nota varia de 4 a 6 entre rodadas e a lista de correções se contradiz (uma rodada pede mais luz de fogo, a seguinte pede menos bloom). Mesmo a 24 fps ele enxerga só os cortes de cena (1,0/3,0/5,5/7,1 s) e não os cortes de câmera dentro da cena, e diz "câmera estática" num trecho com zoom, giro e grua. Cota gratuita: modelos grandes esgotam em ~8 chamadas por dia (429); os leves alucinam ("plano único sem cortes"). Para o vídeo inteiro (60 s) a leitura é mais confiável que em amostra de 8 s.
 
 **Teste de premissa (antes de escrever o roteiro).** O pacote decide mais que a produção (Gus Tales: mesma produção, 7,5 mil a 9,8 mi). Reprovou, trocar o tema:
 1. Há um **paradoxo concreto**: "X que deveria funcionar não funciona" / "alguém fez Y absurdo e deu certo" / "regra estranha de um lugar real".
