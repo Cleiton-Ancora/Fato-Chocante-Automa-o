@@ -124,23 +124,24 @@ for g in grupos:
 # fundo NITIDO (sem desfoque de profundidade), alternando tipo de plano em plano. Substitui as cameras curtas de cada plano.
 ATOR_CAM = ["push", "pull", "push_dx", "pull_dx"]
 CENA_CAM = ["tilt_down", "pan_lr", "push", "tilt_up", "pan_rl", "pull"]
-def cam_ator(tipo):
-    if tipo == "push":    return {"de": BUSTO(0, 1.15, rot=0, dx=-60), "para": BUSTO(0, 1.95, rot=-3, dx=-20)}
-    if tipo == "pull":    return {"de": BUSTO(0, 1.95, rot=3, dx=40), "para": BUSTO(0, 1.15, rot=0, dx=80)}
-    if tipo == "push_dx": return {"de": BUSTO(0, 1.2, rot=-2, dx=140), "para": BUSTO(0, 1.85, rot=3, dx=40)}
-    return {"de": BUSTO(0, 1.8, rot=2, dx=-120), "para": BUSTO(0, 1.2, rot=-2, dx=-30)}
-def cam_cena(tipo):
-    c = {"tilt_down": ([540, 520, 1.85, 0], [540, 1400, 1.85, 0]), "tilt_up": ([540, 1400, 1.85, 0], [540, 560, 1.85, 0]),
-         "pan_lr": ([330, 1000, 1.8, -2], [750, 1050, 1.8, 2]), "pan_rl": ([760, 1050, 1.8, 2], [320, 1000, 1.8, -2]),
-         "push": ([540, 1150, 1.0, 0], [560, 980, 1.9, 3]), "pull": ([560, 980, 1.9, -3], [540, 1150, 1.0, 0])}[tipo]
-    return {"de": c[0], "para": c[1], "travelling": {"dx": 150, "forca": 1.0}}
+def cam_ator(tipo):   # amplitude ~55% da v6: a v6 mediu zoom 9,6 %/s e pan y 9,3 (modelos: 2,6-5,6 e 2,3-2,8)
+    if tipo == "push":    return {"de": BUSTO(0, 1.4, rot=0, dx=-50), "para": BUSTO(0, 1.85, rot=-2, dx=-20)}
+    if tipo == "pull":    return {"de": BUSTO(0, 1.85, rot=2, dx=30), "para": BUSTO(0, 1.4, rot=0, dx=60)}
+    if tipo == "push_dx": return {"de": BUSTO(0, 1.45, rot=-1, dx=110), "para": BUSTO(0, 1.85, rot=2, dx=40)}
+    return {"de": BUSTO(0, 1.8, rot=1, dx=-90), "para": BUSTO(0, 1.4, rot=-1, dx=-30)}
+def cam_cena(tipo):   # sem 'travelling' (descobria a borda da imagem)
+    c = {"tilt_down": ([540, 760, 1.6, 0], [540, 1150, 1.6, 0]), "tilt_up": ([540, 1150, 1.6, 0], [540, 780, 1.6, 0]),
+         "pan_lr": ([420, 1000, 1.6, -1], [680, 1040, 1.6, 1]), "pan_rl": ([680, 1040, 1.6, 1], [420, 1000, 1.6, -1]),
+         "push": ([540, 1100, 1.15, 0], [550, 1000, 1.65, 2]), "pull": ([550, 1000, 1.65, -2], [540, 1100, 1.15, 0])}[tipo]
+    return {"de": c[0], "para": c[1]}
 ia = isc = 0
 for k_, sh in enumerate(shots):
     sh["desfoque_fundo"] = 0
+    if sh["cenario"]["nome"] in ("tb_trem", "tb_mergulho"): sh["atores"] = []   # planos de detalhe sem personagem (fundo sem chao calibrado)
     dsh = (shots[k_ + 1]["inicio"] if k_ + 1 < len(shots) else FIM) - sh["inicio"]
     if sh.get("atores"): sh["camera"] = cam_ator(ATOR_CAM[ia % len(ATOR_CAM)]); ia += 1
-    elif sh["cenario"]["nome"] == "tb_trem": sh["camera"] = {"de": [380, 1000, 1.15, -2], "para": [640, 1300, 1.9, 3]}
-    elif sh["cenario"]["nome"] == "tb_mergulho": sh["camera"] = {"de": [540, 650, 1.3, -2], "para": [600, 1350, 1.95, 3]}
+    elif sh["cenario"]["nome"] == "tb_trem": sh["camera"] = {"de": [420, 1050, 1.2, -1], "para": [600, 1250, 1.65, 2]}
+    elif sh["cenario"]["nome"] == "tb_mergulho": sh["camera"] = {"de": [540, 800, 1.35, -1], "para": [580, 1250, 1.7, 2]}
     else: sh["camera"] = cam_cena(CENA_CAM[isc % len(CENA_CAM)]); isc += 1
     if dsh < 1.7:   # plano muito curto: movimento contido (camera rapida demais em 1 s)
         c_ = sh["camera"]
