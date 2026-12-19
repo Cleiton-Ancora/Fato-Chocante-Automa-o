@@ -19,14 +19,16 @@ INI = {v: (0.0 if k == 0 else round(pal[k]["start"] - .04, 3)) for k, v in marks
 ENG = dict(chapeu="cabelo", roupa=[70, 120, 80], detalhe="gravata", bigode=True, seed=7)        # Eiji Nakatsu
 MOR = dict(chapeu="nenhum", roupa=[170, 90, 60], detalhe="botoes", seed=11)                      # morador
 MAQ = dict(chapeu="capacete", cor_chapeu=[60, 90, 160], roupa=[60, 110, 170], detalhe="cinto", seed=12)   # maquinista
-def at(base, anc, **kw): d = dict(base); d["ancora"] = anc; d.update(kw); return d
+ANC_NOVA = {"esquerda:0": "frente:0", "direita:0": "frente:1"}
+def at(base, anc, **kw): d = dict(base); d["ancora"] = ANC_NOVA.get(anc, anc); d.update(kw); return d
 BUSTO = lambda i, z, **kw: dict({"ator": i, "parte": "busto", "zoom": z}, **kw)
 ROSTO = lambda i, z, **kw: dict({"ator": i, "parte": "rosto", "zoom": z}, **kw)
 LINHAS = lambda em, x, y, **kw: dict({"tipo": "linhas", "em": em, "x": x, "y": y}, **kw)
+# Cenarios novos (imagens IA do Flow, 19/12/2026): fundos/tb_*. Todos so tem angulo "frente" e hora "dia" (a rua ja e noturna na imagem).
+NOVO = {"rua_epoca": "tb_rua", "cidade_noite": "tb_rua", "mina": "tb_tunel", "estacao_trem": "tb_estacao", "escritorio": "tb_escritorio", "laboratorio": "tb_lab", "fazenda": "tb_rio",
+        "mergulho": "tb_mergulho", "trem_close": "tb_trem"}
 def cen(nome, ang, hora=None):
-    c = {"tipo": "placa3d", "nome": nome, "angulo": ang}
-    if hora: c["hora"] = hora
-    return c
+    return {"tipo": "placa3d", "nome": NOVO.get(nome, nome), "angulo": "frente", "hora": "dia"}
 def obj(nome, x, larg, vista="frente", **kw): return dict({"tipo": "objeto3d", "nome": nome, "vista": vista, "largura": larg * .55, "x": (900 if x > 540 else 180), "y": 1640, "frente": True, "desfoque": 6}, **kw)
 PLACA = lambda txt, x, y, em=.15, **kw: {"tipo": "placa", "texto": txt, "x": x, "y": y, "em": em, **kw}
 TREM = [60, 110, 170]
@@ -64,7 +66,7 @@ P = {
               overlays=[PLACA(["EIJI", "NAKATSU"], 780, 520, .15, largura=500, cor=[255, 214, 40])], sfx=[{"em": .15, "nome": "pop"}]),
  "S06": dict(cenario=cen("fazenda", "frente", "dia"), camera={"de": [520, 1250, 1.2, 2], "para": [560, 1050, 1.5, -3]},
              atores=[at(ENG, "frente:2", expr="chocado", pose="aponta", olhar_em=[[0, "dir"]], ancora_dx=-100)], vfx=[LINHAS(.5, 800, 800)], sfx=[{"em": .5, "nome": "pop"}]),
- "S06B": dict(cenario=cen("fazenda", "direita", "dia"), camera={"de": [600, 800, 1.3, -3], "para": [560, 1300, 1.5, 3]},
+ "S06B": dict(cenario=cen("mergulho", "frente", "dia"), camera={"de": [600, 800, 1.3, -3], "para": [560, 1300, 1.5, 3]},
               overlays=[PLACA(["MARTIM-", "PESCADOR"], 540, 440, .25, largura=560, cor=[60, 170, 220], cor_texto=[255, 255, 255])],
               vfx=[LINHAS(.4, 540, 900, estilo="velocidade")], sfx=[{"em": .9, "nome": "whoosh"}]),
  "S07": dict(cenario=cen("laboratorio", "frente", "dia"), desfoque_fundo=3, camera={"de": BUSTO(0, 1.4, rot=-3, dx=60), "para": BUSTO(0, 1.7, rot=-5, dx=50)},
@@ -75,7 +77,7 @@ P = {
               vfx=[{"tipo": "faiscas", "em": .9, "x": 810, "y": 1450}, {"tipo": "tremor", "em": .9, "forca": 10, "dur": .5}], sfx=[{"em": .9, "nome": "impacto"}]),
  "S08": dict(cenario=cen("laboratorio", "esquerda", "dia"), desfoque_fundo=4, camera={"de": BUSTO(0, 1.45, rot=5), "para": BUSTO(0, 1.8, rot=8)},
              atores=[at(ENG, "esquerda:0", expr="sorriso_largo", pose="comemora")], vfx=[{"tipo": "faiscas", "em": .3, "x": 540, "y": 800}], sfx=[{"em": .3, "nome": "pop"}]),
- "S08B": dict(cenario=cen("estacao_trem", "frente", "dia"), camera={"de": [540, 1200, 1.2, -2], "para": [560, 1000, 1.6, 3]},
+ "S08B": dict(cenario=cen("trem_close", "frente", "dia"), camera={"de": [540, 1200, 1.2, -2], "para": [560, 1000, 1.6, 3]},
               atores=[at(ENG, "frente:2", expr="convencido", pose="aponta", ancora_dx=120)], overlays=[PLACA(["NARIZ =", "BICO"], 540, 430, .3, largura=520, cor=[255, 214, 40])], sfx=[{"em": .3, "nome": "pop"}]),
  "S09": dict(cenario=cen("escritorio", "direita", "dia"), desfoque_fundo=4, camera={"de": BUSTO(0, 1.5, rot=-5), "para": BUSTO(0, 1.8, rot=-7)},
              atores=[at(ENG, "direita:0", expr="chocado", pose="bracos_cima")], vfx=[LINHAS(.2, 640, 780, estilo="impacto")]),
@@ -98,11 +100,15 @@ FIM = pal[-1]["end"] + .3
 # Funde planos curtos: o plano seguinte entra no anterior (cenario e camera do primeiro; placas/vfx/sfx do segundo deslocados no tempo).
 PLANO_ALVO, PLANO_TETO = 3.6, 6.5
 def dur_(i): return (INI[ordem[i + 1]] if i + 1 < len(ordem) else FIM) - INI[ordem[i]]
-# agrupamento a mao: distribuicao dos modelos (mediana 3,6 s, alguns planos longos de 8-20 s)
-GRUPOS = [["S01"], ["S01B", "S02", "S02B"], ["S02C"], ["S03", "S03B", "S03C", "S04", "S04B"], ["S05"], ["S05B", "S06"], ["S06B"],
-          ["S07", "S07B", "S07C", "S08"], ["S08B", "S09", "S09B"], ["S09C", "S10", "S10B"], ["S11", "S11B"]]
-assert [x for g in GRUPOS for x in g] == ordem, "grupos fora de ordem"
-grupos = [[ordem.index(x) for x in g] for g in GRUPOS]
+# agrupa so planos consecutivos do MESMO cenario (fundo novo) ate ~3,6 s; planos curtos de cenarios diferentes ficam separados
+def dur_(i): return (INI[ordem[i + 1]] if i + 1 < len(ordem) else FIM) - INI[ordem[i]]
+def nome_(i): return P[ordem[i]]["cenario"]["nome"]
+grupos, i = [], 0
+while i < len(ordem):
+    g = [i]; d = dur_(i)
+    while d < 3.0 and g[-1] + 1 < len(ordem) and nome_(g[-1] + 1) == nome_(i) and d + dur_(g[-1] + 1) <= 6.0:
+        g.append(g[-1] + 1); d += dur_(g[-1])
+    grupos.append(g); i = g[-1] + 1
 shots = []
 for g in grupos:
     pid = ordem[g[0]]; sh = dict(P[pid]); sh["inicio"] = INI[pid]; sh["id"] = "+".join(ordem[k] for k in g); sh.setdefault("limitar_camera", True)

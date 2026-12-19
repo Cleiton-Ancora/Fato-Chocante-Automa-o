@@ -28,9 +28,9 @@
   {
    "cenario": {
     "tipo": "placa3d",
-    "nome": "rua_epoca",
+    "nome": "tb_rua",
     "angulo": "frente",
-    "hora": "noite"
+    "hora": "dia"
    },
    "entrada": "snap",
    "desfoque_fundo": 3,
@@ -100,8 +100,8 @@
   {
    "cenario": {
     "tipo": "placa3d",
-    "nome": "fazenda",
-    "angulo": "direita",
+    "nome": "tb_rio",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
@@ -131,7 +131,73 @@
       214,
       40
      ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.2,
+     "x": 540,
+     "y": 900,
+     "estilo": "velocidade"
+    }
+   ],
+   "sfx": [
+    {
+     "em": 0.25,
+     "nome": "pop"
+    }
+   ],
+   "inicio": 3.061,
+   "id": "S01B",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "tb_estacao",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "desfoque_fundo": 3,
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.4,
+     "rot": 4,
+     "dx": -40
     },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.7,
+     "rot": 6,
+     "dx": -30
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "capacete",
+     "cor_chapeu": [
+      60,
+      90,
+      160
+     ],
+     "roupa": [
+      60,
+      110,
+      170
+     ],
+     "detalhe": "cinto",
+     "seed": 12,
+     "ancora": "frente:0",
+     "expr": "convencido",
+     "pose": "aponta",
+     "fala": true
+    }
+   ],
+   "overlays": [
     {
      "tipo": "placa",
      "texto": [
@@ -140,7 +206,7 @@
      ],
      "x": 800,
      "y": 420,
-     "em": 2.0680000000000005,
+     "em": 0.2,
      "largura": 480,
      "cor": [
       240,
@@ -154,17 +220,61 @@
      ]
     }
    ],
+   "inicio": 4.929,
+   "id": "S02",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "tb_tunel",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     540,
+     1000,
+     1.5,
+     3
+    ],
+    "para": [
+     540,
+     1150,
+     1.15,
+     -2
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "capacete",
+     "cor_chapeu": [
+      60,
+      90,
+      160
+     ],
+     "roupa": [
+      60,
+      110,
+      170
+     ],
+     "detalhe": "cinto",
+     "seed": 12,
+     "ancora": "frente:2",
+     "expr": "neutro",
+     "olhar_em": [
+      [
+       0,
+       "dir"
+      ]
+     ],
+     "ancora_dx": -120
+    }
+   ],
    "vfx": [
     {
      "tipo": "linhas",
-     "em": 0.2,
-     "x": 540,
-     "y": 900,
-     "estilo": "velocidade"
-    },
-    {
-     "tipo": "linhas",
-     "em": 3.0220000000000002,
+     "em": 0.3,
      "x": 540,
      "y": 900,
      "estilo": "velocidade"
@@ -172,22 +282,18 @@
    ],
    "sfx": [
     {
-     "em": 0.25,
-     "nome": "pop"
-    },
-    {
-     "em": 2.7720000000000002,
+     "em": 0.05,
      "nome": "whoosh"
     }
    ],
-   "inicio": 3.061,
-   "id": "S01B+S02+S02B",
+   "inicio": 5.783,
+   "id": "S02B",
    "limitar_camera": true
   },
   {
    "cenario": {
     "tipo": "placa3d",
-    "nome": "escritorio",
+    "nome": "tb_escritorio",
     "angulo": "frente",
     "hora": "dia"
    },
@@ -245,9 +351,9 @@
   {
    "cenario": {
     "tipo": "placa3d",
-    "nome": "mina",
+    "nome": "tb_tunel",
     "angulo": "frente",
-    "hora": "noite"
+    "hora": "dia"
    },
    "camera": {
     "de": [
@@ -275,48 +381,170 @@
      "em": 0.3,
      "forca": 18,
      "dur": 1.2
-    },
-    {
-     "tipo": "linhas",
-     "em": 2.507,
-     "x": 700,
-     "y": 800,
-     "estilo": "impacto"
-    },
-    {
-     "tipo": "tremor",
-     "em": 3.960000000000001,
-     "forca": 12,
-     "dur": 1.4
-    },
-    {
-     "tipo": "linhas",
-     "em": 5.437999999999999,
-     "x": 520,
-     "y": 780
     }
    ],
    "sfx": [
     {
      "em": 0.3,
      "nome": "impacto"
-    },
-    {
-     "em": 3.960000000000001,
-     "nome": "rumble"
-    },
-    {
-     "em": 5.437999999999999,
-     "nome": "pop"
-    },
-    {
-     "em": 6.656999999999999,
-     "nome": "impacto"
     }
    ],
    "inicio": 11.917,
-   "id": "S03+S03B+S03C+S04+S04B",
-   "limitar_camera": true,
+   "id": "S03",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "tb_estacao",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "desfoque_fundo": 4,
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.5,
+     "rot": -4
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.8,
+     "rot": -6
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "nenhum",
+     "roupa": [
+      170,
+      90,
+      60
+     ],
+     "detalhe": "botoes",
+     "seed": 11,
+     "ancora": "frente:1",
+     "expr": "chocado",
+     "pose": "maos_rosto",
+     "suor": true
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.1,
+     "x": 700,
+     "y": 800,
+     "estilo": "impacto"
+    }
+   ],
+   "inicio": 14.324,
+   "id": "S03B",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "tb_rua",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     560,
+     1000,
+     1.5,
+     3
+    ],
+    "para": [
+     540,
+     1100,
+     1.25,
+     -3
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "nenhum",
+     "roupa": [
+      170,
+      90,
+      60
+     ],
+     "detalhe": "botoes",
+     "seed": 11,
+     "ancora": "frente:2",
+     "expr": "assustado",
+     "pose": "bracos_cima",
+     "ancora_dx": 120
+    },
+    {
+     "chapeu": "nenhum",
+     "roupa": [
+      90,
+      120,
+      170
+     ],
+     "detalhe": "botoes",
+     "seed": 13,
+     "ancora": "frente:3",
+     "expr": "chocado",
+     "pose": "maos_rosto",
+     "espelhar": true,
+     "ancora_dx": -130
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "tremor",
+     "em": 0,
+     "forca": 12,
+     "dur": 1.4
+    },
+    {
+     "tipo": "linhas",
+     "em": 1.4779999999999975,
+     "x": 520,
+     "y": 780
+    }
+   ],
+   "sfx": [
+    {
+     "em": 0,
+     "nome": "rumble"
+    },
+    {
+     "em": 1.4779999999999975,
+     "nome": "pop"
+    }
+   ],
+   "inicio": 15.877,
+   "id": "S03C+S04",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "tb_escritorio",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     520,
+     1150,
+     1.2,
+     2
+    ],
+    "para": [
+     620,
+     1020,
+     1.5,
+     -3
+    ]
+   },
    "overlays": [
     {
      "tipo": "placa",
@@ -326,7 +554,7 @@
      ],
      "x": 540,
      "y": 420,
-     "em": 6.656999999999999,
+     "em": 0.2,
      "largura": 560,
      "cor": [
       220,
@@ -339,59 +567,22 @@
       255
      ]
     }
-   ]
-  },
-  {
-   "cenario": {
-    "tipo": "placa3d",
-    "nome": "escritorio",
-    "angulo": "frente",
-    "hora": "dia"
-   },
-   "desfoque_fundo": 3,
-   "camera": {
-    "de": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.4,
-     "rot": -4,
-     "dx": 40
-    },
-    "para": {
-     "ator": 0,
-     "parte": "busto",
-     "zoom": 1.7,
-     "rot": -6,
-     "dx": 30
-    }
-   },
-   "atores": [
+   ],
+   "sfx": [
     {
-     "chapeu": "cabelo",
-     "roupa": [
-      70,
-      120,
-      80
-     ],
-     "detalhe": "gravata",
-     "bigode": true,
-     "seed": 7,
-     "ancora": "frente:2",
-     "expr": "sorriso_largo",
-     "pose": "comemora",
-     "fala": true,
-     "ancora_dx": 100
+     "em": 0.2,
+     "nome": "impacto"
     }
    ],
-   "inicio": 20.716,
-   "id": "S05",
+   "inicio": 18.374,
+   "id": "S04B+S05",
    "limitar_camera": true
   },
   {
    "cenario": {
     "tipo": "placa3d",
-    "nome": "escritorio",
-    "angulo": "esquerda",
+    "nome": "tb_escritorio",
+    "angulo": "frente",
     "hora": "dia"
    },
    "desfoque_fundo": 7,
@@ -420,7 +611,7 @@
      "detalhe": "gravata",
      "bigode": true,
      "seed": 7,
-     "ancora": "esquerda:0",
+     "ancora": "frente:0",
      "expr": "convencido",
      "pose": "dedo_riste"
     }
@@ -447,43 +638,93 @@
     {
      "em": 0.15,
      "nome": "pop"
-    },
-    {
-     "em": 1.3669999999999973,
-     "nome": "pop"
     }
    ],
    "inicio": 23.87,
-   "id": "S05B+S06",
-   "limitar_camera": true,
-   "vfx": [
-    {
-     "tipo": "linhas",
-     "em": 1.3669999999999973,
-     "x": 800,
-     "y": 800
-    }
-   ]
+   "id": "S05B",
+   "limitar_camera": true
   },
   {
    "cenario": {
     "tipo": "placa3d",
-    "nome": "fazenda",
-    "angulo": "direita",
+    "nome": "tb_rio",
+    "angulo": "frente",
     "hora": "dia"
    },
    "camera": {
     "de": [
-     600,
-     800,
-     1.3,
-     -3
+     520,
+     1250,
+     1.2,
+     2
     ],
     "para": [
+     560,
+     1050,
+     1.5,
+     -3
+    ]
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      70,
+      120,
+      80
+     ],
+     "detalhe": "gravata",
+     "bigode": true,
+     "seed": 7,
+     "ancora": "frente:2",
+     "expr": "chocado",
+     "pose": "aponta",
+     "olhar_em": [
+      [
+       0,
+       "dir"
+      ]
+     ],
+     "ancora_dx": -100
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.5,
+     "x": 800,
+     "y": 800
+    }
+   ],
+   "sfx": [
+    {
+     "em": 0.5,
+     "nome": "pop"
+    }
+   ],
+   "inicio": 24.737,
+   "id": "S06",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "tb_mergulho",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
      560,
      1300,
      1.5,
      3
+    ],
+    "para": [
+     600,
+     800,
+     1.3,
+     -3
     ]
    },
    "overlays": [
@@ -531,7 +772,7 @@
   {
    "cenario": {
     "tipo": "placa3d",
-    "nome": "laboratorio",
+    "nome": "tb_lab",
     "angulo": "frente",
     "hora": "dia"
    },
@@ -540,16 +781,16 @@
     "de": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.7,
-     "rot": -5,
-     "dx": 50
+     "zoom": 1.4,
+     "rot": -3,
+     "dx": 60
     },
     "para": {
      "ator": 0,
      "parte": "busto",
-     "zoom": 1.4,
-     "rot": -3,
-     "dx": 60
+     "zoom": 1.7,
+     "rot": -5,
+     "dx": 50
     }
    },
    "atores": [
@@ -571,7 +812,7 @@
     }
    ],
    "inicio": 30.295,
-   "id": "S07+S07B+S07C+S08",
+   "id": "S07+S07B",
    "limitar_camera": true,
    "overlays": [
     {
@@ -600,45 +841,74 @@
      "x": 520,
      "y": 900,
      "estilo": "velocidade"
-    },
-    {
-     "tipo": "faiscas",
-     "em": 5.129999999999997,
-     "x": 810,
-     "y": 1450
-    },
-    {
-     "tipo": "tremor",
-     "em": 5.129999999999997,
-     "forca": 10,
-     "dur": 0.5
-    },
-    {
-     "tipo": "faiscas",
-     "em": 6.426999999999995,
-     "x": 540,
-     "y": 800
     }
    ],
    "sfx": [
     {
      "em": 1.9829999999999977,
      "nome": "whoosh"
-    },
-    {
-     "em": 5.129999999999997,
-     "nome": "impacto"
-    },
-    {
-     "em": 6.426999999999995,
-     "nome": "pop"
     }
    ]
   },
   {
    "cenario": {
     "tipo": "placa3d",
-    "nome": "estacao_trem",
+    "nome": "tb_lab",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     810,
+     1500,
+     1.9,
+     -3
+    ],
+    "para": [
+     810,
+     1650,
+     1.4,
+     3
+    ]
+   },
+   "vfx": [
+    {
+     "tipo": "faiscas",
+     "em": 0.9,
+     "x": 810,
+     "y": 1450
+    },
+    {
+     "tipo": "tremor",
+     "em": 0.9,
+     "forca": 10,
+     "dur": 0.5
+    },
+    {
+     "tipo": "faiscas",
+     "em": 2.1969999999999983,
+     "x": 540,
+     "y": 800
+    }
+   ],
+   "sfx": [
+    {
+     "em": 0.9,
+     "nome": "impacto"
+    },
+    {
+     "em": 2.1969999999999983,
+     "nome": "pop"
+    }
+   ],
+   "inicio": 34.525,
+   "id": "S07C+S08",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "tb_trem",
     "angulo": "frente",
     "hora": "dia"
    },
@@ -689,7 +959,91 @@
       214,
       40
      ]
+    }
+   ],
+   "sfx": [
+    {
+     "em": 0.3,
+     "nome": "pop"
+    }
+   ],
+   "inicio": 38.38,
+   "id": "S08B",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "tb_escritorio",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "desfoque_fundo": 4,
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.8,
+     "rot": -7
     },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.5,
+     "rot": -5
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      70,
+      120,
+      80
+     ],
+     "detalhe": "gravata",
+     "bigode": true,
+     "seed": 7,
+     "ancora": "frente:1",
+     "expr": "chocado",
+     "pose": "bracos_cima"
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.2,
+     "x": 640,
+     "y": 780,
+     "estilo": "impacto"
+    }
+   ],
+   "inicio": 40.653,
+   "id": "S09",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "tb_estacao",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": [
+     450,
+     1150,
+     1.3,
+     -3
+    ],
+    "para": [
+     650,
+     1050,
+     1.6,
+     3
+    ]
+   },
+   "overlays": [
     {
      "tipo": "placa",
      "texto": [
@@ -698,7 +1052,7 @@
      ],
      "x": 540,
      "y": 470,
-     "em": 3.985999999999997,
+     "em": 0.25,
      "largura": 620,
      "cor": [
       60,
@@ -710,60 +1064,7 @@
       255,
       255
      ]
-    }
-   ],
-   "sfx": [
-    {
-     "em": 0.3,
-     "nome": "pop"
     },
-    {
-     "em": 3.985999999999997,
-     "nome": "pop"
-    }
-   ],
-   "inicio": 38.38,
-   "id": "S08B+S09+S09B",
-   "limitar_camera": true,
-   "vfx": [
-    {
-     "tipo": "linhas",
-     "em": 2.4729999999999963,
-     "x": 640,
-     "y": 780,
-     "estilo": "impacto"
-    },
-    {
-     "tipo": "linhas",
-     "em": 4.035999999999997,
-     "x": 540,
-     "y": 900,
-     "estilo": "velocidade"
-    }
-   ]
-  },
-  {
-   "cenario": {
-    "tipo": "placa3d",
-    "nome": "estacao_trem",
-    "angulo": "esquerda",
-    "hora": "dia"
-   },
-   "camera": {
-    "de": [
-     450,
-     1050,
-     1.6,
-     -3
-    ],
-    "para": [
-     650,
-     1100,
-     1.3,
-     3
-    ]
-   },
-   "overlays": [
     {
      "tipo": "placa",
      "texto": [
@@ -772,7 +1073,7 @@
      ],
      "x": 540,
      "y": 470,
-     "em": 0.2,
+     "em": 2.4090000000000034,
      "largura": 620,
      "cor": [
       60,
@@ -784,13 +1085,90 @@
       255,
       255
      ]
+    }
+   ],
+   "vfx": [
+    {
+     "tipo": "linhas",
+     "em": 0.3,
+     "x": 540,
+     "y": 900,
+     "estilo": "velocidade"
     },
+    {
+     "tipo": "linhas",
+     "em": 2.459000000000003,
+     "x": 540,
+     "y": 900,
+     "estilo": "velocidade"
+    }
+   ],
+   "sfx": [
+    {
+     "em": 0.25,
+     "nome": "pop"
+    },
+    {
+     "em": 2.4090000000000034,
+     "nome": "pop"
+    }
+   ],
+   "inicio": 42.116,
+   "id": "S09B+S09C",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "tb_estacao",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.65,
+     "rot": -5,
+     "dx": 50
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.3,
+     "rot": -3,
+     "dx": 60
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "capacete",
+     "cor_chapeu": [
+      60,
+      90,
+      160
+     ],
+     "roupa": [
+      60,
+      110,
+      170
+     ],
+     "detalhe": "cinto",
+     "seed": 12,
+     "ancora": "frente:2",
+     "expr": "sorriso_largo",
+     "pose": "cintura",
+     "fala": true,
+     "ancora_dx": 110
+    }
+   ],
+   "overlays": [
     {
      "tipo": "placa",
      "texto": "1997",
      "x": 560,
      "y": 440,
-     "em": 1.3229999999999975,
+     "em": 0.2,
      "largura": 420,
      "cor": [
       255,
@@ -806,7 +1184,7 @@
      ],
      "x": 540,
      "y": 470,
-     "em": 3.595999999999994,
+     "em": 2.4729999999999963,
      "largura": 520,
      "cor": [
       220,
@@ -820,17 +1198,13 @@
      ]
     }
    ],
+   "inicio": 45.448,
+   "id": "S10+S10B",
+   "limitar_camera": true,
    "vfx": [
     {
      "tipo": "linhas",
-     "em": 0.25,
-     "x": 540,
-     "y": 900,
-     "estilo": "velocidade"
-    },
-    {
-     "tipo": "linhas",
-     "em": 3.495999999999994,
+     "em": 2.3729999999999962,
      "x": 540,
      "y": 900,
      "estilo": "velocidade"
@@ -838,22 +1212,15 @@
    ],
    "sfx": [
     {
-     "em": 0.2,
-     "nome": "pop"
-    },
-    {
-     "em": 3.495999999999994,
+     "em": 2.3729999999999962,
      "nome": "whoosh"
     }
-   ],
-   "inicio": 44.325,
-   "id": "S09C+S10+S10B",
-   "limitar_camera": true
+   ]
   },
   {
    "cenario": {
     "tipo": "placa3d",
-    "nome": "laboratorio",
+    "nome": "tb_lab",
     "angulo": "frente",
     "hora": "dia"
    },
@@ -893,14 +1260,58 @@
     }
    ],
    "inicio": 49.363,
-   "id": "S11+S11B",
-   "limitar_camera": true,
+   "id": "S11",
+   "limitar_camera": true
+  },
+  {
+   "cenario": {
+    "tipo": "placa3d",
+    "nome": "tb_estacao",
+    "angulo": "frente",
+    "hora": "dia"
+   },
+   "camera": {
+    "de": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.9,
+     "rot": -6,
+     "dx": 20
+    },
+    "para": {
+     "ator": 0,
+     "parte": "busto",
+     "zoom": 1.5,
+     "rot": -4,
+     "dx": 30
+    }
+   },
+   "atores": [
+    {
+     "chapeu": "cabelo",
+     "roupa": [
+      70,
+      120,
+      80
+     ],
+     "detalhe": "gravata",
+     "bigode": true,
+     "seed": 7,
+     "ancora": "frente:1",
+     "expr": "sorriso_largo",
+     "pose": "aponta",
+     "fala": true
+    }
+   ],
    "sfx": [
     {
-     "em": 3.8210000000000037,
+     "em": 0.6,
      "nome": "pop"
     }
-   ]
+   ],
+   "inicio": 52.584,
+   "id": "S11B",
+   "limitar_camera": true
   }
  ]
 }
