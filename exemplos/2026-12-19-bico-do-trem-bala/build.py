@@ -130,9 +130,9 @@ def cam_ator(tipo):   # amplitude ~55% da v6: a v6 mediu zoom 9,6 %/s e pan y 9,
     if tipo == "push_dx": return {"de": BUSTO(0, 1.5, rot=-1, dx=110), "para": BUSTO(0, 1.8, rot=2, dx=40)}
     return {"de": BUSTO(0, 1.8, rot=1, dx=-90), "para": BUSTO(0, 1.5, rot=-1, dx=-30)}
 def cam_cena(tipo):   # sem 'travelling' (descobria a borda da imagem)
-    c = {"tilt_down": ([540, 860, 1.6, 0], [540, 1100, 1.6, 0]), "tilt_up": ([540, 1100, 1.6, 0], [540, 870, 1.6, 0]),
-         "pan_lr": ([420, 1000, 1.6, -1], [680, 1040, 1.6, 1]), "pan_rl": ([680, 1040, 1.6, 1], [420, 1000, 1.6, -1]),
-         "push": ([540, 1080, 1.25, 0], [550, 1010, 1.6, 2]), "pull": ([550, 1010, 1.6, -2], [540, 1080, 1.25, 0])}[tipo]
+    c = {"tilt_down": ([540, 980, 1.6, 0], [540, 1050, 1.6, 0]), "tilt_up": ([540, 1050, 1.6, 0], [540, 985, 1.6, 0]),
+         "pan_lr": ([420, 1010, 1.6, -1], [680, 1030, 1.6, 1]), "pan_rl": ([680, 1030, 1.6, 1], [420, 1010, 1.6, -1]),
+         "push": ([540, 1050, 1.25, 0], [550, 1010, 1.6, 2]), "pull": ([550, 1010, 1.6, -2], [540, 1050, 1.25, 0])}[tipo]
     return {"de": c[0], "para": c[1]}
 ia = isc = 0
 for k_, sh in enumerate(shots):
