@@ -151,15 +151,13 @@ for k_, sh in enumerate(shots):
             else: v_[2] = 1.45 + (v_[2] - 1.5) * .25; v_[0] = 540 + (v_[0] - 540) * .3; v_[1] = 1150 + (v_[1] - 1150) * .3
         c_.pop("travelling", None)
 # Acao dentro do plano (modelos: carros/trem/aves se movem no quadro): sprites desenhados por codigo (motor/overlays.py, tipo "sprite")
-SPRITES = False   # testado 19/12/2026: sprites chapados flutuam sobre a arte IA (nao ancoram na cena); desligado, v10 e a melhor
-fa = 0
+# Acao dentro do plano (modelos: carros/trem/aves se movem na cena): sprites por codigo como PROPS ancorados na cena (acompanham a camera),
+# so onde casam com o fundo: trem saindo da boca do tunel trilho abaixo; ave cruzando o rio ao fundo.
 for k_, sh in enumerate(shots):
-    if not SPRITES: break
-    dsh = (shots[k_ + 1]["inicio"] if k_ + 1 < len(shots) else FIM) - sh["inicio"]; nm = sh["cenario"]["nome"]; ov = list(sh.get("overlays", []))
-    if dsh < 1.2: continue
-    if nm == "tb_tunel":   # trem sai da boca do tunel (canto superior direito) e cresce; so aqui o sprite casa com a cena (nao cobre o personagem)
-        ov.append({"tipo": "sprite", "obj": "trem_frente", "de": [720, 520], "para": [860, 1050], "larg": 700, "esc_de": .12, "esc_para": .95, "em": .2, "dur": min(1.6, dsh - .3), "ease": "io"})
-    if ov: sh["overlays"] = ov
+    dsh = (shots[k_ + 1]["inicio"] if k_ + 1 < len(shots) else FIM) - sh["inicio"]; nm = sh["cenario"]["nome"]; pr = list(sh.get("props", []))
+    if dsh < 1.5: continue
+    if nm == "tb_tunel" and sh["id"].startswith("S03"): pr.append({"tipo": "sprite", "obj": "trem_frente", "x": 820, "y": 990, "escala": .30, "para": [190, 1560], "escala_para": .85, "em": .25, "dur_mov": min(1.8, dsh - .4), "ate": dsh - .05, "ease": "in"})
+    if pr: sh["props"] = pr
 cfg = {"audio": "voz.mp3", "palavras": "palavras.json", "extras": os.path.join(MOTOR, "extras_placas_3d.py"), "volume_sfx": 0.25, "padrao": "v6", "v4_cfg": {"dof": False}, "legenda_estilo": "ref", "plano_max_s": 7.0, "plano_max_vazio_s": 5.0, "lufs": -13, "vinheta": 110,
        "virada": INI["S08"], "arco": [[0, "noite"], [INI["S01B"], "dia"], [INI["S11B"], "entardecer"]], "shots": shots}
 json.dump(cfg, open("projeto.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

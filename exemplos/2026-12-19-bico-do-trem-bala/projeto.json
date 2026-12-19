@@ -399,7 +399,25 @@
    "inicio": 11.917,
    "id": "S03",
    "limitar_camera": true,
-   "desfoque_fundo": 0
+   "desfoque_fundo": 0,
+   "props": [
+    {
+     "tipo": "sprite",
+     "obj": "trem_frente",
+     "x": 820,
+     "y": 990,
+     "escala": 0.3,
+     "para": [
+      190,
+      1560
+     ],
+     "escala_para": 0.85,
+     "em": 0.25,
+     "dur_mov": 1.8,
+     "ate": 2.357,
+     "ease": "in"
+    }
+   ]
   },
   {
    "cenario": {

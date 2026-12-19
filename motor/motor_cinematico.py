@@ -247,7 +247,19 @@ def prop_imagem(p):
     if p.get("largura"): im = im.resize((p["largura"], int(im.height * p["largura"] / im.width)), Image.LANCZOS)
     return im
 
-PROPS = {"caixa": prop_caixa, "placa": prop_placa, "imagem": prop_imagem}
+def prop_sprite(p):
+    """sprite por codigo (overlays._spr_get): trem_lado | trem_frente | ave (2 quadros de asa); com sombreado vertical. Opt-in."""
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("overlays", os.path.join(os.path.dirname(os.path.abspath(__file__)), "overlays.py"))
+    ov_ = importlib.util.module_from_spec(sp); sp.loader.exec_module(ov_)
+    def sombrear(im):
+        im = im.copy(); w, h = im.size; g = Image.linear_gradient("L").resize((w, h)).point(lambda v: int(255 - v * .30))
+        rgb = Image.merge("RGB", [ImageChops.multiply(c, g) for c in im.convert("RGB").split()]); rgb.putalpha(im.split()[3]); return rgb
+    if p["obj"] == "ave":
+        p["_img2"] = sombrear(ov_._spr_get("ave_baixo")); return sombrear(ov_._spr_get("ave_cima"))
+    return sombrear(ov_._spr_get(p["obj"]))
+
+PROPS = {"caixa": prop_caixa, "placa": prop_placa, "imagem": prop_imagem, "sprite": prop_sprite}
 
 # ---------------- boneco "cabeca branca" ----------------
 CHAPEUS = ("nenhum", "cabelo", "chef", "capitao", "coroa", "bone", "cartola", "coco", "capacete", "imperador", "bandana")
@@ -1170,7 +1182,13 @@ def montar_quadro(sh, lt, t):
         if lt < o.get("em", 0) or ("ate" in o and lt > o["ate"]): continue
         if tp == "p" and o.get("frente"): frente.append(o); continue
         if tp == "p":
-            img = o["_img"]; sx, sy = p2s(o.get("x", 540), o.get("y", 1500)); e = fator * S * o.get("escala", 1)
+            img = o["_img"]
+            if o.get("_img2") is not None and int(lt * 9) % 2: img = o["_img2"]
+            px_, py_, esc_ = o.get("x", 540), o.get("y", 1500), o.get("escala", 1)
+            if o.get("para"):   # opt-in: prop que se move na cena (ancorado na camera), ex.: trem saindo do tunel, ave cruzando
+                km = ease((lt - o.get("em", 0)) / max(.1, o.get("dur_mov", 1.5)), o.get("ease", "inout")); px_ = lerp(px_, o["para"][0], km); py_ = lerp(py_, o["para"][1], km); esc_ = lerp(esc_, o.get("escala_para", esc_), km)
+                if o.get("espelha") and o["para"][0] < o.get("x", 540): img = img.transpose(Image.FLIP_LEFT_RIGHT)
+            sx, sy = p2s(px_, py_); e = fator * S * esc_
             e *= (1 - (1 - ease((lt - o.get("em", 0)) / .25, "out")) * .3) if o.get("pop") else 1
             im = img.resize((max(1, int(img.width * e)), max(1, int(img.height * e))), Image.BILINEAR)
             fr.alpha_composite(im, (int(sx - im.width / 2), int(sy - im.height)))
