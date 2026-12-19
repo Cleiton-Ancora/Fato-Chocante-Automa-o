@@ -47,7 +47,7 @@ P = {
               atores=[at(ENG, "frente:2", expr="pensando", pose="explica", fala=True, ancora_dx=-130)],
               props=[obj("garrafa", 980, 760, "frente")]),
  "S03": dict(cenario=cen("mina", "frente", "noite"), camera={"de": [540, 1100, 1.4, 2], "para": [540, 1000, 1.8, -3]},
-             vfx=[{"tipo": "explosao", "em": .3, "x": 540, "y": 1000, "tam": 560}, {"tipo": "tremor", "em": .3, "forca": 18, "dur": 1.2}], sfx=[{"em": .3, "nome": "impacto"}]),
+             vfx=[{"tipo": "faiscas", "em": .3, "x": 540, "y": 1000}, {"tipo": "tremor", "em": .3, "forca": 18, "dur": 1.2}], sfx=[{"em": .3, "nome": "impacto"}]),
  "S03B": dict(cenario=cen("estacao_trem", "direita", "noite"), desfoque_fundo=4, camera={"de": BUSTO(0, 1.5, rot=-4), "para": BUSTO(0, 1.8, rot=-6)},
               atores=[at(MOR, "direita:0", expr="chocado", pose="maos_rosto", suor=True)], vfx=[LINHAS(.1, 700, 800, estilo="impacto")]),
  "S03C": dict(cenario=cen("cidade_noite", "frente", "noite"), camera={"de": [540, 1100, 1.25, -3], "para": [560, 1000, 1.5, 3]},
@@ -72,7 +72,7 @@ P = {
  "S07B": dict(cenario=cen("laboratorio", "direita", "dia"), camera={"de": [380, 1100, 1.4, -3], "para": [700, 1050, 1.25, 3]},
               overlays=[PLACA("TUBO DE TESTE", 540, 470, .2, largura=620, cor=[240, 240, 245], cor_texto=[30, 30, 40])], vfx=[LINHAS(.7, 520, 900, estilo="velocidade")], sfx=[{"em": .7, "nome": "whoosh"}]),
  "S07C": dict(cenario=cen("laboratorio", "close_mesa", "dia"), camera={"de": [810, 1650, 1.4, 3], "para": [810, 1500, 1.9, -3]},
-              vfx=[{"tipo": "explosao", "em": .9, "x": 810, "y": 1450, "tam": 360}, {"tipo": "tremor", "em": .9, "forca": 10, "dur": .5}], sfx=[{"em": .9, "nome": "impacto"}]),
+              vfx=[{"tipo": "faiscas", "em": .9, "x": 810, "y": 1450}, {"tipo": "tremor", "em": .9, "forca": 10, "dur": .5}], sfx=[{"em": .9, "nome": "impacto"}]),
  "S08": dict(cenario=cen("laboratorio", "esquerda", "dia"), desfoque_fundo=4, camera={"de": BUSTO(0, 1.45, rot=5), "para": BUSTO(0, 1.8, rot=8)},
              atores=[at(ENG, "esquerda:0", expr="sorriso_largo", pose="comemora")], vfx=[{"tipo": "faiscas", "em": .3, "x": 540, "y": 800}], sfx=[{"em": .3, "nome": "pop"}]),
  "S08B": dict(cenario=cen("estacao_trem", "frente", "dia"), camera={"de": [540, 1200, 1.2, -2], "para": [560, 1000, 1.6, 3]},
@@ -98,12 +98,11 @@ FIM = pal[-1]["end"] + .3
 # Funde planos curtos: o plano seguinte entra no anterior (cenario e camera do primeiro; placas/vfx/sfx do segundo deslocados no tempo).
 PLANO_ALVO, PLANO_TETO = 3.6, 6.5
 def dur_(i): return (INI[ordem[i + 1]] if i + 1 < len(ordem) else FIM) - INI[ordem[i]]
-grupos, i = [], 0
-while i < len(ordem):
-    g = [i]; d = dur_(i)
-    while d < PLANO_ALVO and g[-1] + 1 < len(ordem) and d + dur_(g[-1] + 1) <= PLANO_TETO:
-        g.append(g[-1] + 1); d += dur_(g[-1])
-    grupos.append(g); i = g[-1] + 1
+# agrupamento a mao: distribuicao dos modelos (mediana 3,6 s, alguns planos longos de 8-20 s)
+GRUPOS = [["S01"], ["S01B", "S02", "S02B"], ["S02C"], ["S03", "S03B", "S03C", "S04", "S04B"], ["S05"], ["S05B", "S06"], ["S06B"],
+          ["S07", "S07B", "S07C", "S08"], ["S08B", "S09", "S09B"], ["S09C", "S10", "S10B"], ["S11", "S11B"]]
+assert [x for g in GRUPOS for x in g] == ordem, "grupos fora de ordem"
+grupos = [[ordem.index(x) for x in g] for g in GRUPOS]
 shots = []
 for g in grupos:
     pid = ordem[g[0]]; sh = dict(P[pid]); sh["inicio"] = INI[pid]; sh["id"] = "+".join(ordem[k] for k in g); sh.setdefault("limitar_camera", True)
