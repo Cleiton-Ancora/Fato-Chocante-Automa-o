@@ -39,6 +39,7 @@ LIMB = 1.0; OLHO = 1.0       # V6 estilo capsula: membros e olhos maiores (bonec
 ALT_CORPO = 330; PERNA = 170   # V6: tronco mais curto e perna curta (cabeca ~30% da altura, boneco 'fofinho' das referencias)
 LARG_CORPO = 210             # V6: corpo mais cheio (capsula gordinha)
 SOMBRA_A = 90; SOMBRA_CONTATO = False   # V6: sombra de contato escura sob os pes
+LEG_REF = False   # V6 opcional (legenda_estilo: "ref"): 1 palavra, branca, minuscula, sem destaque - medido em 2 modelos reais (19/12/2026)
 LEG_CAIXA_ALTA = False; LEG_SEM_PONTUACAO = False; LEG_TAM_V6 = 94   # V6: legenda grande, caixa alta, sem pontuacao final
 V6_LIMPO = False            # V6: visual limpo das referencias (personagem flat sem luz 3D, bloom/raios fracos, cena mais clara)
 LUZ_FOGO = False             # V6: luz laranja oscilante do fogo tingindo cenario e personagens
@@ -821,7 +822,7 @@ def render_legenda_ativa(palavras, k):
     sw_ = 9 if LEG_CAIXA_ALTA else 5
     im = Image.new("RGBA", (w, h)); desenha(ImageDraw.Draw(im), 3, 4, lambda i: (0, 0, 0, 120), sw_, (0, 0, 0, 120))
     im = im.filter(ImageFilter.GaussianBlur(2.5))
-    desenha(ImageDraw.Draw(im), 0, 0, lambda i: AMARELO_LEG if i == k else (255, 255, 255), sw_, (15, 15, 18))
+    desenha(ImageDraw.Draw(im), 0, 0, lambda i: AMARELO_LEG if (i == k and not LEG_REF) else (255, 255, 255), sw_, (15, 15, 18))
     if w > W - 80: im = im.resize((W - 80, int(h * (W - 80) / w)), Image.LANCZOS)
     return im
 
@@ -1409,6 +1410,8 @@ def ativar_v4(cfg):
     global LIMB, OLHO, ALT_CORPO, PERNA, TRACO, LARG_CORPO, SOMBRA_A, SOMBRA_CONTATO, LEG_CAIXA_ALTA, LEG_SEM_PONTUACAO, LUZ_FOGO, V6_LIMPO
     V6_LIMPO = V6; ALT_CORPO, PERNA = (285, 140) if V6 else (330, 170); LIMB, OLHO = (1.4, 1.4) if V6 else (1.0, 1.0)
     TRACO, LARG_CORPO, SOMBRA_A, SOMBRA_CONTATO, LEG_CAIXA_ALTA, LEG_SEM_PONTUACAO, LUZ_FOGO = (1.5, 245, 120, True, True, True, True) if V6 else (1.0, 210, 90, False, False, False, False)
+    global LEG_REF; LEG_REF = V6 and cfg.get("legenda_estilo") == "ref"
+    if LEG_REF: LEG_CAIXA_ALTA = False
     if V6:  # V6 (18/12/2026): segue a ficha de 44 Shorts virais (docs/segredo-viral-rick-gustales.md); superconjunto do v5, tudo por chave, projetos antigos nao mudam
         vc = cfg.setdefault("v4_cfg", {}); vc.setdefault("sem_corte_seco", False); vc.setdefault("tremido", 0.6); vc.setdefault("camera_intensa", True); vc.setdefault("integra", False); cfg.setdefault("vinheta", 85)  # corte seco predominante; sem tremido de mao (shake em 5 de 44); camera intensa e variada
         cfg.setdefault("boca_sync", False); cfg.setdefault("legenda_ativa", True)                              # lip sync: nao em 31 de 44; legenda 2-3 palavras com a falada em cor
@@ -1442,7 +1445,7 @@ def main(cfg_path, saida):
     if cfg.get("palavras") and os.path.exists(cfg["palavras"]): pal = json.load(open(cfg["palavras"], encoding="utf-8"))
     else: pal = palavras_estimadas(cfg["roteiro"], dur)
     ativa = bool(cfg.get("legenda_ativa"))  # V6
-    leg = blocos_legenda(pal, 2 if LEG_CAIXA_ALTA else 3, 12 if LEG_CAIXA_ALTA else 18) if ativa else blocos_legenda(pal); PALAVRAS = pal; BOCA_SYNC = cfg.get("boca_sync", True)  # V3
+    leg = blocos_legenda(pal, 1 if LEG_REF else (2 if LEG_CAIXA_ALTA else 3), 12 if LEG_CAIXA_ALTA else 18) if ativa else blocos_legenda(pal); PALAVRAS = pal; BOCA_SYNC = cfg.get("boca_sync", True)  # V3
     for b in leg:
         if ativa:
             ws_ = [x["w"] for x in b["ws"]]; b["imgs"] = [render_legenda_ativa(ws_, k) for k in range(len(ws_))]; b["img"] = b["imgs"][0]

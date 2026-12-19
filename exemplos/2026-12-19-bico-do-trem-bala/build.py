@@ -93,10 +93,27 @@ P = {
               atores=[at(ENG, "direita:0", expr="sorriso_largo", pose="aponta", fala=True)], sfx=[{"em": .6, "nome": "pop"}]),
 }
 ordem = [v for _, v in sorted(marks.items())]
+FIM = pal[-1]["end"] + .3
+# V6-ref (19/12/2026): nos 2 modelos reais o plano mediano e de 3,6 s (7-11 cortes duros por minuto, camera continua dentro do plano).
+# Funde planos curtos: o plano seguinte entra no anterior (cenario e camera do primeiro; placas/vfx/sfx do segundo deslocados no tempo).
+PLANO_ALVO, PLANO_TETO = 2.6, 4.8
+def dur_(i): return (INI[ordem[i + 1]] if i + 1 < len(ordem) else FIM) - INI[ordem[i]]
+grupos, i = [], 0
+while i < len(ordem):
+    g = [i]; d = dur_(i)
+    while d < PLANO_ALVO and g[-1] + 1 < len(ordem) and d + dur_(g[-1] + 1) <= PLANO_TETO:
+        g.append(g[-1] + 1); d += dur_(g[-1])
+    grupos.append(g); i = g[-1] + 1
 shots = []
-for pid in ordem:
-    sh = dict(P[pid]); sh["inicio"] = INI[pid]; sh["id"] = pid; sh.setdefault("limitar_camera", True); shots.append(sh)
-cfg = {"audio": "voz.mp3", "palavras": "palavras.json", "extras": os.path.join(MOTOR, "extras_placas_3d.py"), "volume_sfx": 0.25, "padrao": "v6",
+for g in grupos:
+    pid = ordem[g[0]]; sh = dict(P[pid]); sh["inicio"] = INI[pid]; sh["id"] = "+".join(ordem[k] for k in g); sh.setdefault("limitar_camera", True)
+    for k in g[1:]:
+        o = INI[ordem[k]] - INI[pid]; q = P[ordem[k]]
+        for ch in ("overlays", "vfx", "sfx"):
+            for it in q.get(ch, []):
+                it = dict(it); it["em"] = it.get("em", 0) + o; sh[ch] = list(sh.get(ch, [])) + [it]
+    shots.append(sh)
+cfg = {"audio": "voz.mp3", "palavras": "palavras.json", "extras": os.path.join(MOTOR, "extras_placas_3d.py"), "volume_sfx": 0.25, "padrao": "v6", "legenda_estilo": "ref", "plano_max_s": 4.8, "plano_max_vazio_s": 3.4, "vinheta": 110,
        "virada": INI["S08"], "arco": [[0, "noite"], [INI["S01B"], "dia"], [INI["S11B"], "entardecer"]], "shots": shots}
 json.dump(cfg, open("projeto.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(shots), "planos; virada em", INI["S08"], "s; fim", pal[-1]["end"])
