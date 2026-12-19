@@ -1409,12 +1409,12 @@ def ativar_v4(cfg):
             if cfg.get("virada") is not None: cfg["trilha"].setdefault("virada", cfg["virada"])
     V6 = cfg.get("padrao") == "v6"
     global LIMB, OLHO, ALT_CORPO, PERNA, TRACO, LARG_CORPO, SOMBRA_A, SOMBRA_CONTATO, LEG_CAIXA_ALTA, LEG_SEM_PONTUACAO, LUZ_FOGO, V6_LIMPO
-    V6_LIMPO = V6; ALT_CORPO, PERNA = (285, 140) if V6 else (330, 170); LIMB, OLHO = (1.4, 1.4) if V6 else (1.0, 1.0)
+    V6_LIMPO = V6 and cfg.get("boneco_estilo") != "volume"; ALT_CORPO, PERNA = (285, 140) if V6 else (330, 170); LIMB, OLHO = (1.4, 1.4) if V6 else (1.0, 1.0)
     TRACO, LARG_CORPO, SOMBRA_A, SOMBRA_CONTATO, LEG_CAIXA_ALTA, LEG_SEM_PONTUACAO, LUZ_FOGO = (1.5, 245, 120, True, True, True, True) if V6 else (1.0, 210, 90, False, False, False, False)
     global LEG_REF; LEG_REF = V6 and cfg.get("legenda_estilo") == "ref"
     if LEG_REF: LEG_CAIXA_ALTA = False
     if V6:  # V6 (18/12/2026): segue a ficha de 44 Shorts virais (docs/segredo-viral-rick-gustales.md); superconjunto do v5, tudo por chave, projetos antigos nao mudam
-        vc = cfg.setdefault("v4_cfg", {}); vc.setdefault("sem_corte_seco", False); vc.setdefault("tremido", 0.6); vc.setdefault("camera_intensa", True); vc.setdefault("integra", False); cfg.setdefault("vinheta", 85)  # corte seco predominante; sem tremido de mao (shake em 5 de 44); camera intensa e variada
+        vc = cfg.setdefault("v4_cfg", {}); vc.setdefault("sem_corte_seco", False); vc.setdefault("tremido", 0.6); vc.setdefault("camera_intensa", True); vc.setdefault("integra", cfg.get("boneco_estilo") == "volume"); cfg.setdefault("vinheta", 85)  # corte seco predominante; sem tremido de mao (shake em 5 de 44); camera intensa e variada
         cfg.setdefault("boca_sync", False); cfg.setdefault("legenda_ativa", True)                              # lip sync: nao em 31 de 44; legenda 2-3 palavras com a falada em cor
     V4 = bool(cfg.get("v4")); V4CFG = dict(cfg.get("v4_cfg", {})); ANTECIPA = int(cfg.get("antecipa_reacao_quadros", 0))
     if not V4: return
