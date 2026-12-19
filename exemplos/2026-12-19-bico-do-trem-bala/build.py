@@ -106,7 +106,7 @@ def nome_(i): return P[ordem[i]]["cenario"]["nome"]
 grupos, i = [], 0
 while i < len(ordem):
     g = [i]; d = dur_(i)
-    while d < 3.0 and g[-1] + 1 < len(ordem) and nome_(g[-1] + 1) == nome_(i) and d + dur_(g[-1] + 1) <= 6.0:
+    while g[-1] + 1 < len(ordem) and d + dur_(g[-1] + 1) <= 6.0 and ((d < 3.0 and nome_(g[-1] + 1) == nome_(i)) or (dur_(g[-1] + 1) < 1.4 and not P[ordem[g[-1] + 1]].get("atores"))):
         g.append(g[-1] + 1); d += dur_(g[-1])
     grupos.append(g); i = g[-1] + 1
 shots = []
@@ -120,7 +120,36 @@ for g in grupos:
     if len(shots) % 2 and isinstance(sh.get("camera"), dict) and "de" in sh["camera"] and "para" in sh["camera"]:   # modelos: zoom in ~50% do tempo; alterna aproximar/afastar
         sh["camera"] = dict(sh["camera"], de=sh["camera"]["para"], para=sh["camera"]["de"])
     shots.append(sh)
-cfg = {"audio": "voz.mp3", "palavras": "palavras.json", "extras": os.path.join(MOTOR, "extras_placas_3d.py"), "volume_sfx": 0.25, "padrao": "v6", "legenda_estilo": "ref", "plano_max_s": 7.0, "plano_max_vazio_s": 5.0, "lufs": -13, "vinheta": 110,
+# Camera dos modelos (19/12/2026, medida/vista quadro a quadro): movimento AMPLO e continuo por plano (travelling aereo, empurrar, recuar, tilt, panoramica),
+# fundo NITIDO (sem desfoque de profundidade), alternando tipo de plano em plano. Substitui as cameras curtas de cada plano.
+ATOR_CAM = ["push", "pull", "push_dx", "pull_dx"]
+CENA_CAM = ["tilt_down", "pan_lr", "push", "tilt_up", "pan_rl", "pull"]
+def cam_ator(tipo):
+    if tipo == "push":    return {"de": BUSTO(0, 1.15, rot=0, dx=-60), "para": BUSTO(0, 1.95, rot=-3, dx=-20)}
+    if tipo == "pull":    return {"de": BUSTO(0, 1.95, rot=3, dx=40), "para": BUSTO(0, 1.15, rot=0, dx=80)}
+    if tipo == "push_dx": return {"de": BUSTO(0, 1.2, rot=-2, dx=140), "para": BUSTO(0, 1.85, rot=3, dx=40)}
+    return {"de": BUSTO(0, 1.8, rot=2, dx=-120), "para": BUSTO(0, 1.2, rot=-2, dx=-30)}
+def cam_cena(tipo):
+    c = {"tilt_down": ([540, 520, 1.85, 0], [540, 1400, 1.85, 0]), "tilt_up": ([540, 1400, 1.85, 0], [540, 560, 1.85, 0]),
+         "pan_lr": ([330, 1000, 1.8, -2], [750, 1050, 1.8, 2]), "pan_rl": ([760, 1050, 1.8, 2], [320, 1000, 1.8, -2]),
+         "push": ([540, 1150, 1.0, 0], [560, 980, 1.9, 3]), "pull": ([560, 980, 1.9, -3], [540, 1150, 1.0, 0])}[tipo]
+    return {"de": c[0], "para": c[1], "travelling": {"dx": 150, "forca": 1.0}}
+ia = isc = 0
+for k_, sh in enumerate(shots):
+    sh["desfoque_fundo"] = 0
+    dsh = (shots[k_ + 1]["inicio"] if k_ + 1 < len(shots) else FIM) - sh["inicio"]
+    if sh.get("atores"): sh["camera"] = cam_ator(ATOR_CAM[ia % len(ATOR_CAM)]); ia += 1
+    elif sh["cenario"]["nome"] == "tb_trem": sh["camera"] = {"de": [380, 1000, 1.15, -2], "para": [640, 1300, 1.9, 3]}
+    elif sh["cenario"]["nome"] == "tb_mergulho": sh["camera"] = {"de": [540, 650, 1.3, -2], "para": [600, 1350, 1.95, 3]}
+    else: sh["camera"] = cam_cena(CENA_CAM[isc % len(CENA_CAM)]); isc += 1
+    if dsh < 1.7:   # plano muito curto: movimento contido (camera rapida demais em 1 s)
+        c_ = sh["camera"]
+        for lado in ("de", "para"):
+            v_ = c_[lado]
+            if isinstance(v_, dict): v_["zoom"] = 1.45 + (v_["zoom"] - 1.5) * .25
+            else: v_[2] = 1.45 + (v_[2] - 1.5) * .25; v_[0] = 540 + (v_[0] - 540) * .3; v_[1] = 1150 + (v_[1] - 1150) * .3
+        c_.pop("travelling", None)
+cfg = {"audio": "voz.mp3", "palavras": "palavras.json", "extras": os.path.join(MOTOR, "extras_placas_3d.py"), "volume_sfx": 0.25, "padrao": "v6", "v4_cfg": {"dof": False}, "legenda_estilo": "ref", "plano_max_s": 7.0, "plano_max_vazio_s": 5.0, "lufs": -13, "vinheta": 110,
        "virada": INI["S08"], "arco": [[0, "noite"], [INI["S01B"], "dia"], [INI["S11B"], "entardecer"]], "shots": shots}
 json.dump(cfg, open("projeto.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(shots), "planos; virada em", INI["S08"], "s; fim", pal[-1]["end"])
