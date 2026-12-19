@@ -356,7 +356,95 @@ def celular(fr, ov, lt, dur_plano, M):
     fr.alpha_composite(_alfa(im, a), (int(cx - im.width / 2), int(cy - im.height / 2 + dy)))
 
 
-TIPOS = {"celular": celular, "contador": contador, "seta": seta, "placa": placa, "cronometro": cronometro}
+
+# ---------------- sprites animados por codigo (19/12/2026) ----------------
+_SPR = {}
+
+
+def _spr_trem_lado(S=2):
+    W, H = 1500 * S, 330 * S; im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    s = lambda v: int(v * S); corpo = (246, 248, 252, 255); az = (28, 96, 190, 255); ct = (14, 18, 30, 255)
+    # corpo + nariz longo (500 Series) apontando para a direita
+    d.polygon([(s(20), s(70)), (s(1010), s(70)), (s(1210), s(100)), (s(1400), s(190)), (s(1490), s(250)), (s(1380), s(262)), (s(20), s(262))], fill=corpo, outline=ct, width=s(6))
+    d.polygon([(s(20), s(215)), (s(1330), s(215)), (s(1440), s(238)), (s(1380), s(262)), (s(20), s(262))], fill=az)
+    d.line([(s(20), s(215)), (s(1330), s(215))], fill=ct, width=s(3))
+    for i in range(14): x = 70 + i * 68; d.rounded_rectangle((s(x), s(105), s(x + 46), s(150)), s(10), fill=(40, 70, 120, 255), outline=ct, width=s(3))
+    d.polygon([(s(1090), s(108)), (s(1210), s(120)), (s(1330), s(176)), (s(1090), s(158))], fill=(30, 55, 100, 255), outline=ct, width=s(4))
+    for x in (330, 760, 1190): d.line([(s(x), s(70)), (s(x), s(262))], fill=ct, width=s(3))
+    d.rectangle((s(20), s(262), s(1380), s(282)), fill=(40, 44, 56, 255))
+    for x in (110, 210, 540, 640, 970, 1070, 1260): d.ellipse((s(x), s(262), s(x + 52), s(314)), fill=(30, 33, 42, 255), outline=ct, width=s(3))
+    return im.resize((W // S, H // S), Image.LANCZOS)
+
+
+def _spr_trem_frente(S=2):
+    W, H = 700 * S, 760 * S; im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    s = lambda v: int(v * S); ct = (14, 18, 30, 255)
+    d.rounded_rectangle((s(70), s(50), s(630), s(690)), s(250), fill=(246, 248, 252, 255), outline=ct, width=s(8))
+    d.rectangle((s(70), s(470), s(630), s(540)), fill=(28, 96, 190, 255)); d.line([(s(70), s(470)), (s(630), s(470))], fill=ct, width=s(4))
+    d.polygon([(s(160), s(130)), (s(540), s(130)), (s(500), s(330)), (s(200), s(330))], fill=(24, 40, 78, 255), outline=ct, width=s(6))
+    d.polygon([(s(190), s(150)), (s(300), s(150)), (s(260), s(240))], fill=(110, 150, 210, 255))
+    for x in (170, 530):
+        d.ellipse((s(x - 56), s(380), s(x + 56), s(492)), fill=(255, 238, 150, 255), outline=ct, width=s(6)); d.ellipse((s(x - 28), s(408), s(x + 28), s(464)), fill=(255, 255, 255, 255))
+    d.rounded_rectangle((s(230), s(560), s(470), s(640)), s(30), fill=(40, 44, 56, 255), outline=ct, width=s(5))
+    return im.resize((W // S, H // S), Image.LANCZOS)
+
+
+def _spr_ave(cima, S=2):
+    W, H = 760 * S, 520 * S; im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    s = lambda v: int(v * S); ct = (14, 18, 30, 255); az = (30, 130, 220, 255); az2 = (20, 90, 170, 255); lar = (240, 140, 50, 255)
+    def asa(base):
+        x0, y0 = 360, 250
+        pts = [(x0 - 40, y0), (x0 - 150, y0 - 40 if cima else y0 + 40), (x0 - 300, y0 - 230 if cima else y0 + 200), (x0 - 140, y0 - 120 if cima else y0 + 110), (x0 - 60, y0 - 60 if cima else y0 + 50), (x0 + 60, y0 - 10)]
+        d.polygon([(s(x), s(y)) for x, y in pts], fill=base, outline=ct)
+        d.line([(s(x), s(y)) for x, y in pts] + [(s(pts[0][0]), s(pts[0][1]))], fill=ct, width=s(5))
+    asa(az2)   # asa de tras
+    d.ellipse((s(210), s(215), s(560), s(335)), fill=az, outline=ct, width=s(5))          # corpo
+    d.ellipse((s(260), s(270), s(540), s(345)), fill=lar, outline=ct, width=s(4))         # barriga
+    d.polygon([(s(215), s(250)), (s(80), s(300)), (s(90), s(325)), (s(225), s(300))], fill=az2, outline=ct)   # cauda
+    d.ellipse((s(520), s(205), s(650), s(320)), fill=az, outline=ct, width=s(5))          # cabeca
+    d.polygon([(s(630), s(250)), (s(755), s(268)), (s(630), s(285))], fill=(30, 24, 20, 255), outline=ct)    # bico
+    d.ellipse((s(580), s(240), s(612), s(272)), fill=(255, 255, 255, 255), outline=ct, width=s(3)); d.ellipse((s(594), s(250), s(608), s(264)), fill=ct)
+    d.ellipse((s(525), s(262), s(560), s(292)), fill=(250, 250, 250, 255))                # mancha branca
+    asa(az)   # asa da frente
+    return im.resize((W // S, H // S), Image.LANCZOS)
+
+
+def _spr_get(nome):
+    if nome not in _SPR:
+        if nome == "trem_lado": _SPR[nome] = _spr_trem_lado()
+        elif nome == "trem_frente": _SPR[nome] = _spr_trem_frente()
+        elif nome == "ave_cima": _SPR[nome] = _spr_ave(True)
+        elif nome == "ave_baixo": _SPR[nome] = _spr_ave(False)
+        else: raise ValueError("sprite desconhecido: " + nome)
+    return _SPR[nome]
+
+
+def sprite(fr, ov, lt, dur_plano, M):
+    """objeto desenhado por codigo que cruza o quadro: obj = trem_lado | trem_frente | ave (bate asa).
+    "de"/"para" [x, y] (centro, px do projeto), "larg" (px), "em", "dur" (s), "esc_de"/"esc_para" (escala, trem_frente cresce), "rastro" (linhas de velocidade)."""
+    em = ov.get("em", 0); dur = ov.get("dur", 1.0)
+    if lt < em or lt > em + dur: return
+    k = (lt - em) / dur; W, H = fr.size
+    kk = k if ov.get("ease", "linear") == "linear" else _ease(k, "in_out")
+    x0, y0 = ov.get("de", [W * .5, H * .4]); x1, y1 = ov.get("para", [W * .5, H * .4])
+    x = x0 + (x1 - x0) * kk; y = y0 + (y1 - y0) * kk
+    nome = ov["obj"]
+    if nome == "ave":
+        y += math.sin(lt * 7) * 14; base = _spr_get("ave_cima" if int(lt * 9) % 2 == 0 else "ave_baixo")
+    else: base = _spr_get(nome)
+    esc = ov.get("larg", base.width) / base.width * (ov.get("esc_de", 1) + (ov.get("esc_para", 1) - ov.get("esc_de", 1)) * kk)
+    im = base.resize((max(1, int(base.width * esc)), max(1, int(base.height * esc))), Image.BILINEAR)
+    if x1 < x0: im = im.transpose(Image.FLIP_LEFT_RIGHT)
+    if ov.get("rastro") and nome != "trem_frente":
+        sg = 1 if x1 >= x0 else -1; d = ImageDraw.Draw(fr)
+        for i in range(7):
+            yy = int(y - im.height * .32 + i * im.height * .11); l0 = int(x - sg * im.width * .52); l1 = int(l0 - sg * im.width * (.25 + (i % 3) * .12))
+            d.line([(l0, yy), (l1, yy)], fill=(255, 255, 255, 150), width=max(3, int(im.height * .018)))
+    a = min(1, k * 8, (1 - k) * 8) if ov.get("fade", True) else 1
+    fr.alpha_composite(_alfa(im, a), (int(x - im.width / 2), int(y - im.height / 2)))
+
+
+TIPOS = {"celular": celular, "contador": contador, "seta": seta, "placa": placa, "cronometro": cronometro, "sprite": sprite}
 
 
 def desenhar(fr, sh, lt, M):
@@ -372,6 +460,7 @@ def eventos(sh):
         if not ov.get("som", True): continue
         em = ov.get("em", 0)
         if ov["tipo"] in ("seta", "placa"): ev.append((t + em, "pop"))
+        elif ov["tipo"] == "sprite": ev.append((t + em, "whoosh"))
         elif ov["tipo"] == "cronometro": ev.append((t + em + (ov.get("conta_dur") or abs(ov.get("de", 60) - ov.get("para", 0))), "pop"))
         elif ov["tipo"] == "contador": ev.append((t + em + .1 + ov.get("conta_dur", 1.6), "pop"))
         elif ov["tipo"] == "celular":
