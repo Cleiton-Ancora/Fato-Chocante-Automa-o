@@ -96,7 +96,7 @@ ordem = [v for _, v in sorted(marks.items())]
 FIM = pal[-1]["end"] + .3
 # V6-ref (19/12/2026): nos 2 modelos reais o plano mediano e de 3,6 s (7-11 cortes duros por minuto, camera continua dentro do plano).
 # Funde planos curtos: o plano seguinte entra no anterior (cenario e camera do primeiro; placas/vfx/sfx do segundo deslocados no tempo).
-PLANO_ALVO, PLANO_TETO = 2.6, 4.8
+PLANO_ALVO, PLANO_TETO = 3.6, 6.5
 def dur_(i): return (INI[ordem[i + 1]] if i + 1 < len(ordem) else FIM) - INI[ordem[i]]
 grupos, i = [], 0
 while i < len(ordem):
@@ -112,8 +112,10 @@ for g in grupos:
         for ch in ("overlays", "vfx", "sfx"):
             for it in q.get(ch, []):
                 it = dict(it); it["em"] = it.get("em", 0) + o; sh[ch] = list(sh.get(ch, [])) + [it]
+    if len(shots) % 2 and isinstance(sh.get("camera"), dict) and "de" in sh["camera"] and "para" in sh["camera"]:   # modelos: zoom in ~50% do tempo; alterna aproximar/afastar
+        sh["camera"] = dict(sh["camera"], de=sh["camera"]["para"], para=sh["camera"]["de"])
     shots.append(sh)
-cfg = {"audio": "voz.mp3", "palavras": "palavras.json", "extras": os.path.join(MOTOR, "extras_placas_3d.py"), "volume_sfx": 0.25, "padrao": "v6", "legenda_estilo": "ref", "plano_max_s": 4.8, "plano_max_vazio_s": 3.4, "vinheta": 110,
+cfg = {"audio": "voz.mp3", "palavras": "palavras.json", "extras": os.path.join(MOTOR, "extras_placas_3d.py"), "volume_sfx": 0.25, "padrao": "v6", "legenda_estilo": "ref", "plano_max_s": 7.0, "plano_max_vazio_s": 5.0, "lufs": -13, "vinheta": 110,
        "virada": INI["S08"], "arco": [[0, "noite"], [INI["S01B"], "dia"], [INI["S11B"], "entardecer"]], "shots": shots}
 json.dump(cfg, open("projeto.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print(len(shots), "planos; virada em", INI["S08"], "s; fim", pal[-1]["end"])

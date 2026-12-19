@@ -39,6 +39,7 @@ LIMB = 1.0; OLHO = 1.0       # V6 estilo capsula: membros e olhos maiores (bonec
 ALT_CORPO = 330; PERNA = 170   # V6: tronco mais curto e perna curta (cabeca ~30% da altura, boneco 'fofinho' das referencias)
 LARG_CORPO = 210             # V6: corpo mais cheio (capsula gordinha)
 SOMBRA_A = 90; SOMBRA_CONTATO = False   # V6: sombra de contato escura sob os pes
+LEG_TAM_REF = 100   # largura por caractere medida nos modelos ~1,5x a da legenda padrao (66)
 LEG_REF = False   # V6 opcional (legenda_estilo: "ref"): 1 palavra, branca, minuscula, sem destaque - medido em 2 modelos reais (19/12/2026)
 LEG_CAIXA_ALTA = False; LEG_SEM_PONTUACAO = False; LEG_TAM_V6 = 94   # V6: legenda grande, caixa alta, sem pontuacao final
 V6_LIMPO = False            # V6: visual limpo das referencias (personagem flat sem luz 3D, bloom/raios fracos, cena mais clara)
@@ -813,13 +814,13 @@ def render_legenda_ativa(palavras, k):
     """V6 (ficha de 44 Shorts: 37 de 44 destacam a palavra falada em cor): bloco com a palavra k em amarelo, as demais brancas."""
     if LEG_SEM_PONTUACAO: palavras = [re.sub(r"[.,:;…]+$", "", p) or p for p in palavras]
     if LEG_CAIXA_ALTA: palavras = [p.upper() for p in palavras]
-    f = fonte(LEG_TAM_V6 if LEG_CAIXA_ALTA else TAM_LEGENDA); txt = " ".join(palavras); w = int(f.getlength(txt)) + 60; h = f.size + 60
+    f = fonte(LEG_TAM_REF if LEG_REF else (LEG_TAM_V6 if LEG_CAIXA_ALTA else TAM_LEGENDA)); txt = " ".join(palavras); w = int(f.getlength(txt)) + 60; h = f.size + 60
     xs, x = [], 30.0
     for i, p in enumerate(palavras):
         xs.append(x); x += f.getlength(p + (" " if i + 1 < len(palavras) else ""))
     def desenha(d, dx, dy, cores, sw, sf):
         for i, p in enumerate(palavras): d.text((xs[i] + dx, h / 2 + dy), p, font=f, fill=cores(i), anchor="lm", stroke_width=sw, stroke_fill=sf)
-    sw_ = 9 if LEG_CAIXA_ALTA else 5
+    sw_ = 9 if LEG_CAIXA_ALTA else (7 if LEG_REF else 5)
     im = Image.new("RGBA", (w, h)); desenha(ImageDraw.Draw(im), 3, 4, lambda i: (0, 0, 0, 120), sw_, (0, 0, 0, 120))
     im = im.filter(ImageFilter.GaussianBlur(2.5))
     desenha(ImageDraw.Draw(im), 0, 0, lambda i: AMARELO_LEG if (i == k and not LEG_REF) else (255, 255, 255), sw_, (15, 15, 18))
